@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Skills Claude Code : outillage de développement, hors périmètre du projet
+.claude/skills/
