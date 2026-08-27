@@ -20,7 +20,7 @@ export function Footer() {
             />
             <p className="mt-6 max-w-[36ch] text-base leading-relaxed text-ink-dim">
               L&apos;agence qui transforme l&apos;attention en clients.
-              Sites, UGC et vidéos, pensés pour être remarqués.
+              Sites et contenus vidéo, pensés pour être remarqués.
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
@@ -74,6 +74,14 @@ export function Footer() {
                   className="text-sm text-ink-dim transition-colors hover:text-ink"
                 >
                   Politique de confidentialité
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/conditions-generales-de-vente"
+                  className="text-sm text-ink-dim transition-colors hover:text-ink"
+                >
+                  CGV
                 </Link>
               </li>
             </ul>

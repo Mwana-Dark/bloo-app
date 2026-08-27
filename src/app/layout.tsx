@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s · BLOO",
   },
   description:
-    "BLOO conçoit des sites internet et des contenus UGC pensés pour capter l'attention, convaincre et convertir. Agence création digitale, sur devis.",
+    "BLOO conçoit des sites internet et des contenus vidéo pensés pour capter l'attention, convaincre et convertir. Agence de création digitale.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -38,14 +38,14 @@ export const metadata: Metadata = {
     siteName: "BLOO",
     title: "BLOO · L'attention devient des clients",
     description:
-      "Sites internet, UGC et vidéos publicitaires pensés pour capter l'attention et convertir.",
+      "Sites internet et contenus vidéo pensés pour capter l'attention et convertir.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "BLOO" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "BLOO · L'attention devient des clients",
     description:
-      "Sites internet, UGC et vidéos publicitaires pensés pour capter l'attention et convertir.",
+      "Sites internet et contenus vidéo pensés pour capter l'attention et convertir.",
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
@@ -60,7 +60,7 @@ const jsonLd = {
   logo: `${SITE_URL}/brand/bloo-logo.png`,
   email: "contact@getbloo.fr",
   description:
-    "Agence de création digitale : sites internet, contenus UGC et vidéos publicitaires.",
+    "Agence de création digitale : sites internet et contenus vidéo.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

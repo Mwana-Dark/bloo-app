@@ -11,7 +11,7 @@ export const NAV_LINKS = [
   { label: "Services", href: "#services" },
   { label: "Offres", href: "#offres" },
   { label: "Sites", href: "#sites" },
-  { label: "UGC", href: "#ugc" },
+  { label: "Contenu vidéo", href: "#ugc" },
   { label: "Méthode", href: "#methode" },
 ] as const;
 
@@ -34,15 +34,15 @@ export const SERVICES: Service[] = [
   },
   {
     index: "02",
-    title: "UGC & contenu",
+    title: "Contenu vidéo",
     hook: "Des vidéos regardées jusqu'au bout.",
     description:
-      "Vidéos UGC, formats verticaux, contenus publicitaires. Écrits, tournés et montés pour les codes de chaque plateforme.",
+      "Vidéos verticales, formats courts, contenus publicitaires. Écrits, tournés et montés pour les codes de chaque plateforme.",
     benefit: "Votre marque devient visible là où vos clients passent leur temps.",
   },
   {
     index: "03",
-    title: "Site + UGC",
+    title: "Site + contenu vidéo",
     hook: "La machine complète.",
     description:
       "Le site qui convertit et le contenu qui y amène du monde. Une seule direction créative, un seul objectif : des clients.",
@@ -50,80 +50,22 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type Offer = {
-  id: string;
-  index: string;
-  name: string;
-  /* Ce que l'offre contient, en clair : lisible avant même la
-     promesse, pour que le visiteur situe l'offre en un coup d'œil. */
-  category: string;
-  tagline: string;
-  description: string;
-  includes: string[];
-  benefit: string;
-  price: string;
-  featured?: boolean;
-};
-
-/*  Nomenclature "diffusion" : exister, émettre, tout secouer.
-    Aucun prix officiel n'existe : tout est sur devis.  */
-export const OFFERS: Offer[] = [
-  {
-    id: "presence",
-    index: "01",
-    name: "PRÉSENCE",
-    category: "Site internet",
-    tagline: "Votre marque existe enfin en ligne.",
-    description:
-      "Un site sur mesure, rapide et crédible, construit autour de votre identité et de vos clients.",
-    includes: [
-      "Conception et design sur mesure",
-      "Copywriting orienté conversion",
-      "Responsive mobile parfait",
-      "SEO de base et performances",
-      "Mise en ligne accompagnée",
-    ],
-    benefit: "Le socle : sans lui, tout le reste tombe.",
-    price: "Sur devis",
-  },
-  {
-    id: "signal",
-    index: "02",
-    name: "SIGNAL",
-    category: "UGC & contenu",
-    tagline: "Votre marque se met à émettre.",
-    description:
-      "Des contenus UGC et publicitaires qui parlent le langage des plateformes et de vos clients.",
-    includes: [
-      "Scripts et angles créatifs",
-      "Production de vidéos UGC",
-      "Formats verticaux natifs",
-      "Déclinaisons publicitaires",
-      "Direction créative dédiée",
-    ],
-    benefit: "Sans signal, même la meilleure marque reste muette.",
-    price: "Sur devis",
-  },
-  {
-    id: "onde-de-choc",
-    index: "03",
-    name: "ONDE DE CHOC",
-    category: "Site + UGC",
-    tagline: "Tout, en même temps, dans le même sens.",
-    description:
-      "Le site qui convertit et le contenu qui l'alimente, pilotés par une seule direction créative. C'est l'offre qu'on recommande, parce que c'est comme ça que l'attention devient des clients.",
-    includes: [
-      "Tout PRÉSENCE",
-      "Tout SIGNAL",
-      "Calendrier de contenu",
-      "Cohérence de marque totale",
-      "Optimisation continue",
-    ],
-    benefit: "Une marque qui capte, convainc et convertit en continu.",
-    price: "Sur devis",
-    featured: true,
-  },
-];
+/*  Les offres vivent dans leur propre fichier : prix, paliers, règle
+    d'acompte et sélecteurs y forment un ensemble cohérent. Ré-exporté
+    ici pour que les imports existants continuent de fonctionner. */
+export {
+  OFFERS,
+  PRIMARY_OFFERS,
+  SECONDARY_OFFERS,
+  COMMITMENTS,
+  QUOTE_REQUIRED,
+  formatStartingPrice,
+  formatPrice,
+  depositAmount,
+  balanceAmount,
+  getOffer,
+} from "./offers";
+export type { Offer, OfferTier, BillingType } from "./offers";
 
 /*  Portfolio sites : 4 réalisations, images 3:2 dans
     /public/portfolio/sites/. Pour en ajouter une, déposer le fichier
@@ -188,31 +130,31 @@ export type UgcSlot = {
 export const UGC_PHOTO_SLOTS: UgcSlot[] = [
   {
     id: "ugc-01",
-    label: "UGC 01",
+    label: "Contenu 01",
     src: "/portfolio/ugc/ugc-01.jpg",
-    alt: "Contenu UGC : présentation en main d'un sérum cosmétique face à l'océan au coucher du soleil.",
+    alt: "Contenu de marque : présentation en main d'un sérum cosmétique face à l'océan au coucher du soleil.",
     width: 1024,
     height: 1536,
   },
   {
     id: "ugc-02",
-    label: "UGC 02",
+    label: "Contenu 02",
     src: "/portfolio/ugc/ugc-02.jpg",
-    alt: "Contenu UGC : plan rapproché d'un burger smashé, sauce en écoulement.",
+    alt: "Contenu de marque : plan rapproché d'un burger smashé, sauce en écoulement.",
     width: 1022,
     height: 1536,
   },
   {
     id: "ugc-03",
-    label: "UGC 03",
+    label: "Contenu 03",
     src: "/portfolio/ugc/ugc-03.jpg",
-    alt: "Contenu UGC : lampe design allumée sur une table de chevet dans une ambiance chaleureuse.",
+    alt: "Contenu de marque : lampe design allumée sur une table de chevet dans une ambiance chaleureuse.",
     width: 1022,
     height: 1536,
   },
   {
     id: "ugc-04",
-    label: "UGC 04",
+    label: "Contenu 04",
     src: "/portfolio/ugc/ugc-04.jpg",
     alt: "Visuel publicitaire pour un pre-workout BLOO Boost : le pot posé dans une rue nocturne, accroche « Énergie. Focus. Performance. ».",
     width: 941,
@@ -227,7 +169,7 @@ export const UGC_VIDEO = {
   /* Dimensions intrinsèques : réservent la place et évitent le CLS. */
   width: 540,
   height: 960,
-  label: "Vidéo UGC produite par BLOO",
+  label: "Vidéo produite par BLOO",
 };
 
 export type Manifesto = {

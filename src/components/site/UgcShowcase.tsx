@@ -49,7 +49,7 @@ function VideoTile() {
           type="button"
           onClick={play}
           className="group absolute inset-0 grid place-items-center bg-night-950/25 transition-colors duration-300 hover:bg-night-950/10"
-          aria-label="Lire la vidéo UGC"
+          aria-label="Lire la vidéo"
         >
           <span className="inline-flex size-16 items-center justify-center rounded-full border border-white/20 bg-night-950/50 text-glow backdrop-blur-sm transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
             <PlayIcon size={26} weight="fill" aria-hidden />
@@ -166,7 +166,7 @@ export function UgcShowcase() {
         count={total}
         active={active}
         onSelect={goTo}
-        label={(i) => (i === 0 ? "Aller à la vidéo UGC" : `Aller au contenu UGC ${i}`)}
+        label={(i) => (i === 0 ? "Aller à la vidéo" : `Aller au contenu ${i}`)}
       />
     </section>
   );

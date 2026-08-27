@@ -103,7 +103,7 @@ export function Hero() {
             {...enter(0.28)}
             className="mt-7 max-w-[46ch] text-base leading-relaxed text-ink-dim sm:text-lg"
           >
-            BLOO conçoit des sites et des contenus UGC pensés pour capter,
+            BLOO conçoit des sites et des contenus vidéo pensés pour capter,
             convaincre et convertir.
           </motion.p>
 

@@ -460,7 +460,7 @@ export function BrokenGlass() {
               <span aria-hidden className="text-volt">
                 +
               </span>
-              <span className="text-ink">Contenu UGC</span>
+              <span className="text-ink">Contenu vidéo</span>
             </span>
             <span className="flex items-center gap-x-4">
               <span aria-hidden className="text-volt">
