@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
-import { CONTACT_EMAIL, CTA_LABEL } from "@/lib/data";
+import { CTA_LABEL } from "@/lib/data";
 import {
   COMMITMENTS,
   PRIMARY_OFFERS,
@@ -97,6 +98,14 @@ export function Offers() {
                     les offres n'ont pas le même nombre de lignes, un
                     `mt-auto` creuserait un vide au milieu des plus courtes. */}
                 <p className="mt-7 text-sm text-ink-dim">{offer.benefit}</p>
+                {/* Le clic transmet l'offre : le tunnel s'ouvre avec le
+                    besoin correspondant déjà coché. */}
+                <Link
+                  href={{ pathname: "/demarrer", query: { offre: offer.id } }}
+                  className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/14 px-6 text-sm font-semibold text-ink transition-colors duration-300 hover:border-glow/50 hover:text-glow"
+                >
+                  Choisir {offer.name}
+                </Link>
               </article>
             </Reveal>
           ))}
@@ -144,12 +153,12 @@ export function Offers() {
                   <div className="relative mt-auto pt-9">
                     <p className="text-sm text-ink-dim">{featured.benefit}</p>
                     <div className="mt-5">
-                      <a
-                        href={`mailto:${CONTACT_EMAIL}`}
-                        className="inline-flex items-center rounded-full bg-volt px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-volt-deep active:translate-y-px"
+                      <Link
+                        href={{ pathname: "/demarrer", query: { offre: featured.id } }}
+                        className="inline-flex min-h-[48px] items-center rounded-full bg-volt px-6 text-sm font-semibold text-white transition-all duration-300 hover:bg-volt-deep active:translate-y-px"
                       >
                         {CTA_LABEL}
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>

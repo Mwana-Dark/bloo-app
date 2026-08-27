@@ -11,7 +11,7 @@ import {
   useScroll,
 } from "motion/react";
 import { ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
-import { CONTACT_EMAIL, CTA_LABEL, NAV_LINKS } from "@/lib/data";
+import { CTA_LABEL, NAV_LINKS } from "@/lib/data";
 import { EASE } from "@/components/motion/Reveal";
 
 export function Navbar() {
@@ -63,12 +63,12 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
+          <Link
+            href="/demarrer"
             className="hidden items-center rounded-full bg-volt px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-volt-deep active:translate-y-px lg:inline-flex"
           >
             {CTA_LABEL}
-          </a>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -105,13 +105,13 @@ export function Navbar() {
                 </motion.a>
               ))}
             </nav>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
+            <Link
+              href="/demarrer"
               onClick={() => setOpen(false)}
               className="inline-flex items-center justify-center rounded-full bg-volt px-6 py-4 text-base font-semibold text-white"
             >
               {CTA_LABEL}
-            </a>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

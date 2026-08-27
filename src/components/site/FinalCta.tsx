@@ -1,7 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+
+/* Le bouton magnétique reste un lien de navigation interne */
+const MotionLink = motion.create(Link);
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { CONTACT_EMAIL, CTA_LABEL } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
@@ -58,8 +62,8 @@ export function FinalCta() {
             onPointerLeave={onLeave}
             className="mt-12 inline-block p-6"
           >
-            <motion.a
-              href={`mailto:${CONTACT_EMAIL}`}
+            <MotionLink
+              href="/demarrer"
               style={{ x, y }}
               className="group inline-flex items-center gap-3 rounded-full bg-volt px-9 py-5 text-lg font-semibold text-white shadow-[0_16px_60px_rgba(46,99,255,0.45)] transition-colors duration-300 hover:bg-volt-deep"
             >
@@ -69,7 +73,7 @@ export function FinalCta() {
                 aria-hidden
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
-            </motion.a>
+            </MotionLink>
           </div>
           <p className="mt-4 text-sm text-ink-faint">
             ou écrivez-nous :{" "}

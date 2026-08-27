@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import {
   motion,
@@ -10,7 +11,7 @@ import {
   useTransform,
 } from "motion/react";
 import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr";
-import { CONTACT_EMAIL, CTA_LABEL } from "@/lib/data";
+import { CTA_LABEL } from "@/lib/data";
 import { EASE } from "@/components/motion/Reveal";
 
 export function Hero() {
@@ -108,12 +109,12 @@ export function Hero() {
           </motion.p>
 
           <motion.div {...enter(0.42)} className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
+            <Link
+              href="/demarrer"
               className="group inline-flex items-center gap-2 rounded-full bg-volt px-7 py-4 text-base font-semibold text-white shadow-[0_12px_40px_rgba(46,99,255,0.35)] transition-all duration-300 hover:bg-volt-deep hover:shadow-[0_16px_48px_rgba(46,99,255,0.5)] active:translate-y-px"
             >
               {CTA_LABEL}
-            </a>
+            </Link>
             <a
               href="#offres"
               className="inline-flex items-center gap-2 rounded-full border border-white/14 px-7 py-4 text-base font-medium text-ink transition-colors duration-300 hover:border-glow/50 hover:text-glow"
