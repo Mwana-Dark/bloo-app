@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------ */
+/*  BLAWS AI design tokens                                            */
+/*  Palette sampled from the official mark in /public/brand:          */
+/*  night #000435 · volt #003DDD · glow #8BE4FD · violet edge #8B3DF0 */
+/*  Theme is locked dark: the brand identity (glossy mark, white      */
+/*  wordmark, light effects) only exists on deep navy.                */
+/* ------------------------------------------------------------------ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-night-950: #030510;
+  --color-night-900: #060a1c;
+  --color-night-800: #0a1028;
+  --color-night-700: #101838;
+  --color-night-600: #1a2450;
+
+  --color-ink: #eef2fc;
+  --color-ink-dim: #9aa6c8;
+  --color-ink-faint: #5c688c;
+
+  --color-volt: #2e63ff;
+  --color-volt-deep: #0038d0;
+  --color-glow: #7bd8ff;
+  --color-viole: #8b3df0;
+
+  --radius-card: 1.25rem;
+
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-16px) rotate(-1.2deg);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-padding-top: 6rem;
+  scroll-behavior: smooth;
+  /* Le décor (halos, éclats) déborde volontairement des sections.
+     Sans confinement sur html, le viewport mobile s'élargit pour
+     l'absorber et le navigateur dézoome toute la page. `clip` borne
+     l'axe X sans créer de conteneur de défilement, donc `position:
+     sticky` continue de fonctionner à l'intérieur. */
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-night-950);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  /* Filet de sécurité : aucune largeur ne peut dépasser le viewport. */
+  max-width: 100vw;
+}
+
+/* Média : jamais plus large que son conteneur, jamais déformé. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-volt) 70%, transparent);
+  color: var(--color-ink);
+}
+
+/* Display face: Archivo variable, pushed wide to echo the wordmark's
+   extended letterforms. font-stretch needs the wdth axis loaded. */
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+}
+
+/* Outlined display type used by the manifesto section */
+.text-stroke {
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-ink) 38%, transparent);
+  color: transparent;
+}
+
+/* Focus visibility on dark ground */
+:focus-visible {
+  outline: 2px solid var(--color-glow);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Horizontal snap tracks: hide scrollbar without killing scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
