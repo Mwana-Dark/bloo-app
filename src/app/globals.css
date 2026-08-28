@@ -33,7 +33,11 @@
   --radius-card: 1.25rem;
 
   --animate-float: float 9s ease-in-out infinite;
-  --animate-marquee: marquee 32s linear infinite;
+  /* Défilement continu du mur d'avis. La durée est lue depuis
+     --duration, posée par chaque piste : une même animation sert
+     ainsi des vitesses différentes selon la colonne et le format. */
+  --animate-marquee: marquee var(--duration, 32s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 32s) linear infinite;
 
   @keyframes float {
     0%,
@@ -45,12 +49,25 @@
     }
   }
 
+  /* La piste se décale de sa propre largeur PLUS l'écart : la copie
+     suivante retombe alors exactement là où commençait la précédente,
+     et la boucle ne se voit pas. Un simple -50% ne serait juste
+     qu'avec deux copies et un écart nul. */
   @keyframes marquee {
     from {
       transform: translateX(0);
     }
     to {
-      transform: translateX(-50%);
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
     }
   }
 }

@@ -13,6 +13,7 @@ export const NAV_LINKS = [
   { label: "Sites", href: "#sites" },
   { label: "Contenu vidéo", href: "#ugc" },
   { label: "Méthode", href: "#methode" },
+  { label: "Avis", href: "#avis" },
 ] as const;
 
 export type Service = {

@@ -7,6 +7,7 @@ import { SitesShowcase } from "@/components/site/SitesShowcase";
 import { UgcShowcase } from "@/components/site/UgcShowcase";
 import { WhyBloo } from "@/components/site/WhyBloo";
 import { Method } from "@/components/site/Method";
+import { Testimonials } from "@/components/site/Testimonials";
 import { Chain } from "@/components/site/Chain";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Footer } from "@/components/site/Footer";
@@ -24,6 +25,7 @@ export default function Home() {
         <UgcShowcase />
         <WhyBloo />
         <Method />
+        <Testimonials />
         <Chain />
         <FinalCta />
       </main>
