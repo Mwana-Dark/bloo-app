@@ -9,9 +9,16 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+/* Geist Mono n'apparaît nulle part dans le hero — uniquement dans les
+   numéros de section, les mentions gravées et les pages secondaires,
+   toutes sous la ligne de flottaison. Sans `preload: false`, Next la
+   précharge en priorité haute et ses 23 Ko disputent la bande passante
+   au CSS et au JavaScript du premier écran. Elle se charge désormais
+   quand elle est réellement rencontrée. */
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 /* Display : Archivo variable avec l'axe de largeur, poussé en

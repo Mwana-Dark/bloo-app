@@ -1,10 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import {
-  motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -12,21 +10,21 @@ import {
 } from "motion/react";
 import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr";
 import { CTA_LABEL } from "@/lib/data";
-import { EASE } from "@/components/motion/Reveal";
+import { HeroVideo } from "@/components/site/HeroVideo";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
 
   /* Parallaxe pointeur : valeurs de motion hors du cycle React.
-     Amplitude volontairement courte — l'image est en `object-cover`,
+     Amplitude volontairement courte — le film est en `object-cover`,
      un déplacement plus large découvrirait ses bords. */
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 18 });
   const sy = useSpring(my, { stiffness: 60, damping: 18 });
-  const crystalX = useTransform(sx, [-0.5, 0.5], [12, -12]);
-  const crystalY = useTransform(sy, [-0.5, 0.5], [8, -8]);
+  const filmX = useTransform(sx, [-0.5, 0.5], [12, -12]);
+  const filmY = useTransform(sy, [-0.5, 0.5], [8, -8]);
 
   const onPointerMove = (e: React.PointerEvent) => {
     if (reduce || !ref.current) return;
@@ -35,11 +33,12 @@ export function Hero() {
     my.set((e.clientY - r.top) / r.height - 0.5);
   };
 
-  const enter = (delay: number) => ({
-    initial: { opacity: 0, y: 32 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.9, delay, ease: EASE },
-  });
+  /* L'entrée passe par la classe CSS `.hero-rise` (globals.css) et
+     non plus par Motion : Motion écrivait `opacity:0` dans le HTML du
+     serveur, donc le hero restait invisible jusqu'à l'hydratation.
+     Seul le décalage change d'un bloc à l'autre. */
+  const riseDelay = (s: number) =>
+    ({ "--rise-delay": `${s}s` }) as React.CSSProperties;
 
   return (
     <section
@@ -54,61 +53,38 @@ export function Hero() {
         <div className="absolute bottom-[-30%] left-[-10%] h-[50vh] w-[45vw] rounded-full bg-glow/6 blur-[120px]" />
       </div>
 
-      {/* Le cristal : élément de composition du hero, jamais un simple
-          fond. Mobile, il occupe le bandeau haut et le texte se pose
-          dessous ; desktop, il tient la moitié droite. Les fondus le
-          raccordent au navy sans laisser voir une seule arête. */}
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0, scale: 1.05 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.6, delay: 0.15, ease: EASE }}
-        style={{ x: crystalX, y: crystalY }}
-        /* Le raccord se fait par un masque alpha, pas par un calque
-           sombre posé dessus : un calque recouvrirait aussi les halos
-           du fond et laisserait une arête nette au bord de l'image. */
-        className="pointer-events-none absolute inset-x-0 top-0 h-[42dvh] [mask-image:linear-gradient(to_bottom,#000_0%,#000_52%,transparent_96%)] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[62%] lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_10%,#000_52%)]"
-      >
-        <Image
-          src="/brand/hero-crystal.jpg"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1024px) 62vw, 100vw"
-          className="object-cover object-[63%_42%] lg:object-[57%_50%]"
-        />
-        {/* Assombrissement doux des bords haut et bas de la scène */}
-        <div
-          className="absolute inset-0 hidden lg:block"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(3,5,16,0.8) 0%, rgba(3,5,16,0) 20%, rgba(3,5,16,0) 74%, rgba(3,5,16,0.9) 100%)",
-          }}
-        />
-      </motion.div>
-
-      <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-12 px-4 pb-20 pt-[44dvh] sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-16 lg:pt-24">
-        <div className="lg:col-span-7">
-          <motion.h1
-            {...enter(0.1)}
-            className="font-display text-[2.55rem] font-extrabold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-[4.4rem] xl:text-[5rem]"
+      {/* À partir de xl, la grille de douze colonnes cède la place à
+          deux pistes explicites. La piste de gauche fait 42rem : c'est
+          l'emprise réelle du titre, mesurée à 656 px d'encre, plus une
+          marge. Tout le reste va au film, qui déborde en plus jusqu'au
+          bord de l'écran. Découper en 7/12 laissait 133 px d'espace
+          mort entre le texte et la vidéo — de la place perdue, prise
+          désormais par le film. */}
+      <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-12 px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pb-16 lg:pt-24 xl:grid-cols-[42rem_1fr] xl:gap-x-10">
+        <div className="lg:col-span-7 xl:col-auto">
+          <h1
+            style={riseDelay(0.1)}
+            className="hero-rise font-display text-[2.55rem] font-extrabold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-[4.4rem] xl:text-[5rem]"
           >
             <span className="block">On transforme</span>
             <span className="block bg-gradient-to-r from-glow via-volt to-viole bg-clip-text text-transparent">
               l&apos;attention
             </span>
             <span className="block">en clients.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            {...enter(0.28)}
-            className="mt-7 max-w-[46ch] text-base leading-relaxed text-ink-dim sm:text-lg"
+          <p
+            style={riseDelay(0.28)}
+            className="hero-rise mt-7 max-w-[46ch] text-base leading-relaxed text-ink-dim sm:text-lg"
           >
             BLOO conçoit des sites et des contenus vidéo pensés pour capter,
             convaincre et convertir.
-          </motion.p>
+          </p>
 
-          <motion.div {...enter(0.42)} className="mt-10 flex flex-wrap items-center gap-4">
+          <div
+            style={riseDelay(0.42)}
+            className="hero-rise mt-10 flex flex-wrap items-center gap-4"
+          >
             <Link
               href="/demarrer"
               className="group inline-flex items-center gap-2 rounded-full bg-volt px-7 py-4 text-base font-semibold text-white shadow-[0_12px_40px_rgba(46,99,255,0.35)] transition-all duration-300 hover:bg-volt-deep hover:shadow-[0_16px_48px_rgba(46,99,255,0.5)] active:translate-y-px"
@@ -122,12 +98,16 @@ export function Hero() {
               Voir les offres
               <ArrowDownIcon size={17} aria-hidden />
             </a>
-          </motion.div>
+          </div>
         </div>
 
-        {/* La colonne droite reste vide : elle réserve la place du
-            cristal pour que le texte ne le recouvre jamais. */}
-        <div aria-hidden className="hidden lg:col-span-5 lg:block" />
+        {/* Le film occupe la colonne de droite. Étant une cellule de
+            la grille et non un calque flottant, il ne peut par
+            construction jamais recouvrir le texte : en une colonne il
+            se range dessous, sinon il se range à côté. */}
+        <div className="lg:col-span-5 xl:col-auto">
+          <HeroVideo x={filmX} y={filmY} />
+        </div>
       </div>
     </section>
   );

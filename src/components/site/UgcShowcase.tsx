@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { UGC_PHOTO_SLOTS, UGC_VIDEO } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
@@ -19,7 +19,29 @@ const TILE_HEIGHT = "h-[440px] sm:h-[520px] lg:h-[600px]";
 
 function VideoTile() {
   const ref = useRef<HTMLVideoElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
+  /* L'affiche ne se télécharge qu'à l'approche du viewport. Un
+     `poster` posé dès le rendu part immédiatement — 72 Ko pris sur la
+     bande passante du premier écran alors que la section est très loin
+     en dessous. `preload="none"` ne couvre pas l'affiche. */
+  const [nearby, setNearby] = useState(false);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNearby(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   /* La vidéo n'est téléchargée qu'au clic (preload="none") : le poster
      tient l'espace et le premier rendu reste léger. */
@@ -31,12 +53,12 @@ function VideoTile() {
   if (!UGC_VIDEO.src) return null;
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-card border border-white/8 bg-night-900">
+    <div ref={box} className="relative h-full w-full overflow-hidden rounded-card border border-white/8 bg-night-900">
       <video
         ref={ref}
         className="absolute inset-0 h-full w-full object-cover"
         src={UGC_VIDEO.src}
-        poster={UGC_VIDEO.poster ?? undefined}
+        poster={nearby ? (UGC_VIDEO.poster ?? undefined) : undefined}
         width={UGC_VIDEO.width}
         height={UGC_VIDEO.height}
         controls={started}

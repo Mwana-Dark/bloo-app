@@ -173,6 +173,30 @@ export const UGC_VIDEO = {
   label: "Vidéo produite par BLOO",
 };
 
+/*  Film du hero. Le dossier porte des espaces : le chemin est donc
+    encodé en pourcents pour rester une URL valide. Le fichier n'est
+    ni renommé ni déplacé.
+
+    Composition du plan (1920×1080, H.264, 15 s, sans piste audio) :
+    le sujet — un portable et un téléphone — occupe la bande droite,
+    entre 43 % et 98 % de la largeur ; le quart gauche est du navy
+    vide. D'où le recadrage en 4:3 ancré à droite dans le composant :
+    on retire une zone sans contenu et le sujet gagne en présence,
+    sans jamais déformer l'image.
+
+    Aucune piste audio dans le fichier : la lecture automatique ne
+    peut donc pas être bloquée pour cause de son. */
+export const HERO_VIDEO = {
+  src: "/arriere%20plan%20videos/BLOO%20Hero%20Film%20v2.mp4",
+  /*  Poster de 11 Ko tiré de la toute première image du film — un
+      navy quasi vide. Deux effets : le cadre n'est jamais un trou noir
+      pendant que le film se télécharge, et comme c'est exactement
+      l'image de départ, le passage au film ne produit aucun saut.  */
+  poster: "/arriere%20plan%20videos/bloo-hero-poster.jpg",
+  width: 1920,
+  height: 1080,
+} as const;
+
 export type Manifesto = {
   word: string;
   text: string;

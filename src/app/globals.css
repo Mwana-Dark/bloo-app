@@ -131,6 +131,149 @@ video {
   border-radius: 4px;
 }
 
+/* Révélation au défilement — voir Reveal.tsx.
+
+   Le principe tient en une phrase : l'état rendu par le serveur est
+   VISIBLE. Avec Motion, `initial={{opacity:0}}` était inscrit dans le
+   HTML, donc une quarantaine de blocs arrivaient invisibles et le
+   contenu n'existait qu'après hydratation — page blanche garantie sur
+   un mobile lent, et page blanche définitive si le JavaScript échoue.
+
+   Ici, c'est le JavaScript qui ARME l'effet (il ajoute `reveal-armed`
+   aux blocs situés sous la ligne de flottaison, donc jamais visibles
+   au moment où on les cache), puis le déclenche à l'entrée dans le
+   viewport. Sans JavaScript, tout reste simplement lisible. */
+.reveal-armed {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 28px));
+}
+
+.reveal-in {
+  animation: reveal-in 0.7s cubic-bezier(0.16, 1, 0.3, 1)
+    var(--reveal-delay, 0s) both;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 28px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-armed {
+    transform: none;
+  }
+  .reveal-in {
+    animation-name: hero-fade;
+  }
+}
+
+/* Entrée du contenu du hero (titre, paragraphe, boutons).
+
+   CRITIQUE, et volontairement en CSS. Pilotée par Motion, elle
+   inscrivait `opacity:0` dans le HTML rendu par le serveur : le hero
+   arrivait invisible et n'apparaissait qu'une fois le JavaScript
+   téléchargé, React hydraté, puis l'animation jouée. Sur un mobile —
+   CPU 4 à 8 fois plus lent qu'un ordinateur — cela faisait plusieurs
+   secondes de page blanche, et c'est exactement ce que voyaient les
+   visiteurs.
+
+   Une animation CSS démarre au premier rendu, sans attendre le
+   moindre octet de JavaScript. Le mouvement est identique à celui que
+   produisait Motion (même durée, même courbe, même translation). */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s)
+    both;
+}
+
+/* Mouvement réduit : on garde le fondu, on retire la translation —
+   c'est ce que faisait déjà MotionConfig reducedMotion="user". */
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation-name: hero-fade;
+  }
+}
+
+/* Entrée du film du hero.
+
+   Volontairement en CSS et non en JavaScript : pilotée par Motion, elle
+   partait d'une opacité nulle écrite dans le HTML du serveur, donc le
+   film restait invisible jusqu'à ce que le JavaScript soit téléchargé,
+   analysé et hydraté. Sur un téléphone lent, c'était plusieurs secondes
+   — et comme le film est le plus grand élément de la page, il tirait le
+   LCP avec lui. Une animation CSS, elle, démarre au premier rendu, sans
+   attendre quoi que ce soit. */
+@keyframes hero-film-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-film-in {
+  animation: hero-film-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-film-in {
+    animation: none;
+  }
+}
+
+/* Masque alpha du film du hero — voir HeroVideo.tsx.
+
+   Il vit ici plutôt qu'en style inline parce qu'il change au point de
+   rupture xl : le cadre y passe du 4:3 au 5:4, le recadrage n'est donc
+   plus le même et la zone à laisser opaque non plus.
+
+   Une ellipse décentrée traite les quatre bords d'un coup. Le palier
+   opaque est calé juste au-delà du sujet du plan — mesuré image par
+   image sur toute la durée, pas sur une seule — pour que le portable
+   et le téléphone gardent toute leur intensité, et que le dégradé ne
+   travaille que dans la marge vide qui les entoure. Les rayons, plus
+   courts que la demi-diagonale, amènent les bords à une opacité quasi
+   nulle : aucune arête ne trahit un rectangle. */
+.hero-film-mask {
+  -webkit-mask-image: radial-gradient(72% 58% at 60% 49%, #000 44%, transparent 94%);
+  mask-image: radial-gradient(72% 58% at 60% 49%, #000 44%, transparent 94%);
+}
+
+@media (min-width: 80rem) {
+  .hero-film-mask {
+    -webkit-mask-image: radial-gradient(62% 54% at 52% 49%, #000 55%, transparent 84%);
+    mask-image: radial-gradient(62% 54% at 52% 49%, #000 55%, transparent 84%);
+  }
+}
+
 /* Horizontal snap tracks: hide scrollbar without killing scroll */
 .no-scrollbar {
   scrollbar-width: none;

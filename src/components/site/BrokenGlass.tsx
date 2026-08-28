@@ -6,13 +6,13 @@ import {
   useMotionTemplate,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
   type Variants,
 } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 
 /* ------------------------------------------------------------------ */
 /*  Verre brisé : la marque du prospect est fissurée, BLOO ramasse    */
@@ -247,7 +247,7 @@ function useCanHover() {
 
 export function BrokenGlass() {
   const paneRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionSafe();
   const canHover = useCanHover();
 
   /* Entrée au défilement : montée discrète et légère convergence. */
