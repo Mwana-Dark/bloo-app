@@ -12,7 +12,7 @@ export function Chain() {
     <section className="relative overflow-hidden py-24 lg:py-36" aria-labelledby="chain-title">
       <div
         aria-hidden
-        className="absolute inset-x-0 top-1/2 h-[50vh] -translate-y-1/2 bg-gradient-to-r from-volt/6 via-viole/5 to-transparent blur-[100px]"
+        className="absolute inset-x-0 top-1/2 h-[50vh] -translate-y-1/2 bg-gradient-to-r from-volt/6 via-viole/5 to-transparent blur-[60px] lg:blur-[100px]"
       />
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <Reveal>

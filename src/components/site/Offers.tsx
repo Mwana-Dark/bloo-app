@@ -56,7 +56,7 @@ export function Offers() {
       {/* Halo discret pour marquer le cœur commercial de la page */}
       <div
         aria-hidden
-        className="absolute left-1/2 top-0 h-[40vh] w-[70vw] -translate-x-1/2 rounded-full bg-volt/8 blur-[140px]"
+        className="absolute left-1/2 top-0 h-[40vh] w-[70vw] -translate-x-1/2 rounded-full bg-volt/8 blur-[60px] lg:blur-[140px]"
       />
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <Reveal>
@@ -117,7 +117,7 @@ export function Offers() {
                 <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-card)-1px)] bg-night-900 p-7 lg:p-9">
                   <div
                     aria-hidden
-                    className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-volt/18 blur-[80px]"
+                    className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-volt/18 blur-[60px] lg:blur-[80px]"
                   />
                   <Image
                     src="/brand/bloo-mark.png"

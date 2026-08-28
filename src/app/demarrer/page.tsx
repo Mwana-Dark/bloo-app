@@ -29,7 +29,7 @@ export default async function DemarrerPage(props: DemarrerProps) {
     <main className="relative min-h-[100dvh] overflow-x-clip pb-24 pt-28 sm:pt-32">
       {/* Champ lumineux repris du reste du site, en retrait */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute -top-1/4 left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 rounded-full bg-volt/10 blur-[140px]" />
+        <div className="absolute -top-1/4 left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 rounded-full bg-volt/10 blur-[60px] lg:blur-[140px]" />
       </div>
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">

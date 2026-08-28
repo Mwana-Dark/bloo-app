@@ -6,6 +6,7 @@ import {
 } from "@/lib/testimonials";
 import { Reveal } from "@/components/motion/Reveal";
 import { Marquee } from "@/components/ui/marquee";
+import { ViewportSwitch } from "@/components/ui/viewport-switch";
 
 /* ------------------------------------------------------------------ */
 /*  Mur d'avis.                                                       */
@@ -55,7 +56,12 @@ function TestimonialCard({
     <figure
       className={`rounded-card border border-white/8 bg-night-900/80 p-5 transition-colors duration-500 hover:border-glow/25 ${className}`}
     >
-      <QuotesIcon size={18} weight="fill" aria-hidden className="text-volt/45" />
+      <QuotesIcon
+        size={18}
+        weight="fill"
+        aria-hidden
+        className="text-volt/45"
+      />
 
       <blockquote className="mt-3 text-[15px] leading-relaxed text-ink">
         {item.quote}
@@ -98,7 +104,7 @@ export function Testimonials() {
     >
       <div
         aria-hidden
-        className="absolute inset-x-0 top-1/2 h-[45vh] -translate-y-1/2 bg-gradient-to-r from-viole/6 via-volt/5 to-transparent blur-[120px]"
+        className="absolute inset-x-0 top-1/2 h-[45vh] -translate-y-1/2 bg-gradient-to-r from-viole/6 via-volt/5 to-transparent blur-[60px] lg:blur-[120px]"
       />
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
@@ -117,48 +123,59 @@ export function Testimonials() {
         </Reveal>
       </div>
 
-      {/* ---------------- Mobile et tablette ---------------- */}
-      <Reveal delay={0.12} className="xl:hidden">
-        <div className="relative mt-12">
-          <div className="flex flex-col gap-4">
-            {rows.map((row, i) => (
-              <Marquee
-                key={i}
-                reverse={i % 2 === 1}
-                repeat={3}
-                duration={ROW_DURATIONS[i]}
-                gap="1rem"
-                ariaLabel={`Avis clients, série ${i + 1}`}
-              >
-                {row.map((item, j) => (
-                  <TestimonialCard
-                    key={item.id}
-                    item={item}
-                    index={i * 2 + j}
-                    className="w-[276px] shrink-0 sm:w-[320px]"
-                  />
+      {/* Les deux mises en scène sont rendues par le serveur, puis
+          celle qui ne sert pas est retirée du DOM après montage : sur
+          téléphone, le mur desktop représentait à lui seul la moitié
+          des cartes et les deux tiers des animations infinies, pour
+          rien. Voir ViewportSwitch. */}
+      <ViewportSwitch
+        query="(min-width: 80rem)"
+        below={
+          <Reveal delay={0.12} className="xl:hidden">
+            <div className="relative mt-12">
+              <div className="flex flex-col gap-4">
+                {rows.map((row, i) => (
+                  <Marquee
+                    key={i}
+                    reverse={i % 2 === 1}
+                    /* Deux copies suffisent : une rangée mesure près de
+                   2 000 px pour un écran de 390 px, la boucle reste
+                   invisible. La troisième ne faisait qu'ajouter des
+                   nœuds et une animation de plus. */
+                    repeat={2}
+                    duration={ROW_DURATIONS[i]}
+                    gap="1rem"
+                    ariaLabel={`Avis clients, série ${i + 1}`}
+                  >
+                    {row.map((item, j) => (
+                      <TestimonialCard
+                        key={item.id}
+                        item={item}
+                        index={i * 2 + j}
+                        className="w-[276px] shrink-0 sm:w-[320px]"
+                      />
+                    ))}
+                  </Marquee>
                 ))}
-              </Marquee>
-            ))}
-          </div>
+              </div>
 
-          {/* Fondus latéraux : les cartes entrent et sortent du cadre au
+              {/* Fondus latéraux : les cartes entrent et sortent du cadre au
               lieu d'être tranchées net sur le bord de l'écran. */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-night-950 to-transparent"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-night-950 to-transparent"
-          />
-        </div>
-      </Reveal>
-
-      {/* ---------------- Desktop ---------------- */}
-      <Reveal delay={0.12} className="hidden xl:block">
-        <div className="relative mt-16 h-[660px] overflow-hidden [perspective:1400px] 2xl:h-[700px]">
-          {/* Le mur ne déborde pas latéralement : c'est un marquee
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-night-950 to-transparent"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-night-950 to-transparent"
+              />
+            </div>
+          </Reveal>
+        }
+        atLeast={
+          <Reveal delay={0.12} className="hidden xl:block">
+            <div className="relative mt-16 h-[660px] overflow-hidden [perspective:1400px] 2xl:h-[700px]">
+              {/* Le mur ne déborde pas latéralement : c'est un marquee
               VERTICAL, l'impression d'infini doit venir du haut et du
               bas, pas des côtés. Un débordement horizontal ne
               produirait que des mots tranchés au bord de l'écran.
@@ -169,57 +186,59 @@ export function Testimonials() {
               le `translateX` en pourcentage — donc stable à toute
               largeur — rattrape ce décentrage. Aucune mise à l'échelle :
               le texte garde sa taille réelle, donc sa netteté. */}
-          <div
-            className="absolute inset-y-0 inset-x-[5%] flex justify-center gap-5"
-            style={{
-              transform:
-                "translateX(3%) rotateX(10deg) rotateY(-11deg) rotateZ(3.5deg)",
-            }}
-          >
-            {columns.map((column, i) => (
-              <Marquee
-                key={i}
-                vertical
-                reverse={i % 2 === 1}
-                pauseOnHover
-                repeat={3}
-                duration={COLUMN_DURATIONS[i]}
-                gap="1.25rem"
-                className="h-full min-w-0 flex-1"
-                ariaLabel={`Avis clients, colonne ${i + 1}`}
+              <div
+                className="absolute inset-y-0 inset-x-[5%] flex justify-center gap-5"
+                style={{
+                  transform:
+                    "translateX(3%) rotateX(10deg) rotateY(-11deg) rotateZ(3.5deg)",
+                }}
               >
-                {column.map((item, j) => (
-                  <TestimonialCard
-                    key={item.id}
-                    item={item}
-                    index={i + j}
-                    className="w-full"
-                  />
+                {columns.map((column, i) => (
+                  <Marquee
+                    key={i}
+                    vertical
+                    reverse={i % 2 === 1}
+                    pauseOnHover
+                    repeat={3}
+                    duration={COLUMN_DURATIONS[i]}
+                    gap="1.25rem"
+                    className="h-full min-w-0 flex-1"
+                    ariaLabel={`Avis clients, colonne ${i + 1}`}
+                  >
+                    {column.map((item, j) => (
+                      <TestimonialCard
+                        key={item.id}
+                        item={item}
+                        index={i + j}
+                        className="w-full"
+                      />
+                    ))}
+                  </Marquee>
                 ))}
-              </Marquee>
-            ))}
-          </div>
+              </div>
 
-          {/* Fondus posés hors du conteneur transformé : à l'intérieur,
+              {/* Fondus posés hors du conteneur transformé : à l'intérieur,
               ils subiraient la rotation et masqueraient de travers. */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night-950 via-night-950/70 to-transparent"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night-950 via-night-950/70 to-transparent"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-night-950 to-transparent"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-night-950 to-transparent"
-          />
-        </div>
-      </Reveal>
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night-950 via-night-950/70 to-transparent"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night-950 via-night-950/70 to-transparent"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-night-950 to-transparent"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-night-950 to-transparent"
+              />
+            </div>
+          </Reveal>
+        }
+      />
     </section>
   );
 }

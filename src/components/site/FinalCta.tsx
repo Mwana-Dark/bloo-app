@@ -34,8 +34,8 @@ export function FinalCta() {
   return (
     <section className="relative overflow-hidden py-32 lg:py-44" aria-labelledby="cta-title">
       <div aria-hidden className="absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[70vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-volt/12 blur-[140px]" />
-        <div className="absolute bottom-0 right-[10%] h-[36vh] w-[30vw] rounded-full bg-viole/10 blur-[120px]" />
+        <div className="absolute left-1/2 top-1/2 h-[70vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-volt/12 blur-[60px] lg:blur-[140px]" />
+        <div className="absolute bottom-0 right-[10%] h-[36vh] w-[30vw] rounded-full bg-viole/10 blur-[60px] lg:blur-[120px]" />
       </div>
 
       <div className="relative mx-auto max-w-[900px] px-4 text-center sm:px-6">

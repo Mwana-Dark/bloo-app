@@ -48,9 +48,9 @@ export function Hero() {
     >
       {/* Champ lumineux : les couleurs du logo diffusées dans la nuit */}
       <div aria-hidden className="absolute inset-0">
-        <div className="absolute -top-1/4 left-1/2 h-[80vh] w-[80vw] -translate-x-1/3 rounded-full bg-volt/14 blur-[140px]" />
-        <div className="absolute right-[-15%] top-1/3 h-[52vh] w-[42vw] rounded-full bg-viole/10 blur-[130px]" />
-        <div className="absolute bottom-[-30%] left-[-10%] h-[50vh] w-[45vw] rounded-full bg-glow/6 blur-[120px]" />
+        <div className="absolute -top-1/4 left-1/2 h-[80vh] w-[80vw] -translate-x-1/3 rounded-full bg-volt/14 blur-[60px] lg:blur-[140px]" />
+        <div className="absolute right-[-15%] top-1/3 h-[52vh] w-[42vw] rounded-full bg-viole/10 blur-[60px] lg:blur-[130px]" />
+        <div className="absolute bottom-[-30%] left-[-10%] h-[50vh] w-[45vw] rounded-full bg-glow/6 blur-[60px] lg:blur-[120px]" />
       </div>
 
       {/* À partir de xl, la grille de douze colonnes cède la place à
