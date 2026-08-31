@@ -9,8 +9,10 @@
 
 import { getOffer } from "./offers";
 
-/** Renseigner l'URL de prise de rendez-vous pour activer l'étape finale. */
-export const CALENDLY_URL = "";
+/*  URL de prise de rendez-vous. Vide, l'étape finale se replie sur
+    l'engagement de rappel sous 24 h ; renseignée, le calendrier est
+    intégré directement dans la page de confirmation (CalendlyInline). */
+export const CALENDLY_URL = "https://calendly.com/contact-getbloo/30min";
 
 /** Délai minimal de remplissage : en dessous, c'est un robot. */
 export const MIN_FILL_MS = 4000;
@@ -158,12 +160,29 @@ export const FUNNEL_COPY = {
     "Quelques lignes suffisent : c'est ce qui nous permet de vous répondre utilement.",
   entryBadge: "Vous êtes parti de",
   success: {
-    title: "Votre demande est bien reçue.",
-    next: "Prochaine étape : choisissez directement un créneau avec BLOO.",
+    title: "Votre demande a bien été reçue.",
+    next: "Nous avons bien reçu vos informations. Choisissez maintenant le créneau qui vous convient pour notre échange.",
     /* Affiché tant qu'aucune URL de prise de rendez-vous n'est renseignée. */
     fallback:
       "On revient vers vous sous 24 heures, par email ou par téléphone. Rien d'autre à faire de votre côté.",
-    calendlyCta: "Choisir un créneau",
+    /* Titre posé au-dessus du calendrier intégré. */
+    calendarTitle: "Choisissez votre créneau",
+    calendarHelp:
+      "Trente minutes, en visio ou par téléphone. Votre prénom et votre email sont déjà remplis.",
+    calendlyLoading: "Chargement des disponibilités…",
+    /* Nom du cadre pour les lecteurs d'écran. Calendly en pose un,
+       mais en anglais : sur une page entièrement française, on le
+       remplace. On ne touche QUE l'attribut de notre propre élément
+       iframe, jamais le contenu cross-origin. */
+    calendlyFrameTitle: "Calendrier de réservation — Consultation BLOO",
+    calendlyFailed:
+      "Le calendrier ne s'affiche pas pour le moment. Votre demande, elle, est bien enregistrée : on vous répond sous 24 heures. Vous pouvez aussi réserver directement.",
+    calendlyCta: "Ouvrir le calendrier",
+    /* Après réservation. Le calendrier reste affiché en dessous : c'est
+       Calendly qui montre le récapitulatif du rendez-vous. */
+    scheduledTitle: "Votre rendez-vous est confirmé.",
+    scheduledNext:
+      "À très bientôt. Vous recevez la confirmation et le lien de l'appel par email.",
   },
   errors: {
     firstName: "Indiquez votre prénom.",

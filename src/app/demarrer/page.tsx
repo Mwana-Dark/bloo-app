@@ -49,20 +49,28 @@ export default async function DemarrerPage(props: DemarrerProps) {
           />
         </Link>
 
+        {/* L'entête est confiée au formulaire plutôt que rendue ici :
+            une fois la demande envoyée, « Quatre questions. Pas une de
+            plus. » n'a plus lieu d'être au-dessus de la confirmation.
+            Elle reste produite par le serveur — seul son emplacement
+            dans l'arbre change. */}
         <div className="mt-14 sm:mt-16">
-          <p className="text-center font-mono text-xs uppercase tracking-[0.22em] text-glow">
-            {FUNNEL_COPY.eyebrow}
-          </p>
-          <h2 className="font-display mx-auto mt-4 max-w-[16ch] text-center text-3xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            {FUNNEL_COPY.title}
-          </h2>
-          <p className="mx-auto mt-4 max-w-[46ch] text-center text-base leading-relaxed text-ink-dim">
-            {FUNNEL_COPY.intro}
-          </p>
-
-          <div className="mt-12 sm:mt-14">
-            <FunnelForm entry={entry} />
-          </div>
+          <FunnelForm
+            entry={entry}
+            header={
+              <div className="mb-12 sm:mb-14">
+                <p className="text-center font-mono text-xs uppercase tracking-[0.22em] text-glow">
+                  {FUNNEL_COPY.eyebrow}
+                </p>
+                <h2 className="font-display mx-auto mt-4 max-w-[16ch] text-center text-3xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+                  {FUNNEL_COPY.title}
+                </h2>
+                <p className="mx-auto mt-4 max-w-[46ch] text-center text-base leading-relaxed text-ink-dim">
+                  {FUNNEL_COPY.intro}
+                </p>
+              </div>
+            }
+          />
         </div>
       </div>
     </main>

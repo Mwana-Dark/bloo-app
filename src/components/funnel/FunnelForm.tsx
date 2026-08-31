@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { CONTACT_EMAIL } from "@/lib/data";
+import { CalendlyInline } from "./CalendlyInline";
 import {
   BUDGETS,
   CALENDLY_URL,
@@ -119,7 +120,17 @@ function Field({
 const INPUT_CLASS =
   "w-full rounded-xl border border-white/12 bg-night-900/70 px-4 py-3.5 text-base text-ink placeholder:text-ink-faint transition-colors duration-200 focus:border-volt focus:outline-none";
 
-export function FunnelForm({ entry }: { entry: FunnelEntry | null }) {
+export function FunnelForm({
+  entry,
+  header,
+}: {
+  entry: FunnelEntry | null;
+  /* Entête de la page, rendue par le composant serveur et passée ici
+     pour que la confirmation puisse la remplacer : laisser « Quatre
+     questions. Pas une de plus. » au-dessus de « Votre demande a bien
+     été reçue » donnerait deux titres qui se contredisent. */
+  header?: React.ReactNode;
+}) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState(1);
   const [answers, setAnswers] = useState<Answers>({
@@ -135,6 +146,11 @@ export function FunnelForm({ entry }: { entry: FunnelEntry | null }) {
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  /* Passe à vrai sur l'événement `calendly.event_scheduled`. Le
+     calendrier reste monté : c'est lui qui affiche le récapitulatif du
+     rendez-vous, on ne fait que changer le texte au-dessus. */
+  const [booked, setBooked] = useState(false);
+  const onScheduled = useCallback(() => setBooked(true), []);
 
   /* Horodatage posé après le montage : appeler Date.now() pendant le
      rendu rendrait celui-ci impur. */
@@ -204,50 +220,102 @@ export function FunnelForm({ entry }: { entry: FunnelEntry | null }) {
   /* ---------------------------------------------------------------- */
   if (status === "sent") {
     return (
-      <div className="mx-auto max-w-[560px] text-center">
-        <span
-          aria-hidden
-          className="mx-auto grid size-16 place-items-center rounded-full border border-volt/40 bg-volt/12 text-glow"
-        >
-          <CheckIcon size={30} weight="bold" />
-        </span>
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          className="font-display mt-8 text-3xl font-extrabold leading-tight tracking-tight text-ink outline-none sm:text-4xl"
-        >
-          {FUNNEL_COPY.success.title}
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-ink-dim">
-          {FUNNEL_COPY.success.next}
-        </p>
+      /* Le cadre s'élargit par rapport aux quatre étapes. Le seuil de
+         1120px n'est pas esthétique : en dessous de 1000px de largeur
+         utile, Calendly empile calendrier et créneaux et réclame
+         1433px de haut ; au-dessus, il passe côte à côte et tient dans
+         796px. On vise donc large pour rester du bon côté du seuil sur
+         un écran de bureau. */
+      <div className="mx-auto w-full max-w-[1120px]">
+        {/* `aria-live` : après la réservation, seul le texte change —
+            sans région active, un lecteur d'écran ne l'annoncerait
+            jamais. `polite` attend une pause plutôt que de couper. */}
+        <div aria-live="polite" className="mx-auto max-w-[560px] text-center">
+          <span
+            aria-hidden
+            className="mx-auto grid size-16 place-items-center rounded-full border border-volt/40 bg-volt/12 text-glow"
+          >
+            <CheckIcon size={30} weight="bold" />
+          </span>
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="font-display mt-8 text-3xl font-extrabold leading-tight tracking-tight text-ink outline-none sm:text-4xl"
+          >
+            {booked ? FUNNEL_COPY.success.scheduledTitle : FUNNEL_COPY.success.title}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-ink-dim">
+            {booked ? FUNNEL_COPY.success.scheduledNext : FUNNEL_COPY.success.next}
+          </p>
+        </div>
 
-        {/* Emplacement de prise de rendez-vous. Tant que l'URL est vide,
-            on affiche l'engagement de rappel plutôt qu'un cadre mort. */}
-        <div className="mt-8 rounded-2xl border border-white/10 bg-night-900/60 p-6">
-          {CALENDLY_URL ? (
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-volt px-7 text-base font-semibold text-white transition-colors duration-300 hover:bg-volt-deep"
-            >
-              {FUNNEL_COPY.success.calendlyCta}
-              <ArrowRightIcon size={18} aria-hidden />
-            </a>
-          ) : (
+        {/* Prise de rendez-vous. Sans URL configurée, on affiche
+            l'engagement de rappel plutôt qu'un cadre mort. */}
+        {CALENDLY_URL ? (
+          <div className="mt-12 sm:mt-14">
+            <div className="text-center">
+              <h2 className="font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+                {FUNNEL_COPY.success.calendarTitle}
+              </h2>
+              <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-relaxed text-ink-dim">
+                {FUNNEL_COPY.success.calendarHelp}
+              </p>
+            </div>
+
+            {/* La carte est BLANCHE, et c'est délibéré.
+
+                Calendly n'applique les couleurs personnalisées que sur
+                ses formules payantes : sur ce compte le widget reste
+                clair quoi qu'on lui envoie. Un cadre sombre laisserait
+                donc un rectangle blanc à angles droits flotter au
+                milieu — précisément la rupture qu'on veut éviter. En
+                donnant au cadre la couleur du widget, la jonction
+                disparaît : il ne reste qu'une surface claire, arrondie
+                et détourée, posée sur la nuit BLOO.
+
+                Le jour d'un passage à une formule payante, il suffira
+                de rendre ce fond sombre : les couleurs sont déjà
+                envoyées par CalendlyInline. */}
+            <div className="relative mt-8">
+              {/* Halo posé DERRIÈRE la carte, pas dedans : à
+                  l'intérieur, `overflow-hidden` le trancherait. */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -inset-x-8 -top-10 bottom-0 -z-10 rounded-full bg-volt/12 blur-[60px] lg:blur-[100px]"
+              />
+              {/* Même bordure dégradée que la carte d'offre vedette
+                  (voir Offers.tsx) : le calendrier devient une carte
+                  BLOO parmi les autres, pas un cadre inventé pour
+                  l'occasion. Le liseré reprend glow → volt → viole,
+                  donc le blanc du widget est tenu par les couleurs du
+                  site sur tout son pourtour. */}
+              <div className="overflow-hidden rounded-card bg-gradient-to-br from-glow/50 via-volt/60 to-viole/50 p-px shadow-[0_24px_80px_rgba(0,56,208,0.3)]">
+                <div className="overflow-hidden rounded-[calc(var(--radius-card)-1px)] bg-white">
+                  <CalendlyInline
+                    firstName={answers.firstName.trim()}
+                    email={answers.email.trim()}
+                    onScheduled={onScheduled}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="mx-auto mt-8 max-w-[560px] rounded-card border border-white/10 bg-night-900/60 p-6 text-center">
             <p className="text-sm leading-relaxed text-ink-dim">
               {FUNNEL_COPY.success.fallback}
             </p>
-          )}
-        </div>
+          </div>
+        )}
 
-        <Link
-          href="/"
-          className="mt-8 inline-block text-sm text-ink-faint underline decoration-white/20 underline-offset-4 transition-colors hover:text-ink"
-        >
-          Revenir au site
-        </Link>
+        <div className="text-center">
+          <Link
+            href="/"
+            className="mt-10 inline-block text-sm text-ink-faint underline decoration-white/20 underline-offset-4 transition-colors hover:text-ink"
+          >
+            Revenir au site
+          </Link>
+        </div>
       </div>
     );
   }
@@ -262,7 +330,11 @@ export function FunnelForm({ entry }: { entry: FunnelEntry | null }) {
     (step === 3 && answers.budget);
 
   return (
-    <div className="mx-auto max-w-[560px]">
+    /* L'entête reste hors du cadre de 560px : elle occupe la pleine
+       largeur de la page, exactement comme avant. */
+    <>
+      {header}
+      <div className="mx-auto max-w-[560px]">
       {entry && (
         <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-night-900/60 px-4 py-2 text-xs text-ink-dim">
           <span aria-hidden className="size-1.5 rounded-full bg-volt" />
@@ -484,6 +556,7 @@ export function FunnelForm({ entry }: { entry: FunnelEntry | null }) {
           )}
         </div>
       </form>
-    </div>
+      </div>
+    </>
   );
 }
