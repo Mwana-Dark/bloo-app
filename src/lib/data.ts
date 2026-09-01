@@ -3,6 +3,43 @@
 /*  Tout le contenu répétitif vit ici : une seule source de vérité.   */
 /* ------------------------------------------------------------------ */
 
+/* ==================================================================
+   ⚠️  LE SITE N'EST PAS PUBLIABLE EN L'ÉTAT.
+
+   Les constantes ci-dessous contiennent des MARQUEURS entre crochets
+   (MARQUEUR.*). Chacun attend une donnée réelle que personne ne peut
+   déduire du code :
+
+     [SIREN_ACTIF]                nouvelle immatriculation en cours
+     [DATE_IMMATRICULATION]       idem
+     [CODE_APE]                   attribué à l'immatriculation
+     [ADRESSE_EDITEUR]            adresse professionnelle publiable
+     [NOM_DIRECTEUR_PUBLICATION]  personne physique, art. 6 III LCEN
+     [PRENOM_NOM]                 fondateur, section « Qui est derrière »
+     [PHOTO_FONDATEUR]            fichier image dans /public/brand/
+     [MOBILE]                     ligne professionnelle, format E.164
+
+   L'ancien SIREN 980 292 510 correspond à une entreprise CESSÉE au
+   31/12/2025 (source : registre public INSEE). L'ancien code APE
+   déclaré ici, 5320Z, était faux : le code officiel de cette structure
+   cessée était 47.91A. Les deux ont été retirés plutôt que corrigés.
+
+   Tant qu'un seul marqueur subsiste, les mentions légales et les CGV
+   sont incomplètes et le site ne doit pas être mis en ligne.
+   ================================================================== */
+
+/** Rend un marqueur visible et greppable. Jamais une valeur inventée. */
+export const MARQUEUR = {
+  siren: "[SIREN_ACTIF]",
+  immatriculation: "[DATE_IMMATRICULATION]",
+  ape: "[CODE_APE]",
+  adresse: "[ADRESSE_EDITEUR]",
+  directeur: "[NOM_DIRECTEUR_PUBLICATION]",
+  fondateur: "[PRENOM_NOM]",
+  photo: "[PHOTO_FONDATEUR]",
+  mobile: "[MOBILE]",
+} as const;
+
 export const CONTACT_EMAIL = "contact@getbloo.fr";
 export const SITE_URL = "https://getbloo.fr";
 export const CTA_LABEL = "Parlons du projet";
@@ -13,7 +50,7 @@ export const NAV_LINKS = [
   { label: "Sites", href: "#sites" },
   { label: "Contenu vidéo", href: "#ugc" },
   { label: "Méthode", href: "#methode" },
-  { label: "Avis", href: "#avis" },
+  { label: "Le constat", href: "#constat" },
 ] as const;
 
 export type Service = {
@@ -60,11 +97,18 @@ export {
   SECONDARY_OFFERS,
   COMMITMENTS,
   QUOTE_REQUIRED,
-  formatStartingPrice,
+  PARCOURS,
+  CARE,
+  formatOfferPrice,
+  formatTierPrice,
+  formatCarePrice,
   formatPrice,
+  effectivePrice,
+  showsStruckPrice,
   depositAmount,
   balanceAmount,
   getOffer,
+  ondeDeChocEconomie,
 } from "./offers";
 export type { Offer, OfferTier, BillingType } from "./offers";
 
@@ -273,7 +317,41 @@ export const CRACKS_LABELS = [
 export const LEGAL = {
   brand: "BLOO",
   status: "Entreprise individuelle (micro-entreprise)",
-  siren: "980 292 510",
-  ape: "5320Z",
+  /*  Voir l'avertissement en tête de fichier : l'ancien SIREN
+      980 292 510 désigne une entreprise cessée, il ne peut pas être
+      republié. */
+  siren: MARQUEUR.siren,
+  immatriculation: MARQUEUR.immatriculation,
+  ape: MARQUEUR.ape,
+  adresse: MARQUEUR.adresse,
+  directeurPublication: MARQUEUR.directeur,
   email: CONTACT_EMAIL,
+  /*  Franchise en base : régime de droit commun de la micro-entreprise
+      tant que les seuils de l'article 293 B du CGI ne sont pas
+      dépassés. À revérifier à chaque exercice. */
+  tva: "TVA non applicable, article 293 B du Code général des impôts",
+} as const;
+
+/*  Hébergeur — informations relevées le 31 août 2026 sur les documents
+    officiels de Vercel (Data Processing Addendum, vercel.com/legal/dpa)
+    et confirmées par l'en-tête HTTP `server: Vercel` de getbloo.fr.
+    Vercel ne publie aucun numéro de téléphone : aucun n'est inventé
+    ici, la page renvoie au site officiel. */
+export const HEBERGEUR = {
+  raisonSociale: "Vercel Inc.",
+  forme: "société de droit du Delaware, États-Unis",
+  immatriculation: "5857312 (Delaware)",
+  adresse: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
+  site: "https://vercel.com",
+  telephone: null,
+} as const;
+
+/*  Qui est derrière BLOO. Structure solo assumée : jamais « notre
+    équipe », jamais « nos collaborateurs ». */
+export const FONDATEUR = {
+  nom: MARQUEUR.fondateur,
+  photo: MARQUEUR.photo,
+  mobile: MARQUEUR.mobile,
+  zone: "Istres · Bouches-du-Rhône",
+  disponibilite: "Du lundi au vendredi, 9 h – 19 h",
 } as const;

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { SITE_SLOTS } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
+import { ConceptBadge } from "@/components/site/ConceptBadge";
 import { CarouselDots } from "@/components/site/CarouselDots";
 import { useCarousel } from "@/lib/use-carousel";
 
@@ -28,11 +29,11 @@ export function SitesShowcase() {
               id="sites-title"
               className="font-display max-w-[16ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl"
             >
-              Des sites qui ne dorment pas.
+              Ce qu&apos;on sait produire.
             </h2>
-            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-dim">
-              Chaque projet est conçu sur mesure, du premier écran jusqu&apos;au
-              bouton qui déclenche le contact.
+            <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-ink-dim">
+              Des concepts créés pour montrer notre niveau d&apos;exécution.
+              Pas encore des clients : on n&apos;en invente pas.
             </p>
           </div>
           <div className="hidden gap-3 lg:flex">
@@ -73,6 +74,7 @@ export function SitesShowcase() {
             >
               <figure className="group">
                 <div className="relative aspect-3/2 overflow-hidden rounded-card border border-white/8 bg-night-900">
+                  <ConceptBadge />
                   {slot.src ? (
                     <Image
                       src={slot.src}
@@ -99,6 +101,7 @@ export function SitesShowcase() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-base font-medium text-ink">{slot.sector}</span>
+                  <span className="text-xs text-ink-faint">concept</span>
                 </figcaption>
               </figure>
             </li>

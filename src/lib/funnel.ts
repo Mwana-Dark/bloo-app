@@ -21,13 +21,16 @@ export const MIN_FILL_MS = 4000;
 /*  Étape 1 — profil                                                  */
 /* ------------------------------------------------------------------ */
 
+/*  « Particulier » a été retiré : les CGV de BLOO sont strictement
+    B2B et aucun médiateur de la consommation n'est désigné. Proposer
+    ce choix aurait laissé entrer des contrats que les conditions ne
+    couvrent pas. Tous les profils restants sont professionnels. */
 export const PROFILES = [
   { id: "entreprise", label: "Entreprise" },
   { id: "commerce", label: "Commerce local" },
   { id: "ecommerce", label: "E-commerce" },
   { id: "independant", label: "Indépendant ou freelance" },
   { id: "createur", label: "Créateur" },
-  { id: "particulier", label: "Particulier" },
   { id: "autre", label: "Autre" },
 ] as const;
 
@@ -54,11 +57,14 @@ export type NeedId = (typeof NEEDS)[number]["id"];
 /*  un message d'orientation, jamais un refus.                        */
 /* ------------------------------------------------------------------ */
 
-export const BUDGET_FLOOR = 500;
+/*  Plancher relevé : PRÉSENCE démarre à 1 090 € au tarif de lancement.
+    Une tranche « 500 – 1 000 € » ne permet donc pas d'y accéder, et la
+    marquer comme confortable reviendrait à laisser croire le contraire. */
+export const BUDGET_FLOOR = 1000;
 
 export const BUDGETS = [
   { id: "under-500", label: "Moins de 500 €", isLow: true },
-  { id: "500-1000", label: "500 – 1 000 €", isLow: false },
+  { id: "500-1000", label: "500 – 1 000 €", isLow: true },
   { id: "1000-2500", label: "1 000 – 2 500 €", isLow: false },
   { id: "2500-5000", label: "2 500 – 5 000 €", isLow: false },
   { id: "5000-plus", label: "5 000 € et plus", isLow: false },
@@ -79,9 +85,7 @@ export const OFFER_TO_NEED: Record<string, NeedId> = {
   presence: "site",
   signal: "video",
   "onde-de-choc": "site-video",
-  "bloo-start": "site",
   "bloo-audit": "unsure",
-  "bloo-care": "site",
 };
 
 export type FunnelEntry = { offerId: string; offerName: string; need: NeedId };
@@ -114,11 +118,12 @@ const HIGH_BUDGET: Record<NeedId, Recommendation> = {
 };
 
 /*  Sous le plancher, on oriente vers ce qui tient réellement dans le
-    budget : la landing page répond à un besoin de site à 490 €, là où
-    PRÉSENCE démarre à 790 €. */
+    budget. BLOO START a été retiré du catalogue : il cannibalisait
+    PRÉSENCE. Restent l'audit, accessible, et le premier palier de
+    SIGNAL. */
 const LOW_BUDGET: Record<NeedId, Recommendation> = {
-  site: { offerId: "bloo-start", label: "BLOO START" },
-  video: { offerId: "signal", label: "SIGNAL" },
+  site: { offerId: "bloo-audit", label: "BLOO AUDIT" },
+  video: { offerId: "signal", label: "SIGNAL START" },
   "site-video": { offerId: "bloo-audit", label: "BLOO AUDIT" },
   unsure: { offerId: "bloo-audit", label: "BLOO AUDIT" },
 };
@@ -151,7 +156,7 @@ export const FUNNEL_COPY = {
       trois montants cités correspondent aux offres réellement
       disponibles à ce niveau. */
   lowBudgetNotice:
-    "Merci pour votre transparence. La plupart des projets BLOO démarrent au-dessus de ce budget, mais plusieurs options restent accessibles : un audit de votre présence digitale à partir de 149 €, un premier pack de contenu à partir de 390 €, ou une landing page sur mesure à partir de 490 €. Dites-nous votre besoin, nous vous répondrons honnêtement.",
+    "Merci pour votre transparence. Un site sur mesure démarre au-dessus de ce budget, et vous le dire tout de suite vaut mieux que de vous faire perdre un rendez-vous. Deux portes restent ouvertes : un audit de votre présence digitale à 149 €, qui vous donne les priorités sans engagement, ou un premier pack de vidéos verticales. Dites-nous votre besoin, nous vous répondrons franchement.",
   /*  Le champ libre existe pour tout le monde ; il passe simplement au
       premier plan quand le contexte a le plus de chances de manquer. */
   descriptionLabel: "Une idée, un projet ou un problème que vous voulez résoudre ?",

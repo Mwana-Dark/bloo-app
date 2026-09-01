@@ -6,9 +6,18 @@
 /*  stockés en nombre (unité : euro) pour rester calculables, et mis   */
 /*  en forme à l'affichage.                                           */
 /*                                                                    */
-/*  Les identifiants Stripe sont volontairement vides : le paiement    */
-/*  sera branché dans un second temps. Aucune clé ni secret ici.       */
+/*  Deux montants par offre :                                         */
+/*    — `publicPrice` : le tarif de référence ;                       */
+/*    — `launchPrice` : le tarif de lancement, ou `null`.             */
+/*  L'affichage barré et le badge dépendent de `config/lancement`,     */
+/*  jamais d'un booléen écrit ici.                                    */
+/*                                                                    */
+/*  Aucun paiement n'est branché : le site public ne comporte ni      */
+/*  bouton d'achat, ni panier, ni lien de paiement. Tout passe par le */
+/*  formulaire, puis par un devis.                                    */
 /* ------------------------------------------------------------------ */
+
+import { lancementEnCours } from "@/config/lancement";
 
 export type BillingType = "one-time" | "recurring";
 
@@ -24,33 +33,42 @@ export type Offer = {
   features: string[];
   /** Bénéfice de fond, une ligne, affiché en pied de carte. */
   benefit: string;
-  /** Prix plancher. `null` quand l'offre se chiffre uniquement sur devis. */
-  startingPrice: number | null;
+  /** Tarif de référence. `null` quand l'offre se chiffre sur devis. */
+  publicPrice: number | null;
+  /** Tarif de lancement, `null` quand l'offre n'en a pas. */
+  launchPrice: number | null;
   currency: "EUR";
   billingType: BillingType;
   /** Cadence affichée pour les offres récurrentes ("mois"). */
   billingPeriod?: string;
+  /** Durée minimale, formulée telle qu'elle est annoncée au client. */
+  commitment?: string;
+  /** BLOO CARE est indissociable de l'offre. */
+  requiresCare?: boolean;
   /** Carte affichée dans la section Offres de la page d'accueil. */
   isPrimary: boolean;
   /** Interrupteur : une offre désactivée disparaît de toute la page. */
   isEnabled: boolean;
   /** Mise en avant visuelle « Le choix BLOO ». */
   isHighlighted: boolean;
-  /** À remplir quand le paiement sera branché. */
-  stripePriceId: string;
-  /** Paliers internes, jamais présentés comme des offres distinctes. */
+  /** Paliers présentés dans la carte, avec leur volume chiffré. */
   tiers?: OfferTier[];
 };
 
 export type OfferTier = {
   id: string;
   name: string;
-  /** Volume mensuel indicatif, formulé sans promesse de résultat. */
+  /** Volume mensuel ou total, toujours chiffré. */
   volume: string;
   description: string;
-  startingPrice: number;
+  publicPrice: number;
+  launchPrice: number | null;
+  billingType: BillingType;
+  billingPeriod?: string;
+  commitment?: string;
+  /** Précision de capacité, uniquement si elle est vraie. */
+  note?: string;
   isEnabled: boolean;
-  stripePriceId: string;
 };
 
 /* ------------------------------------------------------------------ */
@@ -61,16 +79,45 @@ export type OfferTier = {
 
 export const DEPOSIT_RATE = 0.5;
 
+/** Montant réellement dû aujourd'hui, lancement compris. */
+export function effectivePrice(offer: Offer): number | null {
+  if (offer.launchPrice !== null && lancementEnCours()) return offer.launchPrice;
+  return offer.publicPrice;
+}
+
+export function tierEffectivePrice(tier: OfferTier): number {
+  if (tier.launchPrice !== null && lancementEnCours()) return tier.launchPrice;
+  return tier.publicPrice;
+}
+
+/** Vrai quand le prix public doit s'afficher barré à côté du prix réel. */
+export function showsStruckPrice(offer: Offer): boolean {
+  return (
+    offer.launchPrice !== null &&
+    offer.publicPrice !== null &&
+    offer.launchPrice < offer.publicPrice &&
+    lancementEnCours()
+  );
+}
+
+export function tierShowsStruckPrice(tier: OfferTier): boolean {
+  return (
+    tier.launchPrice !== null &&
+    tier.launchPrice < tier.publicPrice &&
+    lancementEnCours()
+  );
+}
+
 export function depositAmount(offer: Offer): number | null {
-  if (offer.billingType === "recurring" || offer.startingPrice === null) return null;
-  return Math.round(offer.startingPrice * DEPOSIT_RATE);
+  const price = effectivePrice(offer);
+  if (offer.billingType === "recurring" || price === null) return null;
+  return Math.round(price * DEPOSIT_RATE);
 }
 
 export function balanceAmount(offer: Offer): number | null {
   const deposit = depositAmount(offer);
-  return deposit === null || offer.startingPrice === null
-    ? null
-    : offer.startingPrice - deposit;
+  const price = effectivePrice(offer);
+  return deposit === null || price === null ? null : price - deposit;
 }
 
 /* ------------------------------------------------------------------ */
@@ -87,13 +134,53 @@ export function formatPrice(amount: number): string {
   return eur.format(amount);
 }
 
-/** « À partir de 790 € », « À partir de 59 € / mois », « Sur devis ». */
-export function formatStartingPrice(offer: Offer): string {
-  if (offer.startingPrice === null) return "Sur devis";
-  const price = formatPrice(offer.startingPrice);
+/** « 1 090 € », « 890 € / mois », « Sur devis ». */
+export function formatOfferPrice(offer: Offer): string {
+  const price = effectivePrice(offer);
+  if (price === null) return "Sur devis";
   return offer.billingPeriod
-    ? `À partir de ${price} / ${offer.billingPeriod}`
-    : `À partir de ${price}`;
+    ? `${formatPrice(price)} / ${offer.billingPeriod}`
+    : formatPrice(price);
+}
+
+export function formatTierPrice(tier: OfferTier): string {
+  const price = tierEffectivePrice(tier);
+  return tier.billingPeriod
+    ? `${formatPrice(price)} / ${tier.billingPeriod}`
+    : formatPrice(price);
+}
+
+/* ------------------------------------------------------------------ */
+/*  BLOO CARE — la maintenance, jamais appelée autrement.             */
+/* ------------------------------------------------------------------ */
+
+export const CARE = {
+  id: "bloo-care",
+  name: "BLOO CARE",
+  subtitle: "Maintenance et suivi",
+  tagline: "Un site qui reste en ligne, rapide et à jour. Sans y penser.",
+  price: 69,
+  currency: "EUR" as const,
+  billingPeriod: "mois",
+  commitment: "Engagement 12 mois, puis résiliable à tout moment avec 15 jours de préavis.",
+  included: [
+    "Hébergement haute performance",
+    "Certificat SSL et mises à jour de sécurité",
+    "Sauvegardes automatiques",
+    "30 minutes de modifications par mois : textes, photos, tarifs, horaires",
+    "Support par email, réponse sous 24 h ouvrées",
+    "Surveillance de disponibilité",
+  ],
+  excludedTitle: "Ce que BLOO CARE ne couvre pas",
+  excluded:
+    "Nouvelle page, nouvelle fonctionnalité, refonte graphique, campagne publicitaire : ce sont des prestations à part, devisées avant exécution. Vous ne recevrez jamais une facture que vous n'avez pas validée.",
+  ownershipTitle: "Le site est à vous, dès la livraison.",
+  ownership:
+    "Le nom de domaine est enregistré à votre nom. Le code vous est transféré sur simple demande. Si vous arrêtez BLOO CARE, nous migrons le site vers votre hébergement, une fois, gratuitement. Engagement 12 mois, puis résiliable à tout moment avec 15 jours de préavis.",
+} as const;
+
+export function formatCarePrice(): string {
+  return `${formatPrice(CARE.price)} / ${CARE.billingPeriod}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -121,17 +208,19 @@ export const OFFERS: Offer[] = [
       "SEO technique de base",
       "Métadonnées et favicon",
       "Optimisation des performances",
-      "Mise en ligne",
+      "Mise en ligne et prise en main",
       "2 cycles de modifications",
+      "Le site vous appartient",
     ],
     benefit: "Le socle : sans lui, tout le reste tombe.",
-    startingPrice: 790,
+    publicPrice: 1490,
+    launchPrice: 1090,
     currency: "EUR",
     billingType: "one-time",
+    requiresCare: true,
     isPrimary: true,
     isEnabled: true,
     isHighlighted: false,
-    stripePriceId: "",
   },
   {
     id: "signal",
@@ -140,52 +229,62 @@ export const OFFERS: Offer[] = [
     subtitle: "Contenu vidéo",
     tagline: "Faites du bruit. Pas du contenu.",
     description:
-      "Des concepts, des accroches et une direction créative avant tout. On écrit, on produit, on monte, on décline : ce que vous récupérez, ce sont des vidéos qu'on regarde jusqu'au bout.",
+      "Des concepts, des accroches et une direction créative avant tout. On écrit, on produit, on monte : ce que vous récupérez, ce sont des vidéos qu'on regarde jusqu'au bout.",
     features: [
       "Concepts et angles créatifs",
       "Accroches travaillées pour les premières secondes",
       "Storytelling et direction créative",
       "Production et montage",
       "Formats verticaux natifs",
-      "Variations créatives pour tester",
     ],
     benefit: "Sans signal, même la meilleure marque reste muette.",
-    startingPrice: 390,
+    /*  Le prix affiché sur la carte est celui du premier palier : les
+        trois paliers ci-dessous sont montrés en entier, chacun avec son
+        volume et son mode de facturation. */
+    publicPrice: 690,
+    launchPrice: 490,
     currency: "EUR",
     billingType: "one-time",
     isPrimary: true,
     isEnabled: true,
     isHighlighted: false,
-    stripePriceId: "",
-    /* Paliers internes : ils structurent le devis et le futur tunnel,
-       jamais la navigation. Ils ne sont pas affichés sur la page. */
     tiers: [
       {
         id: "signal-start",
-        name: "SIGNAL START",
-        volume: "3 vidéos",
+        name: "SIGNAL START — 4 vidéos",
+        volume: "4 vidéos verticales",
         description: "Pour tester un angle et voir ce que ça donne.",
-        startingPrice: 390,
+        publicPrice: 690,
+        launchPrice: 490,
+        billingType: "one-time",
         isEnabled: true,
-        stripePriceId: "",
       },
       {
         id: "signal-flow",
-        name: "SIGNAL FLOW",
+        name: "SIGNAL FLOW — 8 vidéos par mois",
         volume: "8 vidéos par mois",
         description: "Le rythme de croisière : de quoi exister en continu.",
-        startingPrice: 890,
+        publicPrice: 890,
+        launchPrice: null,
+        billingType: "recurring",
+        billingPeriod: "mois",
+        commitment: "3 mois minimum",
         isEnabled: true,
-        stripePriceId: "",
       },
       {
         id: "signal-domination",
-        name: "SIGNAL DOMINATION",
+        name: "SIGNAL DOMINATION — 20 vidéos par mois",
         volume: "20 vidéos par mois",
-        description: "Production régulière et volumineuse, pour occuper le terrain.",
-        startingPrice: 1890,
+        description: "Production régulière et pilotage éditorial, pour occuper le terrain.",
+        publicPrice: 1890,
+        launchPrice: null,
+        billingType: "recurring",
+        billingPeriod: "mois",
+        commitment: "3 mois minimum",
+        /*  Formulé comme un fait de capacité, pas comme une rareté
+            commerciale : la production est assurée par une personne. */
+        note: "Places limitées : la production est assurée par une seule personne.",
         isEnabled: true,
-        stripePriceId: "",
       },
     ],
   },
@@ -199,25 +298,30 @@ export const OFFERS: Offer[] = [
       "Le site et le contenu conçus ensemble : même identité, même direction artistique, même ton, même logique de conversion. Ce n'est pas deux prestations côte à côte, c'est une seule marque qui parle d'une seule voix.",
     features: [
       "Tout PRÉSENCE",
-      "Tout SIGNAL",
+      "SIGNAL START : 4 vidéos verticales",
       "Direction artistique unique sur les deux",
       "Message et ton alignés partout",
       "Parcours de conversion cohérent du contenu au site",
+      "Le site vous appartient",
     ],
     benefit: "Une marque qu'on reconnaît avant même de lire son nom.",
-    startingPrice: 1090,
+    /*  2 180 € = 1 490 (PRÉSENCE) + 690 (SIGNAL START) aux tarifs
+        publics. L'écart affiché est calculé, jamais écrit à la main :
+        voir `ondeDeChocEconomie()`. */
+    publicPrice: 2180,
+    launchPrice: 1390,
     currency: "EUR",
     billingType: "one-time",
+    requiresCare: true,
     isPrimary: true,
     isEnabled: true,
     isHighlighted: true,
-    stripePriceId: "",
   },
 
-  /* ---------------- Offres secondaires ----------------
-     Hors de la section principale. Basculer `isEnabled` suffit à les
-     retirer partout. BLOO CARE se propose après un projet, jamais en
-     entrée de tunnel. */
+  /* ---------------- Offre secondaire ----------------
+     BLOO AUDIT n'est pas une porte d'entrée : il n'apparaît ni dans les
+     cartes principales, ni dans le tunnel. Il se mentionne sous les
+     offres et dans la FAQ. */
   {
     id: "bloo-audit",
     index: "—",
@@ -225,72 +329,22 @@ export const OFFERS: Offer[] = [
     subtitle: "Analyse de présence digitale",
     tagline: "Ce que vos clients voient vraiment.",
     description:
-      "On regarde votre présence comme le fait un prospect : première impression, crédibilité, site, mobile, appels à l'action, conversion, identité, cohérence. Vous repartez avec ce qui bloque et par quoi commencer.",
+      "On regarde votre présence comme le fait un prospect : première impression, crédibilité, site, mobile, appels à l'action, conversion, identité, cohérence. Restitution écrite avec ce qui bloque et par quoi commencer.",
     features: [
       "Première impression et crédibilité",
       "Analyse du site et de l'expérience mobile",
       "Appels à l'action et parcours de conversion",
       "Identité et cohérence de marque",
-      "Priorités classées par impact",
+      "Restitution écrite, priorités classées par impact",
     ],
-    benefit: "Une porte d'entrée, pas un produit principal.",
-    startingPrice: 149,
+    benefit: "Un état des lieux, pas un produit principal.",
+    publicPrice: 149,
+    launchPrice: null,
     currency: "EUR",
     billingType: "one-time",
     isPrimary: false,
     isEnabled: true,
     isHighlighted: false,
-    stripePriceId: "",
-  },
-  {
-    id: "bloo-start",
-    index: "—",
-    name: "BLOO START",
-    subtitle: "Landing page sur mesure",
-    tagline: "Une seule page, mais la bonne.",
-    description:
-      "Une landing page sur mesure pour un projet sérieux au périmètre défini : indépendant, commerce, lancement, événement, produit. Ce n'est pas une offre low-cost illimitée.",
-    features: [
-      "Page unique conçue sur mesure",
-      "Responsive mobile et desktop",
-      "Structure orientée conversion",
-      "Formulaire de contact",
-      "Mise en ligne",
-    ],
-    benefit: "Le format juste quand un site complet serait prématuré.",
-    startingPrice: 490,
-    currency: "EUR",
-    billingType: "one-time",
-    isPrimary: false,
-    isEnabled: true,
-    isHighlighted: false,
-    stripePriceId: "",
-  },
-  {
-    id: "bloo-care",
-    index: "—",
-    name: "BLOO CARE",
-    subtitle: "Maintenance et suivi",
-    tagline: "Votre site reste en vie.",
-    description:
-      "Hébergement, surveillance, sauvegardes et petites mains courantes. Proposé après un projet PRÉSENCE ou ONDE DE CHOC, jamais seul.",
-    features: [
-      "Hébergement",
-      "Surveillance et disponibilité",
-      "Sauvegardes",
-      "Corrections techniques mineures",
-      "Petites modifications",
-      "Support",
-    ],
-    benefit: "Un site laissé sans suivi vieillit vite.",
-    startingPrice: 59,
-    currency: "EUR",
-    billingType: "recurring",
-    billingPeriod: "mois",
-    isPrimary: false,
-    isEnabled: true,
-    isHighlighted: false,
-    stripePriceId: "",
   },
 ];
 
@@ -301,11 +355,18 @@ export const OFFERS: Offer[] = [
 /** Les cartes de la section Offres, dans l'ordre. */
 export const PRIMARY_OFFERS = OFFERS.filter((o) => o.isPrimary && o.isEnabled);
 
-/** Les offres complémentaires activées, pour un usage hors section principale. */
+/** Les offres complémentaires activées, hors section principale. */
 export const SECONDARY_OFFERS = OFFERS.filter((o) => !o.isPrimary && o.isEnabled);
 
 export function getOffer(id: string): Offer | undefined {
   return OFFERS.find((o) => o.id === id && o.isEnabled);
+}
+
+/** Écart entre le prix public d'ONDE DE CHOC et son tarif de lancement. */
+export function ondeDeChocEconomie(): number | null {
+  const o = getOffer("onde-de-choc");
+  if (!o || o.publicPrice === null || o.launchPrice === null) return null;
+  return o.publicPrice - o.launchPrice;
 }
 
 /* ------------------------------------------------------------------ */
@@ -327,8 +388,12 @@ export const QUOTE_REQUIRED = [
     l'inventer. */
 export const COMMITMENTS = [
   {
-    title: "Conçu sur mesure",
-    text: "Pas de gabarit racheté ni de thème habillé. Votre site est dessiné pour votre marque.",
+    title: "Pas de thème générique",
+    text: "Ni WordPress préfabriqué, ni template acheté. Un système de composants maison, adapté à votre marque, votre contenu et vos clients.",
+  },
+  {
+    title: "Délai annoncé",
+    text: "En ligne en 10 jours ouvrés à compter de la réception de vos éléments.",
   },
   {
     title: "2 cycles de retours",
@@ -339,7 +404,24 @@ export const COMMITMENTS = [
     text: "La moitié au lancement, le solde à la livraison.",
   },
   {
-    title: "Périmètre annoncé",
-    text: "Le prix de départ correspond à un périmètre précis. Au-delà, c'est un devis, pas une surprise.",
+    title: "Vous restez propriétaire",
+    text: "Site, nom de domaine, contenus. Tout est à vous, dès la livraison.",
   },
+  {
+    title: "Périmètre annoncé",
+    text: "Le prix affiché correspond à un périmètre précis. Au-delà, c'est un devis, pas une surprise.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Parcours commercial — aucun paiement en ligne.                    */
+/* ------------------------------------------------------------------ */
+
+export const PARCOURS = [
+  { step: "01", label: "Formulaire", text: "Quatre questions, deux minutes." },
+  { step: "02", label: "Appel de cadrage", text: "On regarde ensemble ce dont vous avez besoin." },
+  { step: "03", label: "Proposition et devis", text: "Périmètre, prix et délai, écrits noir sur blanc." },
+  { step: "04", label: "Acompte 50 %", text: "Par virement, à la signature du devis." },
+  { step: "05", label: "Production", text: "Deux cycles de retours compris." },
+  { step: "06", label: "Livraison", text: "Mise en ligne et prise en main." },
 ];

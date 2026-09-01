@@ -2,12 +2,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { CTA_LABEL } from "@/lib/data";
+import { dateFinLisible, lancementEnCours } from "@/config/lancement";
 import {
   COMMITMENTS,
   PRIMARY_OFFERS,
   QUOTE_REQUIRED,
-  formatStartingPrice,
+  SECONDARY_OFFERS,
+  CARE,
+  formatCarePrice,
+  formatOfferPrice,
+  formatPrice,
+  formatTierPrice,
+  ondeDeChocEconomie,
+  showsStruckPrice,
+  tierShowsStruckPrice,
   type Offer,
+  type OfferTier,
 } from "@/lib/offers";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -15,18 +25,52 @@ import { Reveal } from "@/components/motion/Reveal";
    ONDE DE CHOC est plus large, cadrée d'un dégradé aux couleurs du
    logo et porte le seul bouton de la section.
 
-   Aucun prix n'est écrit ici : tout vient de `lib/offers`. */
+   Aucun prix n'est écrit ici : tout vient de `lib/offers`, et
+   l'affichage du barré comme du badge dépend de `config/lancement`.
 
-/* Le prix est un plancher, jamais un forfait : la mention « à partir
-   de » et le rappel du devis restent solidaires du montant. */
+   Aucun bouton d'achat : tous les liens mènent au formulaire. */
+
+/* Le prix public reste visible, barré, tant que le lancement court :
+   un tarif promotionnel sans référence n'a pas de sens, et l'annoncer
+   ainsi est ce que le droit de la consommation attend. */
 function Price({ offer, large = false }: { offer: Offer; large?: boolean }) {
+  const strike = showsStruckPrice(offer);
   return (
-    <p
-      className={`font-display font-bold text-ink ${
-        large ? "text-2xl lg:text-3xl" : "text-xl"
-      }`}
-    >
-      {formatStartingPrice(offer)}
+    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      {strike && offer.publicPrice !== null && (
+        <span className="text-base text-ink-faint line-through decoration-ink-faint/60">
+          {formatPrice(offer.publicPrice)}
+        </span>
+      )}
+      <span
+        className={`font-display font-bold text-ink ${
+          large ? "text-3xl lg:text-4xl" : "text-2xl"
+        }`}
+      >
+        {formatOfferPrice(offer)}
+      </span>
+    </p>
+  );
+}
+
+/* Badge de lancement : la date, rien d'autre. Aucun compteur de places,
+   aucune urgence fabriquée. Il disparaît de lui-même à l'échéance. */
+function LaunchBadge() {
+  if (!lancementEnCours()) return null;
+  return (
+    <span className="inline-flex items-center rounded-full border border-glow/35 bg-glow/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-glow">
+      Tarif de lancement — jusqu&apos;au {dateFinLisible()}
+    </span>
+  );
+}
+
+/* BLOO CARE est indissociable des offres de site : le dire sur la
+   carte, pas dans une note de bas de page. */
+function CareRequirement() {
+  return (
+    <p className="mt-4 rounded-xl border border-white/10 bg-night-800/60 px-4 py-3 text-[0.82rem] leading-relaxed text-ink-dim">
+      <span className="font-semibold text-ink">{CARE.name}</span> inclus et
+      obligatoire : {formatCarePrice()}, engagement 12 mois.
     </p>
   );
 }
@@ -47,9 +91,53 @@ function FeatureList({ items, dense }: { items: string[]; dense?: boolean }) {
   );
 }
 
+/* Les trois paliers de SIGNAL, chacun avec son volume chiffré et son
+   mode de facturation. Un palier ponctuel et deux abonnements : la
+   distinction doit se lire sans effort. */
+function TierList({ tiers }: { tiers: OfferTier[] }) {
+  return (
+    <ul className="mt-6 flex flex-col gap-3">
+      {tiers
+        .filter((t) => t.isEnabled)
+        .map((tier) => (
+          <li
+            key={tier.id}
+            className="rounded-xl border border-white/10 bg-night-800/50 px-4 py-3.5"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <span className="text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-glow">
+                {tier.name}
+              </span>
+              <span className="flex items-baseline gap-2">
+                {tierShowsStruckPrice(tier) && (
+                  <span className="text-xs text-ink-faint line-through">
+                    {formatPrice(tier.publicPrice)}
+                  </span>
+                )}
+                <span className="font-display text-base font-bold text-ink">
+                  {formatTierPrice(tier)}
+                </span>
+              </span>
+            </div>
+            <p className="mt-1.5 text-[0.82rem] leading-snug text-ink-dim">
+              {tier.volume} · {tier.description}
+            </p>
+            {(tier.commitment || tier.note) && (
+              <p className="mt-1.5 text-[0.76rem] leading-snug text-ink-faint">
+                {[tier.commitment, tier.note].filter(Boolean).join(" · ")}
+              </p>
+            )}
+          </li>
+        ))}
+    </ul>
+  );
+}
+
 export function Offers() {
   const standard = PRIMARY_OFFERS.filter((o) => !o.isHighlighted);
   const featured = PRIMARY_OFFERS.find((o) => o.isHighlighted);
+  const economie = ondeDeChocEconomie();
+  const audit = SECONDARY_OFFERS.find((o) => o.id === "bloo-audit");
 
   return (
     <section id="offres" className="relative py-24 lg:py-36" aria-labelledby="offres-title">
@@ -69,8 +157,13 @@ export function Offers() {
           </h2>
           <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-ink-dim sm:text-lg">
             Trois offres, une logique : exister, émettre, tout embarquer.
-            Les montants indiqués sont des prix de départ.
+            Rien ne se paie en ligne : chaque parcours passe par un devis.
           </p>
+          {lancementEnCours() && (
+            <div className="mt-6">
+              <LaunchBadge />
+            </div>
+          )}
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1fr_1.3fr] lg:items-stretch">
@@ -89,22 +182,27 @@ export function Offers() {
                 <div className="mt-5">
                   <Price offer={offer} />
                 </div>
+                {offer.requiresCare && <CareRequirement />}
                 <p className="mt-5 text-base font-medium text-ink">{offer.tagline}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink-dim">
                   {offer.description}
                 </p>
-                <FeatureList items={offer.features} dense={offer.features.length > 8} />
+                {offer.tiers ? (
+                  <TierList tiers={offer.tiers} />
+                ) : (
+                  <FeatureList items={offer.features} dense={offer.features.length > 8} />
+                )}
                 {/* Le bénéfice suit la liste au lieu d'être poussé en pied :
                     les offres n'ont pas le même nombre de lignes, un
                     `mt-auto` creuserait un vide au milieu des plus courtes. */}
                 <p className="mt-7 text-sm text-ink-dim">{offer.benefit}</p>
                 {/* Le clic transmet l'offre : le tunnel s'ouvre avec le
-                    besoin correspondant déjà coché. */}
+                    besoin correspondant déjà coché. Aucun paiement. */}
                 <Link
                   href={{ pathname: "/demarrer", query: { offre: offer.id } }}
                   className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/14 px-6 text-sm font-semibold text-ink transition-colors duration-300 hover:border-glow/50 hover:text-glow"
                 >
-                  Choisir {offer.name}
+                  Discuter de {offer.name}
                 </Link>
               </article>
             </Reveal>
@@ -144,6 +242,15 @@ export function Offers() {
                     <div className="mt-5">
                       <Price offer={featured} large />
                     </div>
+                    {/* L'écart est calculé depuis les deux montants, jamais
+                        écrit à la main : il ne peut pas devenir faux. */}
+                    {economie !== null && showsStruckPrice(featured) && (
+                      <p className="mt-2 text-sm font-medium text-glow">
+                        {formatPrice(economie)} de moins que les deux offres
+                        séparément.
+                      </p>
+                    )}
+                    {featured.requiresCare && <CareRequirement />}
                     <p className="mt-5 text-lg font-medium text-ink">{featured.tagline}</p>
                     <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-ink-dim lg:text-base">
                       {featured.description}
@@ -176,13 +283,31 @@ export function Offers() {
           </p>
         </Reveal>
 
+        {/* BLOO AUDIT : mentionné, jamais mis en avant. Ce n'est pas une
+            porte d'entrée, et la page ne doit pas le laisser croire. */}
+        {audit && (
+          <Reveal delay={0.12}>
+            <p className="mx-auto mt-4 max-w-[76ch] text-center text-sm leading-relaxed text-ink-faint">
+              Vous hésitez encore ?{" "}
+              <Link
+                href={{ pathname: "/demarrer", query: { offre: audit.id } }}
+                className="text-ink-dim underline decoration-white/20 underline-offset-4 transition-colors hover:text-ink"
+              >
+                {audit.name} — {audit.subtitle.toLowerCase()},{" "}
+                {formatOfferPrice(audit)}
+              </Link>
+              . Un état des lieux écrit, sans engagement.
+            </p>
+          </Reveal>
+        )}
+
         {/* Nos engagements : uniquement des faits vérifiables */}
         <Reveal delay={0.15}>
           <div className="mt-16 border-t border-white/8 pt-12 lg:mt-20">
             <h3 className="font-display text-center text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
               Nos engagements
             </h3>
-            <ul className="mx-auto mt-10 grid max-w-[1100px] grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mx-auto mt-10 grid max-w-[1100px] grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {COMMITMENTS.map((c) => (
                 <li key={c.title}>
                   <span aria-hidden className="block h-px w-8 bg-volt" />

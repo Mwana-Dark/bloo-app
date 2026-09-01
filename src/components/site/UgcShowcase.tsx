@@ -6,6 +6,7 @@ import { ArrowLeftIcon, ArrowRightIcon, PlayIcon } from "@phosphor-icons/react/d
 import { UGC_PHOTO_SLOTS, UGC_VIDEO } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
 import { CarouselDots } from "@/components/site/CarouselDots";
+import { ConceptBadge } from "@/components/site/ConceptBadge";
 import { useCarousel } from "@/lib/use-carousel";
 
 /*  Portfolio UGC : une piste horizontale à hauteur fixe, sur mobile
@@ -54,6 +55,7 @@ function VideoTile() {
 
   return (
     <div ref={box} className="relative h-full w-full overflow-hidden rounded-card border border-white/8 bg-night-900">
+      <ConceptBadge />
       <video
         ref={ref}
         className="absolute inset-0 h-full w-full object-cover"
@@ -103,7 +105,8 @@ export function UgcShowcase() {
             </h2>
             <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-ink-dim">
               Des formats verticaux tournés pour les codes des plateformes,
-              pensés pour la marque autant que pour l&apos;algorithme.
+              pensés pour la marque autant que pour l&apos;algorithme. Ce sont
+              des concepts, pas des campagnes clients.
             </p>
           </div>
           <div className="hidden gap-3 lg:flex">
@@ -152,6 +155,7 @@ export function UgcShowcase() {
               style={{ aspectRatio: `${slot.width}/${slot.height}` }}
             >
               <figure className="group relative h-full w-full overflow-hidden rounded-card border border-white/8 bg-night-900">
+                <ConceptBadge />
                 {slot.src ? (
                   <Image
                     src={slot.src}

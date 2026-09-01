@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT_EMAIL, LEGAL, NAV_LINKS, SERVICES } from "@/lib/data";
+import { CONTACT_EMAIL, FONDATEUR, LEGAL, NAV_LINKS, SERVICES } from "@/lib/data";
 
 /* Footer : logo officiel (lockup complet), navigation, services,
    contact et mentions légales. Aucun réseau social affiché tant
@@ -19,12 +19,44 @@ export function Footer() {
               className="h-10 w-auto"
             />
             <p className="mt-6 max-w-[36ch] text-base leading-relaxed text-ink-dim">
-              L&apos;agence qui transforme l&apos;attention en clients.
+              Le studio qui transforme l&apos;attention en clients.
               Sites et contenus vidéo, pensés pour être remarqués.
             </p>
+
+            {/* Preuves d'existence : une personne, un lieu, des horaires.
+                Les marqueurs restent visibles tant que la donnée manque —
+                voir l'avertissement en tête de lib/data.ts. */}
+            <ul className="mt-6 flex flex-col gap-2 text-sm text-ink-dim">
+              <li>
+                {FONDATEUR.nom.startsWith("[") ? (
+                  <span className="rounded-md border border-dashed border-glow/40 bg-volt/8 px-2 py-0.5 font-mono text-[13px] text-glow">
+                    {FONDATEUR.nom}
+                  </span>
+                ) : (
+                  FONDATEUR.nom
+                )}
+              </li>
+              <li>{FONDATEUR.zone}</li>
+              <li>{FONDATEUR.disponibilite}</li>
+              <li>
+                {FONDATEUR.mobile.startsWith("[") ? (
+                  <span className="rounded-md border border-dashed border-glow/40 bg-volt/8 px-2 py-0.5 font-mono text-[13px] text-glow">
+                    {FONDATEUR.mobile}
+                  </span>
+                ) : (
+                  <a
+                    href={`tel:${FONDATEUR.mobile.replace(/\s/g, "")}`}
+                    className="text-ink underline decoration-volt/60 underline-offset-4 transition-colors hover:text-glow"
+                  >
+                    {FONDATEUR.mobile}
+                  </a>
+                )}
+              </li>
+            </ul>
+
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-6 inline-block text-base text-ink underline decoration-volt/60 underline-offset-4 transition-colors hover:text-glow"
+              className="mt-4 inline-block text-base text-ink underline decoration-volt/60 underline-offset-4 transition-colors hover:text-glow"
             >
               {CONTACT_EMAIL}
             </a>
@@ -93,7 +125,12 @@ export function Footer() {
             © {new Date().getFullYear()} {LEGAL.brand}. Tous droits réservés.
           </p>
           <p className="text-xs text-ink-faint">
-            {LEGAL.status} · SIREN {LEGAL.siren}
+            {LEGAL.status} · SIREN{" "}
+            {LEGAL.siren.startsWith("[") ? (
+              <span className="font-mono text-glow">{LEGAL.siren}</span>
+            ) : (
+              LEGAL.siren
+            )}
           </p>
         </div>
       </div>

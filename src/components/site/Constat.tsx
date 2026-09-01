@@ -1,41 +1,29 @@
-import { QuotesIcon } from "@phosphor-icons/react/dist/ssr";
-import {
-  TESTIMONIALS,
-  splitIntoColumns,
-  type Testimonial,
-} from "@/lib/testimonials";
+import Link from "next/link";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { CONSTATS, splitIntoColumns, type Constat as ConstatItem } from "@/lib/constats";
 import { Reveal } from "@/components/motion/Reveal";
 import { Marquee } from "@/components/ui/marquee";
 import { ViewportSwitch } from "@/components/ui/viewport-switch";
 
 /* ------------------------------------------------------------------ */
-/*  Mur d'avis.                                                       */
+/*  Le constat.                                                       */
+/*                                                                    */
+/*  Cette section occupait la place d'un mur d'avis clients. Les avis */
+/*  étaient rédigés, pas recueillis : ils ont été supprimés. Le mur   */
+/*  reste — même mise en scène, mêmes animations — mais il ne porte   */
+/*  plus que des phrases entendues au téléphone, sans nom, sans ville */
+/*  et sans médaillon. Le chapô le dit au lecteur avant qu'il lise.   */
 /*                                                                    */
 /*  Deux mises en scène, pas une adaptée tant bien que mal :          */
 /*                                                                    */
-/*  • À partir de 1280 px — quatre colonnes verticales en           */
+/*  • À partir de 1280 px — quatre colonnes verticales en             */
 /*    perspective. La profondeur donne l'impression d'un mur sans     */
-/*    fin : on perçoit un volume d'avis, pas une liste qu'on compte.  */
+/*    fin : on perçoit un volume, pas une liste qu'on compte.         */
 /*                                                                    */
 /*  • En dessous — deux pistes horizontales, à plat. Le mur 3D y      */
 /*    serait contre-productif : sous 1280 px, quatre colonnes         */
-/*    tombent à moins de 220 px, les métiers se tronquent et les      */
-/*    citations s'étirent sur sept lignes ; sur un téléphone, elles   */
-/*    deviennent carrément illisibles. Or un avis illisible ne lève   */
-/*    aucune objection. La forme cède, la fonction reste.             */
-/*                                                                    */
-/*  Le basculement se fait en CSS pur (xl:hidden / hidden xl:block).  */
-/*  Un test de largeur en JavaScript imposerait un premier rendu faux */
-/*  puis un saut à l'hydratation.                                     */
+/*    tombent à moins de 220 px et les phrases s'étirent.             */
 /* ------------------------------------------------------------------ */
-
-/* Dégradés du médaillon, en rotation. Trois suffisent : au-delà, la   */
-/* variété se lit comme du hasard plutôt que comme une identité.       */
-const ACCENTS = [
-  "from-volt to-viole",
-  "from-glow to-volt",
-  "from-viole to-volt-deep",
-];
 
 /* Durées volontairement inégales et non multiples entre elles : les
    colonnes ne se resynchronisent jamais, le mur ne « respire » pas
@@ -43,64 +31,39 @@ const ACCENTS = [
 const COLUMN_DURATIONS = ["48s", "66s", "54s", "74s"];
 const ROW_DURATIONS = ["58s", "72s"];
 
-function TestimonialCard({
+function ConstatCard({
   item,
-  index,
   className = "",
 }: {
-  item: Testimonial;
-  index: number;
+  item: ConstatItem;
   className?: string;
 }) {
   return (
     <figure
       className={`rounded-card border border-white/8 bg-night-900/80 p-5 transition-colors duration-500 hover:border-glow/25 ${className}`}
     >
-      <QuotesIcon
-        size={18}
-        weight="fill"
-        aria-hidden
-        className="text-volt/45"
-      />
-
-      <blockquote className="mt-3 text-[15px] leading-relaxed text-ink">
-        {item.quote}
-      </blockquote>
-
-      <figcaption className="mt-5 flex items-center gap-3 border-t border-white/6 pt-4">
-        {/* Monogramme plutôt que photo : aucune requête vers un service
-            tiers, aucun décalage de mise en page au chargement, et un
-            médaillon qui reste dans la palette de la marque. */}
-        <span
-          aria-hidden
-          className={`grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br ${
-            ACCENTS[index % ACCENTS.length]
-          } text-[11px] font-bold tracking-wide text-white`}
-        >
-          {item.initials}
-        </span>
-        <span className="min-w-0">
-          <span className="block truncate text-sm font-medium text-ink">
-            {item.name}
-          </span>
-          <span className="block text-xs leading-snug text-ink-faint">
-            {item.role} · {item.city}
-          </span>
-        </span>
-      </figcaption>
+      {/*  Le filet volt, motif déjà employé par les engagements et le
+          parcours, remplace l'ancienne icône de citation : un guillemet
+          désignerait un locuteur, or il n'y en a aucun. Même carte,
+          même densité, plus aucun signal d'attribution. */}
+      <span aria-hidden className="block h-px w-8 bg-volt" />
+      {/*  La pensée seule, sans guillemets ni signature : ce n'est le
+          propos de personne, et rien ne doit laisser croire l'inverse.
+          `<p>` et non `<blockquote>`, qui désigne une citation. */}
+      <p className="mt-4 text-[15px] leading-relaxed text-ink">{item.phrase}</p>
     </figure>
   );
 }
 
-export function Testimonials() {
-  const columns = splitIntoColumns(TESTIMONIALS, 4);
-  const rows = splitIntoColumns(TESTIMONIALS, 2);
+export function Constat() {
+  const columns = splitIntoColumns(CONSTATS, 4);
+  const rows = splitIntoColumns(CONSTATS, 2);
 
   return (
     <section
-      id="avis"
+      id="constat"
       className="relative overflow-hidden py-24 lg:py-36"
-      aria-labelledby="avis-title"
+      aria-labelledby="constat-title"
     >
       <div
         aria-hidden
@@ -110,15 +73,16 @@ export function Testimonials() {
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <Reveal>
           <h2
-            id="avis-title"
+            id="constat-title"
             className="font-display max-w-[16ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl"
           >
-            Ils avaient vos doutes.
+            Vous vous reconnaissez ?
           </h2>
-          <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-ink-dim sm:text-lg">
-            Artisans, commerçants, indépendants. Chacun est arrivé avec une
-            réserve différente. Voilà ce qu&apos;ils en disent une fois le site
-            en ligne.
+          <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-ink-dim sm:text-lg">
+            Ce ne sont pas des avis clients : BLOO démarre, et on préfère le
+            dire. Ce sont les questions que se posent les commerçants, les
+            artisans et les indépendants quand ils regardent leur propre
+            présence en ligne.
           </p>
         </Reveal>
       </div>
@@ -139,19 +103,17 @@ export function Testimonials() {
                     key={i}
                     reverse={i % 2 === 1}
                     /* Deux copies suffisent : une rangée mesure près de
-                   2 000 px pour un écran de 390 px, la boucle reste
-                   invisible. La troisième ne faisait qu'ajouter des
-                   nœuds et une animation de plus. */
+                       2 000 px pour un écran de 390 px, la boucle reste
+                       invisible. */
                     repeat={2}
                     duration={ROW_DURATIONS[i]}
                     gap="1rem"
-                    ariaLabel={`Avis clients, série ${i + 1}`}
+                    ariaLabel={`Situations fréquentes, série ${i + 1}`}
                   >
-                    {row.map((item, j) => (
-                      <TestimonialCard
+                    {row.map((item) => (
+                      <ConstatCard
                         key={item.id}
                         item={item}
-                        index={i * 2 + j}
                         className="w-[276px] shrink-0 sm:w-[320px]"
                       />
                     ))}
@@ -160,7 +122,7 @@ export function Testimonials() {
               </div>
 
               {/* Fondus latéraux : les cartes entrent et sortent du cadre au
-              lieu d'être tranchées net sur le bord de l'écran. */}
+                  lieu d'être tranchées net sur le bord de l'écran. */}
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-night-950 to-transparent"
@@ -176,16 +138,17 @@ export function Testimonials() {
           <Reveal delay={0.12} className="hidden xl:block">
             <div className="relative mt-16 h-[660px] overflow-hidden [perspective:1400px] 2xl:h-[700px]">
               {/* Le mur ne déborde pas latéralement : c'est un marquee
-              VERTICAL, l'impression d'infini doit venir du haut et du
-              bas, pas des côtés. Un débordement horizontal ne
-              produirait que des mots tranchés au bord de l'écran.
+                  VERTICAL, l'impression d'infini doit venir du haut et du
+                  bas, pas des côtés. Un débordement horizontal ne
+                  produirait que des mots tranchés au bord de l'écran.
 
-              D'où le retrait (`inset-x`) qui laisse la place à la
-              projection : le `rotateY` négatif pousse le bord gauche
-              vers l'extérieur et ramène le droit vers l'intérieur, et
-              le `translateX` en pourcentage — donc stable à toute
-              largeur — rattrape ce décentrage. Aucune mise à l'échelle :
-              le texte garde sa taille réelle, donc sa netteté. */}
+                  La rotation sur Y projette le bloc vers la gauche : les
+                  colonnes de droite reculent, celles de gauche avancent,
+                  et l'ensemble se décale visuellement de ce côté. D'où
+                  le `translateX` en pourcentage — donc stable à toute
+                  largeur — qui rattrape ce décentrage. Aucune mise à
+                  l'échelle : le texte garde sa taille réelle, donc sa
+                  netteté. */}
               <div
                 className="absolute inset-y-0 inset-x-[5%] flex justify-center gap-5"
                 style={{
@@ -203,22 +166,17 @@ export function Testimonials() {
                     duration={COLUMN_DURATIONS[i]}
                     gap="1.25rem"
                     className="h-full min-w-0 flex-1"
-                    ariaLabel={`Avis clients, colonne ${i + 1}`}
+                    ariaLabel={`Situations fréquentes, colonne ${i + 1}`}
                   >
-                    {column.map((item, j) => (
-                      <TestimonialCard
-                        key={item.id}
-                        item={item}
-                        index={i + j}
-                        className="w-full"
-                      />
+                    {column.map((item) => (
+                      <ConstatCard key={item.id} item={item} className="w-full" />
                     ))}
                   </Marquee>
                 ))}
               </div>
 
               {/* Fondus posés hors du conteneur transformé : à l'intérieur,
-              ils subiraient la rotation et masqueraient de travers. */}
+                  ils subiraient la rotation et masqueraient de travers. */}
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night-950 via-night-950/70 to-transparent"
@@ -239,6 +197,27 @@ export function Testimonials() {
           </Reveal>
         }
       />
+
+      {/* Le mur ne conclut rien : c'est cette ligne qui transforme la
+          reconnaissance en premier pas. */}
+      <div className="relative mx-auto mt-12 max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        <Reveal delay={0.18}>
+          <div className="flex flex-col items-start gap-6 border-t border-white/8 pt-10 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[54ch] text-base leading-relaxed text-ink sm:text-lg">
+              Si vous vous êtes reconnu dans l&apos;une de ces situations,
+              c&apos;est probablement qu&apos;il est temps de faire quelque
+              chose.
+            </p>
+            <Link
+              href="/demarrer"
+              className="inline-flex min-h-[52px] shrink-0 items-center gap-2 rounded-full bg-volt px-7 text-base font-semibold text-white transition-colors duration-300 hover:bg-volt-deep"
+            >
+              Parlons du projet
+              <ArrowRightIcon size={18} aria-hidden />
+            </Link>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

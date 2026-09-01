@@ -176,7 +176,10 @@ export function FunnelForm({
   };
 
   const lowBudget = BUDGETS.find((b) => b.id === answers.budget)?.isLow ?? false;
-  const isParticulier = answers.profile === "particulier";
+  /*  Le champ libre est mis en avant quand le besoin reste flou : c'est
+      là que le contexte manque le plus. Auparavant ce déclencheur était
+      le profil « Particulier », qui n'existe plus. */
+  const besoinFlou = answers.need === "unsure";
 
   const validateStep4 = (): boolean => {
     const next: FieldErrors = {};
@@ -485,7 +488,7 @@ export function FunnelForm({
                   id="projectDescription"
                   label={FUNNEL_COPY.descriptionLabel}
                   hint={
-                    isParticulier
+                    besoinFlou
                       ? FUNNEL_COPY.descriptionEncouraged
                       : FUNNEL_COPY.descriptionOptional
                   }
@@ -493,7 +496,7 @@ export function FunnelForm({
                   <textarea
                     id="projectDescription"
                     name="projectDescription"
-                    rows={isParticulier ? 5 : 3}
+                    rows={besoinFlou ? 5 : 3}
                     maxLength={2000}
                     value={answers.projectDescription}
                     onChange={(e) => set("projectDescription", e.target.value)}
