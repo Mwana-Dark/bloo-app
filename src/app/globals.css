@@ -253,24 +253,53 @@ video {
 
    Il vit ici plutôt qu'en style inline parce qu'il change au point de
    rupture xl : le cadre y passe du 4:3 au 5:4, le recadrage n'est donc
-   plus le même et la zone à laisser opaque non plus.
+   plus le même et la zone à laisser douce non plus.
 
-   Une ellipse décentrée traite les quatre bords d'un coup. Le palier
-   opaque est calé juste au-delà du sujet du plan — mesuré image par
-   image sur toute la durée, pas sur une seule — pour que le portable
-   et le téléphone gardent toute leur intensité, et que le dégradé ne
-   travaille que dans la marge vide qui les entoure. Les rayons, plus
-   courts que la demi-diagonale, amènent les bords à une opacité quasi
-   nulle : aucune arête ne trahit un rectangle. */
+   IL Y AVAIT UNE ELLIPSE ICI, ET C'ÉTAIT UNE ERREUR.
+
+   Le masque était un `radial-gradient` dont les rayons étaient plus
+   courts que la demi-diagonale : les coins tombaient donc à zéro et
+   le film se retrouvait découpé en ovale, posé sur le fond comme une
+   bulle. Pire, l'opacité commençait à chuter dès 44 % du rayon sous
+   xl — le dégradé mordait sur l'ordinateur, situé à gauche du plan,
+   bien avant d'atteindre la marge vide. L'animation d'entrée, qui
+   met le cadre à l'échelle, rendait la frontière encore plus lisible.
+
+   Une forme ne peut pas fondre un rectangle sans se voir. On fond
+   donc les BORDS, un par un :
+
+   — à droite, rien : le cadre déborde volontairement hors de l'écran,
+     ce bord n'existe pas pour le regard ;
+   — à gauche, une descente large, c'est le bord qui fait face au
+     texte et le seul que l'œil longe vraiment ;
+   — en haut et en bas, une descente courte, juste de quoi effacer
+     l'arête sans manger la composition.
+
+   `mask-composite` croise les deux dégradés : un pixel n'est opaque
+   que s'il l'est dans les deux. Sans lui, le comportement par défaut
+   les additionnerait et il ne resterait presque plus de fondu. */
 .hero-film-mask {
-  -webkit-mask-image: radial-gradient(72% 58% at 60% 49%, #000 44%, transparent 94%);
-  mask-image: radial-gradient(72% 58% at 60% 49%, #000 44%, transparent 94%);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 24%),
+    linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 24%),
+    linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 @media (min-width: 80rem) {
+  /* Le cadre est plus haut (5:4) et jouxte la colonne de texte : le
+     bord gauche mérite une descente un peu plus longue, les bords
+     horizontaux un peu moins puisqu'il reste plus de marge verticale. */
   .hero-film-mask {
-    -webkit-mask-image: radial-gradient(62% 54% at 52% 49%, #000 55%, transparent 84%);
-    mask-image: radial-gradient(62% 54% at 52% 49%, #000 55%, transparent 84%);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 30%),
+      linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 30%),
+      linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
   }
 }
 
