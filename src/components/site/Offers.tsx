@@ -8,6 +8,8 @@ import {
   PRIMARY_OFFERS,
   QUOTE_REQUIRED,
   SECONDARY_OFFERS,
+  SIGNAL_FORMATS,
+  SIGNAL_PRODUCTION,
   CARE,
   formatCarePrice,
   formatOfferPrice,
@@ -20,7 +22,6 @@ import {
   type OfferTier,
 } from "@/lib/offers";
 import { Reveal } from "@/components/motion/Reveal";
-import { SignalFormats } from "@/components/site/SignalFormats";
 
 /* Triptyque asymétrique : deux offres socles, une offre dominante.
    ONDE DE CHOC est plus large, cadrée d'un dégradé aux couleurs du
@@ -89,6 +90,28 @@ function FeatureList({ items, dense }: { items: string[]; dense?: boolean }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/* Pied de la carte SIGNAL : ce qu'on produit, et comment.
+
+   Deux lignes discrètes, volontairement sous les paliers. Elles
+   occupaient auparavant deux sous-sections numérotées en tête de carte,
+   ce qui superposait deux axes de lecture — le format et le volume — et
+   obligeait à croiser deux grilles pour comprendre ce qu'on achète.
+   Un seul axe subsiste au-dessus : le volume. Le format n'est plus une
+   décision d'achat, c'est une précision. */
+function SignalFooter() {
+  return (
+    <div className="mt-6 flex flex-col gap-2.5 border-t border-white/8 pt-5">
+      <p className="text-[0.8rem] leading-relaxed text-ink-faint">
+        <span className="text-ink-dim">Formats :</span>{" "}
+        {SIGNAL_FORMATS.join(" · ")}.
+      </p>
+      <p className="text-[0.8rem] leading-relaxed text-ink-faint">
+        {SIGNAL_PRODUCTION}
+      </p>
+    </div>
   );
 }
 
@@ -188,19 +211,25 @@ export function Offers() {
                   <span aria-hidden className="h-px w-6 bg-glow/50" />
                   {offer.subtitle}
                 </p>
-                <div className="mt-5">
-                  <Price offer={offer} />
-                </div>
+                {/*  Pas de prix de tête quand l'offre a des paliers : il
+                    reprenait celui du premier et laissait croire à deux
+                    offres différentes sur la même carte. Le prix vit
+                    dans le palier, une seule fois. */}
+                {!offer.tiers && (
+                  <div className="mt-5">
+                    <Price offer={offer} />
+                  </div>
+                )}
                 {offer.requiresCare && <CareRequirement />}
                 <p className="mt-5 text-base font-medium text-ink">{offer.tagline}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink-dim">
                   {offer.description}
                 </p>
-                {/*  Les deux formats précèdent les paliers : on comprend
-                    CE QU'ON PRODUIT avant COMBIEN on en produit. */}
-                {offer.tiers && <SignalFormats />}
                 {offer.tiers ? (
-                  <TierList tiers={offer.tiers} />
+                  <>
+                    <TierList tiers={offer.tiers} />
+                    <SignalFooter />
+                  </>
                 ) : (
                   <FeatureList items={offer.features} dense={offer.features.length > 8} />
                 )}

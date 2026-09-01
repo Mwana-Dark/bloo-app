@@ -42,7 +42,12 @@ export function SitesShowcase() {
               onClick={() => step(-1)}
               disabled={atStart}
               aria-label="Projets précédents"
-              className="inline-flex size-12 items-center justify-center rounded-full border border-white/12 text-ink transition-colors duration-300 enabled:hover:border-glow/50 enabled:hover:text-glow disabled:opacity-30"
+              /*  Une flèche désactivée à 30 % d'opacité reste un bouton
+                  qu'on voit et sur lequel on clique sans rien obtenir.
+                  `invisible` la retire de la vue mais conserve sa place :
+                  la paire ne se décale pas, et plus rien de mort n'est
+                  affiché. `disabled` la sort déjà du parcours clavier. */
+              className="inline-flex size-12 items-center justify-center rounded-full border border-white/12 text-ink transition-[color,border-color,opacity] duration-300 enabled:hover:border-glow/50 enabled:hover:text-glow disabled:pointer-events-none disabled:invisible"
             >
               <ArrowLeftIcon size={20} />
             </button>
@@ -51,7 +56,7 @@ export function SitesShowcase() {
               onClick={() => step(1)}
               disabled={atEnd}
               aria-label="Projets suivants"
-              className="inline-flex size-12 items-center justify-center rounded-full border border-white/12 text-ink transition-colors duration-300 enabled:hover:border-glow/50 enabled:hover:text-glow disabled:opacity-30"
+              className="inline-flex size-12 items-center justify-center rounded-full border border-white/12 text-ink transition-[color,border-color,opacity] duration-300 enabled:hover:border-glow/50 enabled:hover:text-glow disabled:pointer-events-none disabled:invisible"
             >
               <ArrowRightIcon size={20} />
             </button>

@@ -151,43 +151,35 @@ export function formatTierPrice(tier: OfferTier): string {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Les deux formats de SIGNAL.                                       */
+/*  Formats et mode de production de SIGNAL.                          */
 /*                                                                    */
-/*  SIGNAL produit de l'UGC sous deux formes, au même niveau : la     */
-/*  vidéo et le statique. Ce ne sont NI deux offres, NI deux grilles  */
-/*  tarifaires — les trois paliers ci-dessus restent les seuls. C'est */
-/*  la description de ce qu'un contenu peut être, à décider au        */
-/*  cadrage selon la stratégie du client.                             */
+/*  Ces libellés ne sont NI des offres, NI des grilles tarifaires :    */
+/*  les trois paliers ci-dessus restent les seuls. Ils tenaient        */
+/*  auparavant en deux familles numérotées qui doublaient l'axe de     */
+/*  lecture — on demandait au visiteur de croiser « quel format » et   */
+/*  « quel volume » pour comprendre ce qu'il achetait. Un seul axe     */
+/*  subsiste, le volume ; les formats redescendent en pied de carte.   */
 /*                                                                    */
-/*  Ces listes vivaient dans une section séparée, plusieurs centaines */
-/*  de pixels plus bas, qui répétait SIGNAL sans rien ajouter. Elles  */
-/*  sont remontées là où la décision se prend : dans l'offre.         */
+/*  « Témoignage » a disparu de la liste. Vendre un témoignage produit */
+/*  numériquement revient à livrer un faux avis de consommateur        */
+/*  (art. L121-4, 11° du Code de la consommation) : le client le       */
+/*  publie, et l'infraction remonte jusqu'à nous. « Mise en scène »    */
+/*  dit la même chose sans prétendre à un avis.                       */
 /* ------------------------------------------------------------------ */
 
 export const SIGNAL_FORMATS = [
-  {
-    index: "01",
-    nom: "UGC vidéo",
-    items: [
-      "Face caméra",
-      "Démonstration",
-      "Témoignage",
-      "Hook",
-      "Publicité verticale",
-    ],
-  },
-  {
-    index: "02",
-    nom: "UGC statique",
-    items: [
-      "Créatif publicitaire",
-      "Visuel produit",
-      "Carrousel",
-      "Concept graphique",
-      "Social ad",
-    ],
-  },
+  "face caméra",
+  "démonstration",
+  "mise en scène",
+  "visuel produit",
+  "carrousel",
 ] as const;
+
+/*  Le règlement européen sur l'IA impose de signaler les contenus
+    synthétiques réalistes. On ne s'en cache pas : c'est ce qui explique
+    nos délais et l'absence de logistique. */
+export const SIGNAL_PRODUCTION =
+  "Production numérique : pas de tournage, pas de comédien, pas de logistique. Vous validez le concept, vous recevez les contenus.";
 
 /* ------------------------------------------------------------------ */
 /*  BLOO CARE — la maintenance, jamais appelée autrement.             */
@@ -265,17 +257,18 @@ export const OFFERS: Offer[] = [
     id: "signal",
     index: "02",
     name: "SIGNAL",
-    subtitle: "Contenu UGC",
-    tagline: "Des créatifs, pas du remplissage.",
+    /*  « UGC » a été retiré : le sigle désigne un contenu produit par de
+        vrais utilisateurs. Le nôtre est produit numériquement — le terme
+        était donc inexact, et il ne parlait à aucun artisan ni
+        commerçant. */
+    subtitle: "Créatifs publicitaires",
+    tagline: "Du contenu qui arrête le pouce.",
     description:
-      "Des concepts, des accroches et une direction créative avant tout. Vidéo ou statique : le format suit le message, jamais l'inverse.",
-    features: [
-      "Concepts et angles créatifs",
-      "Accroches travaillées pour les premières secondes",
-      "Storytelling et direction créative",
-      "Production et montage",
-      "Formats natifs pour chaque plateforme",
-    ],
+      "Des concepts et des accroches pensés pour la publicité et les réseaux. Vidéo ou image, format vertical, prêt à publier.",
+    /*  Vide volontairement : les paliers ci-dessous tiennent lieu de
+        contenu de carte, et une puce sans quantité chiffrée n'apprend
+        rien. Voir TierList dans Offers.tsx. */
+    features: [],
     benefit: "Sans signal, même la meilleure marque reste muette.",
     /*  Le prix affiché sur la carte est celui du premier palier : les
         trois paliers ci-dessous sont montrés en entier, chacun avec son
@@ -290,8 +283,8 @@ export const OFFERS: Offer[] = [
     tiers: [
       {
         id: "signal-start",
-        name: "SIGNAL START — 4 contenus",
-        volume: "4 contenus, vidéo ou statique",
+        name: "SIGNAL START — 4 créatifs",
+        volume: "4 créatifs",
         description: "Pour tester un angle et voir ce que ça donne.",
         publicPrice: 690,
         launchPrice: 490,
@@ -300,8 +293,8 @@ export const OFFERS: Offer[] = [
       },
       {
         id: "signal-flow",
-        name: "SIGNAL FLOW — 8 contenus par mois",
-        volume: "8 contenus par mois",
+        name: "SIGNAL FLOW — 8 créatifs par mois",
+        volume: "8 créatifs par mois",
         description: "Le rythme de croisière : de quoi exister en continu.",
         publicPrice: 890,
         launchPrice: null,
@@ -312,8 +305,8 @@ export const OFFERS: Offer[] = [
       },
       {
         id: "signal-domination",
-        name: "SIGNAL DOMINATION — 20 contenus par mois",
-        volume: "20 contenus par mois",
+        name: "SIGNAL DOMINATION — 20 créatifs par mois",
+        volume: "20 créatifs par mois",
         description: "Production régulière et pilotage éditorial, pour occuper le terrain.",
         publicPrice: 1890,
         launchPrice: null,
@@ -337,7 +330,7 @@ export const OFFERS: Offer[] = [
       "Le site et le contenu conçus ensemble : même identité, même direction artistique, même ton, même logique de conversion. Ce n'est pas deux prestations côte à côte, c'est une seule marque qui parle d'une seule voix.",
     features: [
       "Tout PRÉSENCE",
-      "SIGNAL START : 4 contenus UGC",
+      "SIGNAL START : 4 créatifs publicitaires",
       "Direction artistique unique sur les deux",
       "Message et ton alignés partout",
       "Parcours de conversion cohérent du contenu au site",
