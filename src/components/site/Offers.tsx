@@ -20,6 +20,7 @@ import {
   type OfferTier,
 } from "@/lib/offers";
 import { Reveal } from "@/components/motion/Reveal";
+import { SignalFormats } from "@/components/site/SignalFormats";
 
 /* Triptyque asymétrique : deux offres socles, une offre dominante.
    ONDE DE CHOC est plus large, cadrée d'un dégradé aux couleurs du
@@ -93,16 +94,20 @@ function FeatureList({ items, dense }: { items: string[]; dense?: boolean }) {
 
 /* Les trois paliers de SIGNAL, chacun avec son volume chiffré et son
    mode de facturation. Un palier ponctuel et deux abonnements : la
-   distinction doit se lire sans effort. */
+   distinction doit se lire sans effort.
+
+   Plus de boîtes : une carte qui contient trois cartes, c'est la
+   hiérarchie qui s'effondre. Un simple filet suffit à séparer les
+   paliers, et le prix cadré à droite fait la colonne. */
 function TierList({ tiers }: { tiers: OfferTier[] }) {
   return (
-    <ul className="mt-6 flex flex-col gap-3">
+    <ul className="mt-6 flex flex-col">
       {tiers
         .filter((t) => t.isEnabled)
         .map((tier) => (
           <li
             key={tier.id}
-            className="rounded-xl border border-white/10 bg-night-800/50 px-4 py-3.5"
+            className="border-b border-white/8 py-4 first:pt-0 last:border-b-0 last:pb-0"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <span className="text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-glow">
@@ -119,8 +124,12 @@ function TierList({ tiers }: { tiers: OfferTier[] }) {
                 </span>
               </span>
             </div>
+            {/*  Le volume figure déjà dans le nom du palier : on ne le
+                répète que s'il y ajoute quelque chose — pour START, la
+                précision « vidéo ou statique ». */}
             <p className="mt-1.5 text-[0.82rem] leading-snug text-ink-dim">
-              {tier.volume} · {tier.description}
+              {!tier.name.includes(tier.volume) && `${tier.volume} · `}
+              {tier.description}
             </p>
             {(tier.commitment || tier.note) && (
               <p className="mt-1.5 text-[0.76rem] leading-snug text-ink-faint">
@@ -187,6 +196,9 @@ export function Offers() {
                 <p className="mt-3 text-sm leading-relaxed text-ink-dim">
                   {offer.description}
                 </p>
+                {/*  Les deux formats précèdent les paliers : on comprend
+                    CE QU'ON PRODUIT avant COMBIEN on en produit. */}
+                {offer.tiers && <SignalFormats />}
                 {offer.tiers ? (
                   <TierList tiers={offer.tiers} />
                 ) : (
@@ -257,7 +269,13 @@ export function Offers() {
                     </p>
                     <FeatureList items={featured.features} />
                   </div>
-                  <div className="relative mt-auto pt-9">
+                  {/*  `mt-auto` collait le pied au bas de la carte pour
+                      aligner les boutons entre colonnes. Depuis que
+                      SIGNAL porte ses deux formats, il est nettement
+                      plus haut : l'alignement creusait un vide de
+                      plusieurs centaines de pixels au milieu de l'offre
+                      recommandée. Le pied suit désormais son contenu. */}
+                  <div className="relative mt-12">
                     <p className="text-sm text-ink-dim">{featured.benefit}</p>
                     <div className="mt-5">
                       <Link

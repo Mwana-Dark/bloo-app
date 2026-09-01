@@ -2,13 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftIcon, ArrowRightIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { UGC_PHOTO_SLOTS, UGC_VIDEO } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
 import { CarouselDots } from "@/components/site/CarouselDots";
 import { ConceptBadge } from "@/components/site/ConceptBadge";
-import { useEnter } from "@/lib/use-enter";
-import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 import { useCarousel } from "@/lib/use-carousel";
 
 /*  Portfolio UGC : une piste horizontale à hauteur fixe, sur mobile
@@ -86,55 +84,14 @@ function VideoTile() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Les formats.                                                      */
-/*                                                                    */
-/*  La section ne montrait que des vidéos et laissait croire que BLOO */
-/*  n'en produit pas d'autres. Ce n'est pas exact : les visuels du    */
-/*  carrousel comprennent déjà des créatifs statiques. Cet index le   */
-/*  rend lisible avant même qu'on fasse défiler.                      */
-/*                                                                    */
-/*  Ce sont des FORMATS DE PRODUCTION, pas des offres commerciales :  */
-/*  aucun prix, aucun pack, aucun engagement n'est introduit ici, et  */
-/*  offers.ts n'est pas touché. Le périmètre de chaque prestation     */
-/*  continue de se fixer au devis, comme partout ailleurs sur le      */
-/*  site.                                                             */
-/* ------------------------------------------------------------------ */
-const FORMATS = [
-  {
-    index: "01",
-    famille: "UGC vidéo",
-    items: [
-      "Face caméra",
-      "Démonstration",
-      "Témoignage",
-      "Hook",
-      "Publicité verticale",
-    ],
-  },
-  {
-    index: "02",
-    famille: "UGC statique",
-    items: [
-      "Créatif publicitaire",
-      "Visuel produit",
-      "Carrousel",
-      "Concept graphique",
-      "Social ad",
-    ],
-  },
-] as const;
-
 export function UgcShowcase() {
-  const { track, active, atStart, atEnd, goTo, step } = useCarousel();
+  /*  Plus de flèches dans cette section : elles pilotaient une piste
+      située loin en dessous de leur position, et la flèche de gauche,
+      désactivée au départ, avait tout l'air d'un bouton mort. Les
+      points restent — ils sont adjacents à la piste et fonctionnent —
+      et le geste de balayage natif fait le reste. */
+  const { track, active, goTo } = useCarousel();
   const total = UGC_PHOTO_SLOTS.length + (UGC_VIDEO.src ? 1 : 0);
-
-  /*  Une seule cible observée pour toute la séquence des formats ; le
-      décalage entre les lignes se joue en CSS. */
-  const reduce = useReducedMotionSafe();
-  const [refFormats, entre] = useEnter<HTMLDivElement>(0.2);
-  const anime = !reduce;
-  const vu = !anime || entre;
 
   return (
     <section
@@ -145,119 +102,22 @@ export function UgcShowcase() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-glow">
-              Contenu créatif
-            </p>
-            {/*  Le titre fait le repositionnement à lui seul : trois mots,
-                trois familles, et l'idée que BLOO ne se limite pas à la
-                vidéo passe avant même la première ligne de texte. */}
+            {/*  Les formats sont expliqués dans SIGNAL. Ici, on ne
+                réexplique rien : on montre. Cette section n'est plus
+                qu'une preuve d'exécution. */}
             <h2
               id="ugc-title"
-              className="font-display mt-4 max-w-[14ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl"
+              className="font-display max-w-[16ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl"
             >
-              Vidéo. UGC. Statique.
+              Des créatifs qu&apos;on regarde.
             </h2>
-            <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-ink-dim">
-              Des créatifs pensés pour une seule chose : arrêter le pouce. Le
-              format suit le message, jamais l&apos;inverse. Ce sont des
-              concepts, pas des campagnes clients.
+            <p className="mt-5 max-w-[50ch] text-base leading-relaxed text-ink-dim">
+              Vidéo et statique, produits en interne. Ce sont des concepts,
+              pas des campagnes clients.
             </p>
-          </div>
-          <div className="hidden gap-3 lg:flex">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              disabled={atStart}
-              aria-label="Contenus précédents"
-              className="inline-flex size-12 items-center justify-center rounded-full border border-white/12 text-ink transition-colors duration-300 enabled:hover:border-glow/50 enabled:hover:text-glow disabled:opacity-30"
-            >
-              <ArrowLeftIcon size={20} />
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              disabled={atEnd}
-              aria-label="Contenus suivants"
-              className="inline-flex size-12 items-center justify-center rounded-full border border-white/12 text-ink transition-colors duration-300 enabled:hover:border-glow/50 enabled:hover:text-glow disabled:opacity-30"
-            >
-              <ArrowRightIcon size={20} />
-            </button>
           </div>
         </Reveal>
 
-        {/* ---------------- Index des formats ---------------- */}
-        {/*  Deux familles, deux filets qui se tracent, des libellés qui
-            s'écrivent l'un après l'autre. Aucune carte : le rythme vient
-            de la typographie et du blanc, pas d'une nouvelle boîte.
-            La seconde famille est décalée sur grand écran — la
-            composition n'est pas symétrique, elle est lue. */}
-        <div ref={refFormats} className="mt-16 flex flex-col gap-10 sm:gap-12">
-          {FORMATS.map((f, fi) => (
-            <div
-              key={f.index}
-              className={fi === 1 ? "lg:pl-[12%]" : undefined}
-            >
-              <div className="flex items-baseline gap-4">
-                <span className="font-mono text-xs text-ink-faint">{f.index}</span>
-                <h3 className="font-display text-lg font-bold uppercase tracking-[0.14em] text-ink sm:text-xl">
-                  {f.famille}
-                </h3>
-                {/*  Le filet prolonge le titre jusqu'au bord : il donne la
-                    largeur éditoriale sans dessiner de cadre. */}
-                <span
-                  aria-hidden
-                  className={`h-px flex-1 origin-left transition-transform duration-700 ease-out motion-reduce:transition-none ${
-                    fi === 0
-                      ? "bg-gradient-to-r from-volt to-transparent"
-                      : "bg-gradient-to-r from-viole to-transparent"
-                  } ${vu ? "scale-x-100" : "scale-x-0"}`}
-                  style={
-                    anime ? { transitionDelay: `${fi * 160}ms` } : undefined
-                  }
-                />
-              </div>
-
-              <ul className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2.5">
-                {f.items.map((item, i) => (
-                  <li
-                    key={item}
-                    className={`flex items-center gap-3 text-[0.95rem] text-ink-dim transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
-                      vu ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0"
-                    }`}
-                    style={
-                      anime
-                        ? { transitionDelay: `${fi * 160 + 120 + i * 55}ms` }
-                        : undefined
-                    }
-                  >
-                    {item}
-                    {/*  Séparateur en FIN d'élément, jamais en tête :
-                        placé devant, il se retrouvait seul en début de
-                        ligne dès que la liste se repliait sur mobile. */}
-                    {i < f.items.length - 1 && (
-                      <span aria-hidden className="text-ink-faint/50">
-                        ·
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          {/*  Ce que ces formats sont, et ce qu'ils ne sont pas. Dit ici
-              plutôt que découvert au devis. */}
-          <p
-            className={`max-w-[62ch] text-sm leading-relaxed text-ink-faint transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${
-              vu ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0"
-            }`}
-            style={anime ? { transitionDelay: "760ms" } : undefined}
-          >
-            Ce sont des formats de production, pas des offres séparées. Ce
-            qu&apos;on réalise, en quelle quantité et sous quels formats se
-            fixe au devis.
-          </p>
-        </div>
       </div>
 
       <Reveal delay={0.12}>
