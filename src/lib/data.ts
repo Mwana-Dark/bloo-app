@@ -15,9 +15,7 @@
      [CODE_APE]                   attribué à l'immatriculation
      [ADRESSE_EDITEUR]            adresse professionnelle publiable
      [NOM_DIRECTEUR_PUBLICATION]  personne physique, art. 6 III LCEN
-     [PRENOM_NOM]                 fondateur, section « Qui est derrière »
-     [PHOTO_FONDATEUR]            fichier image dans /public/brand/
-     [MOBILE]                     ligne professionnelle, format E.164
+     [MOBILE]                     ligne du studio, format E.164
 
    L'ancien SIREN 980 292 510 correspond à une entreprise CESSÉE au
    31/12/2025 (source : registre public INSEE). L'ancien code APE
@@ -35,8 +33,6 @@ export const MARQUEUR = {
   ape: "[CODE_APE]",
   adresse: "[ADRESSE_EDITEUR]",
   directeur: "[NOM_DIRECTEUR_PUBLICATION]",
-  fondateur: "[PRENOM_NOM]",
-  photo: "[PHOTO_FONDATEUR]",
   mobile: "[MOBILE]",
 } as const;
 
@@ -346,11 +342,14 @@ export const HEBERGEUR = {
   telephone: null,
 } as const;
 
-/*  Qui est derrière BLOO. Structure solo assumée : jamais « notre
-    équipe », jamais « nos collaborateurs ». */
-export const FONDATEUR = {
-  nom: MARQUEUR.fondateur,
-  photo: MARQUEUR.photo,
+/*  Coordonnées du studio.
+
+    Cette constante s'appelait FONDATEUR et portait un nom et un
+    portrait : la section « Qui est derrière BLOO » a été supprimée,
+    BLOO se présente comme un studio et non comme une marque
+    personnelle. Il ne reste ici que ce qui identifie une structure —
+    où elle travaille, quand elle répond, comment la joindre. */
+export const STUDIO = {
   mobile: MARQUEUR.mobile,
   zone: "Istres · Bouches-du-Rhône",
   disponibilite: "Du lundi au vendredi, 9 h – 19 h",

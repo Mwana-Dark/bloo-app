@@ -10,8 +10,6 @@ import { UgcShowcase } from "@/components/site/UgcShowcase";
 import { WhyBloo } from "@/components/site/WhyBloo";
 import { Method } from "@/components/site/Method";
 import { Constat } from "@/components/site/Constat";
-import { Founder } from "@/components/site/Founder";
-import { Faq } from "@/components/site/Faq";
 import { Chain } from "@/components/site/Chain";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Footer } from "@/components/site/Footer";
@@ -43,8 +41,6 @@ export default function Home() {
         <WhyBloo />
         <Method />
         <Constat />
-        <Founder />
-        <Faq />
         <Chain />
         <FinalCta />
       </main>
