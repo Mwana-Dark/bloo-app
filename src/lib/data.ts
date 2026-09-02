@@ -161,45 +161,109 @@ export const SITE_SLOTS: SiteSlot[] = [
     et les textes qu'ils contiennent restent entiers.  */
 export type UgcSlot = {
   id: string;
+  /** Légende courte affichée sur la tuile — un secteur, pas une promesse. */
   label: string;
   src: string | null;
   alt: string;
   width: number;
   height: number;
+  /*  Teinte de repère pour CETTE tuile : un filet de 24 px et un très
+      léger lavis sous la légende, rien de plus. Choisie une fois par
+      image (souvent en reprenant une couleur déjà présente dans le
+      visuel), jamais recalculée : l'interface s'adapte à l'image,
+      l'image ne change jamais. */
+  accent: string;
+  /** Une seule tuile à la fois : le créatif vedette, juste après la vidéo. */
+  featured?: boolean;
 };
 
+/*  Ordre d'affichage — voir UgcShowcase.tsx, où la vidéo est rendue
+    avant ce tableau :
+
+      VIDÉO → BURGER (vedette) → les 5 nouveaux créatifs IA → les deux
+      créatifs restants du fonds initial.
+
+    « ugc-01 », une femme tenant un sérum en main, a été retiré à la
+    demande : son fichier (ugc-01.jpg) n'était référencé nulle part
+    ailleurs et a été supprimé avec l'entrée. Le burger passe en
+    première position des photos et devient la seule tuile « featured »
+    du mur — voir son traitement dédié dans UgcShowcase.tsx. Les deux
+    créatifs déjà en place (lampe, pre-workout) n'ont pas été retirés :
+    la demande ne portait que sur le sérum, ils rejoignent simplement
+    le nouveau système de légendes et de teinte. */
 export const UGC_PHOTO_SLOTS: UgcSlot[] = [
   {
-    id: "ugc-01",
-    label: "Contenu 01",
-    src: "/portfolio/ugc/ugc-01.jpg",
-    alt: "Contenu de marque : présentation en main d'un sérum cosmétique face à l'océan au coucher du soleil.",
-    width: 1024,
-    height: 1536,
-  },
-  {
     id: "ugc-02",
-    label: "Contenu 02",
+    label: "Restauration",
     src: "/portfolio/ugc/ugc-02.jpg",
-    alt: "Contenu de marque : plan rapproché d'un burger smashé, sauce en écoulement.",
+    alt: "Concept publicitaire : plan rapproché d'un burger smashé, sauce en écoulement.",
     width: 1022,
     height: 1536,
+    accent: "#2e63ff",
+    featured: true,
+  },
+  {
+    id: "ugc-05",
+    label: "Parfumerie",
+    src: "/portfolio/ugc/424C3332-0BC2-4716-828F-448C87850C80.jpeg",
+    alt: "Concept publicitaire : flacon de brume corporelle rose posé sur un cube de glace fleuri, fruits rouges et pivoine.",
+    width: 1086,
+    height: 1448,
+    accent: "#f0a8c9",
+  },
+  {
+    id: "ugc-06",
+    label: "Soin du corps",
+    src: "/portfolio/ugc/7C29CD2C-33C6-433A-B476-7C7E17AE8D66.jpeg",
+    alt: "Concept publicitaire : gel douche BLOO, savon artisanal et serviettes en tons beiges sur fond clair.",
+    width: 1086,
+    height: 1448,
+    accent: "#d9bf95",
+  },
+  {
+    id: "ugc-07",
+    label: "Beauté nomade",
+    src: "/portfolio/ugc/85E034AB-AFDA-46CA-AD83-A239E26EA6D5.jpeg",
+    alt: "Concept publicitaire : main tenant un baume mains BLOO devant le miroir d'un sac à main en cuir cognac.",
+    width: 1086,
+    height: 1448,
+    accent: "#e0a25c",
+  },
+  {
+    id: "ugc-08",
+    label: "Beauté",
+    src: "/portfolio/ugc/89E1C492-2BD8-4161-9B5F-17EC33D3E408.jpeg",
+    alt: "Concept publicitaire : portrait beauté, stick déodorant BLOO violet tenu devant l'œil sur fond jaune.",
+    width: 1086,
+    height: 1448,
+    accent: "#8b3df0",
+  },
+  {
+    id: "ugc-09",
+    label: "Boisson & lifestyle",
+    src: "/portfolio/ugc/99F07FE0-4AE5-4B40-8665-1202A7E54CC3.jpeg",
+    alt: "Concept publicitaire : canette de soda BLOO bleue au sol, skateuse en action à l'arrière-plan.",
+    width: 1086,
+    height: 1448,
+    accent: "#7bd8ff",
   },
   {
     id: "ugc-03",
-    label: "Contenu 03",
+    label: "Maison & déco",
     src: "/portfolio/ugc/ugc-03.jpg",
-    alt: "Contenu de marque : lampe design allumée sur une table de chevet dans une ambiance chaleureuse.",
+    alt: "Concept publicitaire : lampe design allumée sur une table de chevet dans une ambiance chaleureuse.",
     width: 1022,
     height: 1536,
+    accent: "#e0a25c",
   },
   {
     id: "ugc-04",
-    label: "Contenu 04",
+    label: "Sport & nutrition",
     src: "/portfolio/ugc/ugc-04.jpg",
     alt: "Visuel publicitaire pour un pre-workout BLOO Boost : le pot posé dans une rue nocturne, accroche « Énergie. Focus. Performance. ».",
     width: 941,
     height: 1672,
+    accent: "#7bd8ff",
   },
 ];
 

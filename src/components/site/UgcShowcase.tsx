@@ -18,6 +18,18 @@ import { useCarousel } from "@/lib/use-carousel";
 
 const TILE_HEIGHT = "h-[440px] sm:h-[520px] lg:h-[600px]";
 
+/*  `slot.accent` est un hex simple ("#f0a8c9") : on le convertit en
+    rgba pour ne l'utiliser qu'en trace légère (lavis, filet), jamais en
+    aplat. C'est ce qui distingue « l'interface s'adapte à l'image » de
+    « chaque tuile devient un site différent ». */
+function accentTint(hex: string, alpha: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 function VideoTile() {
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -54,7 +66,15 @@ function VideoTile() {
   if (!UGC_VIDEO.src) return null;
 
   return (
-    <div ref={box} className="relative h-full w-full overflow-hidden rounded-card border border-white/8 bg-night-900">
+    /*  Même lift que les tuiles photo, posé sur ce même conteneur qui
+        sert de cible à l'IntersectionObserver de chargement différé :
+        celui-ci se déconnecte après son premier déclenchement
+        (rootMargin 600px), un décalage de survol de quelques pixels ne
+        peut donc plus rien perturber une fois la vidéo repérée. */
+    <div
+      ref={box}
+      className="relative h-full w-full overflow-hidden rounded-card border border-white/8 bg-night-900 transition-transform duration-500 ease-out hover:-translate-y-1"
+    >
       <ConceptBadge />
       <video
         ref={ref}
@@ -116,8 +136,18 @@ export function UgcShowcase() {
               pas des campagnes clients.
             </p>
           </div>
-        </Reveal>
 
+          {/*  Compteur plutôt que des flèches : les précédentes pilotaient
+              une piste hors de leur propre champ de vision et ont été
+              retirées. Celui-ci se contente de dire où on est — le
+              défilement à la souris, au clavier ou au doigt fait le
+              reste. Masqué sur mobile, où les points en bas y suffisent
+              déjà. */}
+          <div className="hidden shrink-0 items-baseline gap-1.5 font-mono text-sm text-ink-faint lg:flex">
+            <span className="text-glow">{String(active + 1).padStart(2, "0")}</span>
+            <span>/ {String(total).padStart(2, "0")}</span>
+          </div>
+        </Reveal>
       </div>
 
       <Reveal delay={0.12}>
@@ -135,42 +165,106 @@ export function UgcShowcase() {
             <VideoTile />
           </li>
 
-          {UGC_PHOTO_SLOTS.map((slot, i) => (
+          {UGC_PHOTO_SLOTS.map((slot) => (
             <li
               key={slot.id}
               data-slide
               className={`${TILE_HEIGHT} shrink-0 snap-center sm:snap-start`}
               style={{ aspectRatio: `${slot.width}/${slot.height}` }}
             >
-              <figure className="group relative h-full w-full overflow-hidden rounded-card border border-white/8 bg-night-900">
-                <ConceptBadge />
-                {slot.src ? (
-                  <Image
-                    src={slot.src}
-                    alt={slot.alt}
-                    fill
-                    /* La tuile a exactement le rapport de l'image :
-                       `cover` remplit sans rien rogner. */
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 340px, 280px"
-                    loading="lazy"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="absolute inset-0 grid place-items-center bg-gradient-to-b from-night-800 to-night-950">
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-faint">
-                      {slot.label}
-                    </span>
+              {/*  Lift au survol posé sur ce conteneur plutôt que sur le
+                  <li> observé par le carousel : la géométrie que mesure
+                  l'IntersectionObserver reste identique, hover ou pas. */}
+              <div className="h-full w-full transition-transform duration-500 ease-out hover:-translate-y-1">
+                {slot.featured ? (
+                  /*  Même liseré dégradé que l'offre mise en avant sur la
+                      page (voir Offers.tsx) : c'est déjà, dans ce site,
+                      la façon dont BLOO signale « celui-ci d'abord ».
+                      Une seule tuile le porte — la reprendre ailleurs
+                      diluerait le signal. */
+                  <div className="h-full w-full overflow-hidden rounded-card bg-gradient-to-br from-glow/50 via-volt/60 to-viole/50 p-px shadow-[0_20px_60px_rgba(46,99,255,0.25)]">
+                    <figure className="group relative h-full w-full overflow-hidden rounded-[calc(var(--radius-card)-1px)] bg-night-900">
+                      <ConceptBadge />
+                      <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-gradient-to-r from-volt to-viole px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
+                        Sélection
+                      </span>
+                      {slot.src && (
+                        <Image
+                          src={slot.src}
+                          alt={slot.alt}
+                          fill
+                          sizes="(min-width: 1024px) 400px, (min-width: 640px) 340px, 280px"
+                          /* Vedette : chargée sans attendre, comme la
+                             vidéo. Elle est la deuxième chose vue dans
+                             la section. */
+                          priority
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      )}
+                      <div
+                        aria-hidden
+                        className="absolute inset-x-0 bottom-0 h-2/5"
+                        style={{
+                          backgroundImage: `linear-gradient(to top, rgba(3,5,15,0.95), rgba(3,5,15,0.55) 42%, transparent 75%), linear-gradient(to top, ${accentTint(slot.accent, 0.28)}, transparent 55%)`,
+                        }}
+                      />
+                      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                        <span
+                          aria-hidden
+                          className="block h-px w-7"
+                          style={{ backgroundColor: slot.accent }}
+                        />
+                        <p className="mt-2.5 text-base font-semibold text-ink">
+                          {slot.label}
+                        </p>
+                      </div>
+                    </figure>
                   </div>
+                ) : (
+                  <figure className="group relative h-full w-full overflow-hidden rounded-card border border-white/8 bg-night-900">
+                    <ConceptBadge />
+                    {slot.src ? (
+                      <Image
+                        src={slot.src}
+                        alt={slot.alt}
+                        fill
+                        /* La tuile a exactement le rapport de l'image :
+                           `cover` remplit sans rien rogner. */
+                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 340px, 280px"
+                        loading="lazy"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 grid place-items-center bg-gradient-to-b from-night-800 to-night-950">
+                        <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-faint">
+                          {slot.label}
+                        </span>
+                      </div>
+                    )}
+                    {/*  Lavis neutre pour la lisibilité de la légende, et
+                        SOUS lui, une trace de la couleur propre à cette
+                        image — c'est tout ce que « l'interface s'adapte »
+                        veut dire ici : jamais un aplat, juste un reflet. */}
+                    <div
+                      aria-hidden
+                      className="absolute inset-x-0 bottom-0 h-2/5"
+                      style={{
+                        backgroundImage: `linear-gradient(to top, rgba(3,5,15,0.92), rgba(3,5,15,0.5) 40%, transparent 72%), linear-gradient(to top, ${accentTint(slot.accent, 0.22)}, transparent 55%)`,
+                      }}
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-4">
+                      <span
+                        aria-hidden
+                        className="block h-px w-6"
+                        style={{ backgroundColor: slot.accent }}
+                      />
+                      <p className="mt-2 text-sm font-medium text-ink">
+                        {slot.label}
+                      </p>
+                    </div>
+                  </figure>
                 )}
-                <div
-                  aria-hidden
-                  className={`absolute inset-0 ${
-                    i % 2 === 0
-                      ? "bg-gradient-to-t from-volt/10 to-transparent"
-                      : "bg-gradient-to-t from-viole/10 to-transparent"
-                  }`}
-                />
-              </figure>
+              </div>
             </li>
           ))}
         </ul>
