@@ -5,10 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { CONTACT_EMAIL } from "@/lib/data";
-import { CalendlyInline } from "./CalendlyInline";
+import { CalComInline } from "./CalComInline";
 import {
   BUDGETS,
-  CALENDLY_URL,
+  CALCOM_URL,
   FUNNEL_COPY,
   NEEDS,
   PROFILES,
@@ -146,7 +146,7 @@ export function FunnelForm({
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  /* Passe à vrai sur l'événement `calendly.event_scheduled`. Le
+  /* Passe à vrai sur l'événement `bookingSuccessfulV2`. Le
      calendrier reste monté : c'est lui qui affiche le récapitulatif du
      rendez-vous, on ne fait que changer le texte au-dessus. */
   const [booked, setBooked] = useState(false);
@@ -223,12 +223,11 @@ export function FunnelForm({
   /* ---------------------------------------------------------------- */
   if (status === "sent") {
     return (
-      /* Le cadre s'élargit par rapport aux quatre étapes. Le seuil de
-         1120px n'est pas esthétique : en dessous de 1000px de largeur
-         utile, Calendly empile calendrier et créneaux et réclame
-         1433px de haut ; au-dessus, il passe côte à côte et tient dans
-         796px. On vise donc large pour rester du bon côté du seuil sur
-         un écran de bureau. */
+      /* Le cadre s'élargit par rapport aux quatre étapes : Cal.com gère
+         lui-même sa mise en page (calendrier et créneaux côte à côte
+         ou empilés) et la hauteur qui va avec, donc plus de seuil de
+         largeur précis à viser comme du temps de Calendly — on garde
+         une largeur confortable pour l'agencement côte à côte. */
       <div className="mx-auto w-full max-w-[1120px]">
         {/* `aria-live` : après la réservation, seul le texte change —
             sans région active, un lecteur d'écran ne l'annoncerait
@@ -254,7 +253,7 @@ export function FunnelForm({
 
         {/* Prise de rendez-vous. Sans URL configurée, on affiche
             l'engagement de rappel plutôt qu'un cadre mort. */}
-        {CALENDLY_URL ? (
+        {CALCOM_URL ? (
           <div className="mt-12 sm:mt-14">
             <div className="text-center">
               <h2 className="font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
@@ -267,18 +266,21 @@ export function FunnelForm({
 
             {/* La carte est BLANCHE, et c'est délibéré.
 
-                Calendly n'applique les couleurs personnalisées que sur
-                ses formules payantes : sur ce compte le widget reste
-                clair quoi qu'on lui envoie. Un cadre sombre laisserait
-                donc un rectangle blanc à angles droits flotter au
-                milieu — précisément la rupture qu'on veut éviter. En
-                donnant au cadre la couleur du widget, la jonction
-                disparaît : il ne reste qu'une surface claire, arrondie
-                et détourée, posée sur la nuit BLOO.
+                Cal.com sait afficher un vrai thème sombre avec une
+                couleur de marque personnalisée — contrairement à
+                Calendly, qui l'ignorait sur ce compte. Le thème clair
+                est repris ici pour ne pas changer un rendu déjà
+                validé, pas parce que Cal.com l'imposerait. Un cadre
+                sombre laisserait donc un rectangle blanc à angles
+                droits flotter au milieu — précisément la rupture qu'on
+                veut éviter. En donnant au cadre la couleur du widget,
+                la jonction disparaît : il ne reste qu'une surface
+                claire, arrondie et détourée, posée sur la nuit BLOO.
 
-                Le jour d'un passage à une formule payante, il suffira
-                de rendre ce fond sombre : les couleurs sont déjà
-                envoyées par CalendlyInline. */}
+                Le jour d'un passage à un thème sombre, il suffira de
+                rendre ce fond sombre et de changer `theme` dans
+                CalComInline : la couleur de marque, elle, est déjà
+                envoyée. */}
             <div className="relative mt-8">
               {/* Halo posé DERRIÈRE la carte, pas dedans : à
                   l'intérieur, `overflow-hidden` le trancherait. */}
@@ -294,7 +296,7 @@ export function FunnelForm({
                   site sur tout son pourtour. */}
               <div className="overflow-hidden rounded-card bg-gradient-to-br from-glow/50 via-volt/60 to-viole/50 p-px shadow-[0_24px_80px_rgba(0,56,208,0.3)]">
                 <div className="overflow-hidden rounded-[calc(var(--radius-card)-1px)] bg-white">
-                  <CalendlyInline
+                  <CalComInline
                     firstName={answers.firstName.trim()}
                     email={answers.email.trim()}
                     onScheduled={onScheduled}

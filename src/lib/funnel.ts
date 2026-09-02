@@ -11,8 +11,13 @@ import { getOffer } from "./offers";
 
 /*  URL de prise de rendez-vous. Vide, l'étape finale se replie sur
     l'engagement de rappel sous 24 h ; renseignée, le calendrier est
-    intégré directement dans la page de confirmation (CalendlyInline). */
-export const CALENDLY_URL = "https://calendly.com/contact-getbloo/30min";
+    intégré directement dans la page de confirmation (CalComInline).
+
+    Passée de Calendly à Cal.com : seule cette valeur et son nom de
+    constante ont changé pour rester exacts. Le lien complet reste la
+    source unique de vérité — CalComInline en dérive le « calLink »
+    (le chemin après le domaine) plutôt que de le dupliquer en dur. */
+export const CALCOM_URL = "https://cal.com/kylian-haidar-gcjpd7/30min";
 
 /** Délai minimal de remplissage : en dessous, c'est un robot. */
 export const MIN_FILL_MS = 4000;
@@ -174,17 +179,17 @@ export const FUNNEL_COPY = {
     calendarTitle: "Choisissez votre créneau",
     calendarHelp:
       "Trente minutes, en visio ou par téléphone. Votre prénom et votre email sont déjà remplis.",
-    calendlyLoading: "Chargement des disponibilités…",
-    /* Nom du cadre pour les lecteurs d'écran. Calendly en pose un,
-       mais en anglais : sur une page entièrement française, on le
-       remplace. On ne touche QUE l'attribut de notre propre élément
-       iframe, jamais le contenu cross-origin. */
-    calendlyFrameTitle: "Calendrier de réservation — Consultation BLOO",
-    calendlyFailed:
+    calcomLoading: "Chargement des disponibilités…",
+    /* Nom du cadre pour les lecteurs d'écran, posé nous-mêmes plutôt
+       que de dépendre du titre par défaut du fournisseur. On ne
+       touche QUE l'attribut de notre propre élément iframe, jamais le
+       contenu cross-origin. */
+    calcomFrameTitle: "Calendrier de réservation — Consultation BLOO",
+    calcomFailed:
       "Le calendrier ne s'affiche pas pour le moment. Votre demande, elle, est bien enregistrée : on vous répond sous 24 heures. Vous pouvez aussi réserver directement.",
-    calendlyCta: "Ouvrir le calendrier",
+    calcomCta: "Ouvrir le calendrier",
     /* Après réservation. Le calendrier reste affiché en dessous : c'est
-       Calendly qui montre le récapitulatif du rendez-vous. */
+       Cal.com qui montre le récapitulatif du rendez-vous. */
     scheduledTitle: "Votre rendez-vous est confirmé.",
     scheduledNext:
       "À très bientôt. Vous recevez la confirmation et le lien de l'appel par email.",
