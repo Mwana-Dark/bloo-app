@@ -16,6 +16,8 @@
      [ADRESSE_EDITEUR]            adresse professionnelle publiable
      [NOM_DIRECTEUR_PUBLICATION]  personne physique, art. 6 III LCEN
      [MOBILE]                     ligne du studio, format E.164
+     [DATE_MISE_EN_LIGNE]         date de publication des CGV, une fois
+                                  les marqueurs ci-dessus renseignés
 
    L'ancien SIREN 980 292 510 correspond à une entreprise CESSÉE au
    31/12/2025 (source : registre public INSEE). L'ancien code APE
@@ -34,6 +36,7 @@ export const MARQUEUR = {
   adresse: "[ADRESSE_EDITEUR]",
   directeur: "[NOM_DIRECTEUR_PUBLICATION]",
   mobile: "[MOBILE]",
+  dateMiseEnLigne: "[DATE_MISE_EN_LIGNE]",
 } as const;
 
 export const CONTACT_EMAIL = "contact@getbloo.fr";
