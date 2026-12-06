@@ -30,31 +30,30 @@ export function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-title"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-[560px] rounded-2xl border border-white/12 bg-night-900/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-md sm:bottom-5 sm:p-5"
+      className="fixed inset-x-2 bottom-2 z-[60] flex items-center gap-3 rounded-2xl border border-white/12 bg-night-900/95 px-3 py-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-md sm:inset-x-auto sm:bottom-5 sm:left-5 sm:block sm:max-w-[340px] sm:p-4"
     >
-      <p id="cookie-title" className="font-display text-base font-bold text-ink">
+      <p id="cookie-title" className="sr-only font-display text-base font-bold text-ink sm:not-sr-only">
         Cookies : on fait simple.
       </p>
-      <p className="mt-1.5 text-[13px] leading-snug text-ink-dim sm:mt-2 sm:text-sm sm:leading-relaxed">
-        Ce site ne vous piste pas : aucun cookie de mesure ni de publicité.
-        Seul notre calendrier de rendez-vous (Cal.com) en dépose, si vous
-        l&apos;affichez. Vous choisissez.{" "}
+      <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-dim sm:mt-1.5 sm:text-[13px]">
+        Aucun pistage. Seul notre calendrier (Cal.com) dépose des cookies, si
+        vous l&apos;affichez.{" "}
         <Link href="/politique-de-confidentialite#cookies" className="underline underline-offset-4 hover:text-ink">
           En savoir plus
         </Link>
       </p>
-      <div className="mt-3 flex gap-3 sm:mt-4">
+      <div className="flex shrink-0 gap-2 sm:mt-3">
         <button
           type="button"
           onClick={() => choose("non")}
-          className="min-h-[44px] flex-1 rounded-full border border-white/20 px-4 text-sm font-semibold text-ink transition-colors hover:border-white/40"
+          className="min-h-[44px] rounded-full border border-white/20 px-3 text-[13px] font-semibold text-ink transition-colors hover:border-white/40 sm:flex-1 sm:px-4"
         >
           Refuser
         </button>
         <button
           type="button"
           onClick={() => choose("ok")}
-          className="min-h-[44px] flex-1 rounded-full bg-sun px-4 text-sm font-bold text-marine transition-transform hover:-translate-y-0.5"
+          className="min-h-[44px] rounded-full bg-sun px-3 text-[13px] font-bold text-marine transition-transform hover:-translate-y-0.5 sm:flex-1 sm:px-4"
         >
           Accepter
         </button>
