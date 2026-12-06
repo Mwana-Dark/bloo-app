@@ -7,35 +7,24 @@
 /*  pour que les deux appliquent exactement les mêmes règles.          */
 /* ------------------------------------------------------------------ */
 
-import { getOffer } from "./offers";
+import { ENTRY_OFFERS } from "./offers";
 
-/*  URL de prise de rendez-vous. Vide, l'étape finale se replie sur
-    l'engagement de rappel sous 24 h ; renseignée, le calendrier est
-    intégré directement dans la page de confirmation (CalComInline).
-
-    Passée de Calendly à Cal.com : seule cette valeur et son nom de
-    constante ont changé pour rester exacts. Le lien complet reste la
-    source unique de vérité — CalComInline en dérive le « calLink »
-    (le chemin après le domaine) plutôt que de le dupliquer en dur. */
+/*  URL de prise de rendez-vous (Cal.com). Le calendrier n'est chargé
+    qu'avec l'accord du visiteur (cookies tiers), voir CalComInline. */
 export const CALCOM_URL = "https://cal.com/kylian-haidar-gcjpd7/30min";
 
 /** Délai minimal de remplissage : en dessous, c'est un robot. */
 export const MIN_FILL_MS = 4000;
 
 /* ------------------------------------------------------------------ */
-/*  Étape 1 — profil                                                  */
+/*  Étape 1 — profil (strictement professionnel : CGV B2B)            */
 /* ------------------------------------------------------------------ */
 
-/*  « Particulier » a été retiré : les CGV de BLOO sont strictement
-    B2B et aucun médiateur de la consommation n'est désigné. Proposer
-    ce choix aurait laissé entrer des contrats que les conditions ne
-    couvrent pas. Tous les profils restants sont professionnels. */
 export const PROFILES = [
-  { id: "entreprise", label: "Entreprise" },
-  { id: "commerce", label: "Commerce local" },
-  { id: "ecommerce", label: "E-commerce" },
-  { id: "independant", label: "Indépendant ou freelance" },
-  { id: "createur", label: "Créateur" },
+  { id: "ecommerce", label: "Marque e-commerce" },
+  { id: "agence", label: "Agence ou media buyer" },
+  { id: "entreprise", label: "Entreprise ou commerce" },
+  { id: "independant", label: "Indépendant ou créateur" },
   { id: "autre", label: "Autre" },
 ] as const;
 
@@ -46,51 +35,39 @@ export type ProfileId = (typeof PROFILES)[number]["id"];
 /* ------------------------------------------------------------------ */
 
 export const NEEDS = [
-  { id: "site", label: "Site internet" },
-  { id: "video", label: "Contenu vidéo" },
-  { id: "site-video", label: "Site + contenu" },
+  { id: "pub-test", label: "Une première pub pour tester (Pub test)" },
+  { id: "abonnement", label: "Des pubs chaque mois (Croissance ou Studio)" },
+  { id: "agence", label: "Revendre vos pubs en marque blanche" },
+  { id: "site", label: "Une page de vente ou un site internet" },
   { id: "unsure", label: "Je ne sais pas encore" },
 ] as const;
 
 export type NeedId = (typeof NEEDS)[number]["id"];
 
 /* ------------------------------------------------------------------ */
-/*  Étape 3 — budget                                                  */
-/*                                                                    */
-/*  `isLow` marque la tranche sous le plancher des projets courants.   */
-/*  Elle n'interdit rien : elle oriente la recommandation et déclenche */
-/*  un message d'orientation, jamais un refus.                        */
+/*  Étape 3 — budget mensuel consacré aux créations                   */
 /* ------------------------------------------------------------------ */
 
-/*  Plancher relevé : PRÉSENCE démarre à 1 090 € au tarif de lancement.
-    Une tranche « 500 – 1 000 € » ne permet donc pas d'y accéder, et la
-    marquer comme confortable reviendrait à laisser croire le contraire. */
-export const BUDGET_FLOOR = 1000;
-
 export const BUDGETS = [
-  { id: "under-500", label: "Moins de 500 €", isLow: true },
-  { id: "500-1000", label: "500 – 1 000 €", isLow: true },
-  { id: "1000-2500", label: "1 000 – 2 500 €", isLow: false },
-  { id: "2500-5000", label: "2 500 – 5 000 €", isLow: false },
-  { id: "5000-plus", label: "5 000 € et plus", isLow: false },
+  { id: "under-290", label: "Moins de 290 €", isLow: true },
+  { id: "290-700", label: "290 – 700 €", isLow: false },
+  { id: "700-1300", label: "700 – 1 300 €", isLow: false },
+  { id: "1300-plus", label: "Plus de 1 300 €", isLow: false },
   { id: "unsure", label: "Je ne sais pas encore", isLow: false },
 ] as const;
 
 export type BudgetId = (typeof BUDGETS)[number]["id"];
 
 /* ------------------------------------------------------------------ */
-/*  Arrivée depuis une carte d'offre                                  */
-/*                                                                    */
-/*  Les clés sont les `id` de `offers.ts` : un lien `?offre=presence`  */
-/*  coche « Site internet » à l'étape 2, sans rien verrouiller. Une    */
-/*  valeur inconnue est ignorée et le tunnel démarre vierge.           */
+/*  Arrivée depuis un bouton d'offre (`?offre=`)                       */
 /* ------------------------------------------------------------------ */
 
 export const OFFER_TO_NEED: Record<string, NeedId> = {
-  presence: "site",
-  signal: "video",
-  "onde-de-choc": "site-video",
-  "bloo-audit": "unsure",
+  "pub-test": "pub-test",
+  croissance: "abonnement",
+  studio: "abonnement",
+  agences: "agence",
+  site: "site",
 };
 
 export type FunnelEntry = { offerId: string; offerName: string; need: NeedId };
@@ -99,43 +76,37 @@ export type FunnelEntry = { offerId: string; offerName: string; need: NeedId };
 export function resolveEntry(offerParam?: string | null): FunnelEntry | null {
   if (!offerParam) return null;
   const need = OFFER_TO_NEED[offerParam];
-  const offer = getOffer(offerParam);
-  if (!need || !offer) return null;
-  return { offerId: offer.id, offerName: offer.name, need };
+  const name = ENTRY_OFFERS[offerParam];
+  if (!need || !name) return null;
+  return { offerId: offerParam, offerName: name, need };
+}
+
+/** Provenance reconnue (sinon « direct ») : un paramètre forgé ne pollue rien. */
+export function isKnownSource(v: string): boolean {
+  return Object.prototype.hasOwnProperty.call(ENTRY_OFFERS, v);
 }
 
 /* ------------------------------------------------------------------ */
 /*  Recommandation interne — jamais affichée au prospect              */
 /* ------------------------------------------------------------------ */
 
-export type Recommendation = {
-  /** `id` d'offre, ou null quand le besoin reste à qualifier. */
-  offerId: string | null;
-  /** Libellé lisible dans l'email de notification. */
-  label: string;
-};
-
-const HIGH_BUDGET: Record<NeedId, Recommendation> = {
-  site: { offerId: "presence", label: "PRÉSENCE" },
-  video: { offerId: "signal", label: "SIGNAL" },
-  "site-video": { offerId: "onde-de-choc", label: "ONDE DE CHOC" },
-  unsure: { offerId: null, label: "À QUALIFIER" },
-};
-
-/*  Sous le plancher, on oriente vers ce qui tient réellement dans le
-    budget. BLOO START a été retiré du catalogue : il cannibalisait
-    PRÉSENCE. Restent l'audit, accessible, et le premier palier de
-    SIGNAL. */
-const LOW_BUDGET: Record<NeedId, Recommendation> = {
-  site: { offerId: "bloo-audit", label: "BLOO AUDIT" },
-  video: { offerId: "signal", label: "SIGNAL START" },
-  "site-video": { offerId: "bloo-audit", label: "BLOO AUDIT" },
-  unsure: { offerId: "bloo-audit", label: "BLOO AUDIT" },
-};
+export type Recommendation = { offerId: string | null; label: string };
 
 export function recommendOffer(need: NeedId, budget: BudgetId): Recommendation {
-  const isLow = BUDGETS.find((b) => b.id === budget)?.isLow ?? false;
-  return isLow ? LOW_BUDGET[need] : HIGH_BUDGET[need];
+  switch (need) {
+    case "pub-test":
+      return { offerId: "pub-test", label: "PUB TEST" };
+    case "abonnement":
+      return budget === "1300-plus"
+        ? { offerId: "studio", label: "STUDIO" }
+        : { offerId: "croissance", label: "CROISSANCE" };
+    case "agence":
+      return { offerId: "agences", label: "MARQUE BLANCHE (−25 %)" };
+    case "site":
+      return { offerId: "site", label: "SITE / PAGE (devis)" };
+    default:
+      return { offerId: "pub-test", label: "À QUALIFIER (Pub test ?)" };
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -143,63 +114,55 @@ export function recommendOffer(need: NeedId, budget: BudgetId): Recommendation {
 /* ------------------------------------------------------------------ */
 
 export const FUNNEL_COPY = {
-  eyebrow: "Parlons du projet",
-  title: "Quatre questions. Pas une de plus.",
+  eyebrow: "Votre première pub",
+  title: "Quatre questions. Puis on s'occupe de tout.",
   intro:
-    "De quoi on part, où vous voulez aller, et on vous rappelle. Deux minutes, montre en main.",
+    "Dites-nous qui vous êtes et ce que vous vendez. On revient vers vous sous 24 h ouvrées avec une proposition claire et son prix.",
   steps: [
-    { n: 1, question: "Vous êtes…", help: "Pour adapter ce qu'on vous propose." },
+    { n: 1, question: "Vous êtes…", help: "Nos offres sont réservées aux professionnels." },
     { n: 2, question: "De quoi avez-vous besoin ?", help: "Rien n'est définitif, on en reparle." },
-    { n: 3, question: "Quel budget avez-vous prévu ?", help: "Un ordre de grandeur suffit." },
-    { n: 4, question: "Parlons de votre projet.", help: "On vous rappelle sous 24 heures." },
+    { n: 3, question: "Quel budget par mois pour vos créations ?", help: "Hors budget de diffusion. Un ordre de grandeur suffit." },
+    { n: 4, question: "Où peut-on vous répondre ?", help: "Réponse sous 24 h ouvrées, par e-mail." },
   ],
   back: "Retour",
   next: "Continuer",
-  submit: "Voir les disponibilités",
+  submit: "Envoyer ma demande",
   submitting: "Envoi…",
-  /*  Budget serré : on répond franchement plutôt que d'écarter. Les
-      trois montants cités correspondent aux offres réellement
-      disponibles à ce niveau. */
   lowBudgetNotice:
-    "Merci pour votre transparence. Un site sur mesure démarre au-dessus de ce budget, et vous le dire tout de suite vaut mieux que de vous faire perdre un rendez-vous. Deux portes restent ouvertes : un audit de votre présence digitale à 149 €, qui vous donne les priorités sans engagement, ou un premier pack de vidéos verticales. Dites-nous votre besoin, nous vous répondrons franchement.",
-  /*  Le champ libre existe pour tout le monde ; il passe simplement au
-      premier plan quand le contexte a le plus de chances de manquer. */
-  descriptionLabel: "Une idée, un projet ou un problème que vous voulez résoudre ?",
-  descriptionOptional: "Facultatif",
+    "Merci pour votre franchise. Notre plus petite offre, la Pub test, est à 290 € (1 vidéo, 3 accroches, 2 images). Si c'est juste au-dessus de votre budget, dites-le dans le message : on vous répondra honnêtement sur ce qui est possible.",
+  descriptionLabel: "Votre produit, en une phrase (et le lien de votre site)",
+  descriptionOptional: "Facultatif, mais ça nous aide beaucoup",
   descriptionEncouraged:
-    "Quelques lignes suffisent : c'est ce qui nous permet de vous répondre utilement.",
-  entryBadge: "Vous êtes parti de",
+    "Quelques lignes suffisent : ce que vous vendez, à qui, et où vous diffusez.",
+  consentLabel:
+    "J'accepte que BLOO utilise ces informations pour répondre à ma demande.",
+  consentHelp: "Rien d'autre. Détails dans la politique de confidentialité.",
+  entryBadge: "Vous avez choisi",
   success: {
-    title: "Votre demande a bien été reçue.",
-    next: "Nous avons bien reçu vos informations. Choisissez maintenant le créneau qui vous convient pour notre échange.",
-    /* Affiché tant qu'aucune URL de prise de rendez-vous n'est renseignée. */
+    title: "Demande reçue. On s'en occupe.",
+    next: "Vous recevez une réponse sous 24 h ouvrées. Si vous préférez en parler de vive voix, choisissez un créneau ci-dessous.",
     fallback:
-      "On revient vers vous sous 24 heures, par email ou par téléphone. Rien d'autre à faire de votre côté.",
-    /* Titre posé au-dessus du calendrier intégré. */
-    calendarTitle: "Choisissez votre créneau",
+      "On revient vers vous sous 24 h ouvrées, par e-mail. Rien d'autre à faire de votre côté.",
+    calendarTitle: "Envie d'en parler ? Choisissez un créneau",
     calendarHelp:
-      "Trente minutes, en visio ou par téléphone. Votre prénom et votre email sont déjà remplis.",
+      "30 minutes, en visio ou par téléphone. Votre prénom et votre e-mail sont déjà remplis.",
     calcomLoading: "Chargement des disponibilités…",
-    /* Nom du cadre pour les lecteurs d'écran, posé nous-mêmes plutôt
-       que de dépendre du titre par défaut du fournisseur. On ne
-       touche QUE l'attribut de notre propre élément iframe, jamais le
-       contenu cross-origin. */
-    calcomFrameTitle: "Calendrier de réservation — Consultation BLOO",
+    calcomFrameTitle: "Calendrier de réservation — BLOO",
     calcomFailed:
-      "Le calendrier ne s'affiche pas pour le moment. Votre demande, elle, est bien enregistrée : on vous répond sous 24 heures. Vous pouvez aussi réserver directement.",
+      "Le calendrier ne s'affiche pas pour le moment. Votre demande est bien enregistrée : on vous répond sous 24 h ouvrées. Vous pouvez aussi réserver directement.",
     calcomCta: "Ouvrir le calendrier",
-    /* Après réservation. Le calendrier reste affiché en dessous : c'est
-       Cal.com qui montre le récapitulatif du rendez-vous. */
     scheduledTitle: "Votre rendez-vous est confirmé.",
     scheduledNext:
-      "À très bientôt. Vous recevez la confirmation et le lien de l'appel par email.",
+      "À très vite. La confirmation et le lien de l'appel arrivent par e-mail.",
   },
   errors: {
     firstName: "Indiquez votre prénom.",
-    email: "Cette adresse email semble incomplète.",
+    emailEmpty: "Indiquez votre e-mail.",
+    email: "Cette adresse e-mail semble incomplète.",
     phone: "Ce numéro semble incomplet.",
+    consent: "Cochez cette case pour que l'on puisse vous répondre.",
     submit:
-      "L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous directement.",
+      "L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous directement :",
   },
 } as const;
 
@@ -245,6 +208,11 @@ export function isValidPhone(value: string): boolean {
 export function isValidFirstName(value: string): boolean {
   const v = value.trim();
   return v.length >= 2 && v.length <= 60;
+}
+
+/** Le téléphone est facultatif : vide, ou un numéro plausible. */
+export function isValidOptionalPhone(value: string): boolean {
+  return value.trim() === "" || isValidPhone(value);
 }
 
 export const MAX_DESCRIPTION = 2000;

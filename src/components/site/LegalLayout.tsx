@@ -3,6 +3,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 
 /* Gabarit commun des pages légales : lecture confortable sur fond nuit.
+   Les liens sont soulignés pour rester repérables sans la couleur.
    Les données non confirmées sont matérialisées par <ToComplete>. */
 export function LegalLayout({
   title,
@@ -16,7 +17,7 @@ export function LegalLayout({
   return (
     <>
       <Navbar />
-      <main className="mx-auto w-full max-w-[820px] flex-1 px-4 pb-24 pt-36 sm:px-6">
+      <main id="contenu" className="mx-auto w-full max-w-[820px] flex-1 px-4 pb-24 pt-36 sm:px-6">
         <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
           {title}
         </h1>
@@ -31,12 +32,14 @@ export function LegalLayout({
 export function LegalSection({
   title,
   children,
+  id,
 }: {
   title: string;
   children: ReactNode;
+  id?: string;
 }) {
   return (
-    <section>
+    <section id={id} className="scroll-mt-28">
       <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">{title}</h2>
       <div className="mt-4 flex flex-col gap-4 text-[15px] leading-relaxed text-ink-dim">
         {children}

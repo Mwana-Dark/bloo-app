@@ -1,64 +1,51 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/*  BLAWS AI design tokens                                            */
-/*  Palette sampled from the official mark in /public/brand:          */
-/*  night #000435 · volt #003DDD · glow #8BE4FD · violet edge #8B3DF0 */
-/*  Theme is locked dark: the brand identity (glossy mark, white      */
-/*  wordmark, light effects) only exists on deep navy.                */
+/*  BLOO — studio de pubs IA. Jetons de design.                        */
+/*  Couleurs du logo officiel (30/11/2026) :                          */
+/*    bleu #1530C8 · bleu vif #2B4BFF · marine #0B1A6B · jaune #FFD23F */
+/*  Fond nuit bleutée : les pubs (images claires et saturées) y        */
+/*  ressortent, le jaune sert aux surlignages et aux appels à l'action. */
+/*  Les noms historiques (night, ink, volt, glow) sont conservés : le  */
+/*  formulaire et les pages légales s'en servent.                      */
 /* ------------------------------------------------------------------ */
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-archivo);
+  --font-display: var(--font-bricolage);
 }
 
 @theme {
-  --color-night-950: #030510;
-  --color-night-900: #060a1c;
-  --color-night-800: #0a1028;
-  --color-night-700: #101838;
-  --color-night-600: #1a2450;
+  --color-night-950: #040824;
+  --color-night-900: #070d33;
+  --color-night-800: #0b1442;
+  --color-night-700: #111c56;
+  --color-night-600: #1a276b;
 
-  --color-ink: #eef2fc;
-  --color-ink-dim: #9aa6c8;
-  --color-ink-faint: #5c688c;
+  --color-ink: #f2f4ff;
+  --color-ink-dim: #b4bde3; /* 10:1 sur night-950 */
+  --color-ink-faint: #8790bd; /* 5,9:1 sur night-950 */
 
-  --color-volt: #2e63ff;
-  --color-volt-deep: #0038d0;
-  --color-glow: #7bd8ff;
-  --color-viole: #8b3df0;
+  --color-volt: #2b4bff;
+  --color-volt-deep: #1530c8;
+  --color-marine: #0b1a6b;
+  --color-glow: #ffd23f; /* jaune « lecture » du logo */
+  --color-sun: #ffd23f;
+  --color-viole: #7b8cff;
+  --color-paper: #f5f6fb;
 
-  --radius-card: 1.25rem;
+  --radius-card: 1.5rem;
 
-  --animate-float: float 9s ease-in-out infinite;
-  /* Défilement continu du mur d'avis. La durée est lue depuis
-     --duration, posée par chaque piste : une même animation sert
-     ainsi des vitesses différentes selon la colonne et le format. */
   --animate-marquee: marquee var(--duration, 32s) linear infinite;
-  --animate-marquee-vertical: marquee-vertical var(--duration, 32s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
 
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-16px) rotate(-1.2deg);
-    }
-  }
-
-  /* La piste se décale de sa propre largeur PLUS l'écart : la copie
-     suivante retombe alors exactement là où commençait la précédente,
-     et la boucle ne se voit pas. Un simple -50% ne serait juste
-     qu'avec deux copies et un écart nul. */
   @keyframes marquee {
     from {
       transform: translateX(0);
     }
     to {
-      transform: translateX(calc(-100% - var(--gap)));
+      transform: translateX(calc(-100% - var(--gap, 0px)));
     }
   }
 
@@ -67,7 +54,7 @@
       transform: translateY(0);
     }
     to {
-      transform: translateY(calc(-100% - var(--gap)));
+      transform: translateY(calc(-100% - var(--gap, 0px)));
     }
   }
 }
@@ -75,11 +62,6 @@
 html {
   scroll-padding-top: 6rem;
   scroll-behavior: smooth;
-  /* Le décor (halos, éclats) déborde volontairement des sections.
-     Sans confinement sur html, le viewport mobile s'élargit pour
-     l'absorber et le navigateur dézoome toute la page. `clip` borne
-     l'axe X sans créer de conteneur de défilement, donc `position:
-     sticky` continue de fonctionner à l'intérieur. */
   overflow-x: clip;
 }
 
@@ -94,11 +76,10 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: clip;
-  /* Filet de sécurité : aucune largeur ne peut dépasser le viewport. */
   max-width: 100vw;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Média : jamais plus large que son conteneur, jamais déformé. */
 img,
 video {
   max-width: 100%;
@@ -106,53 +87,95 @@ video {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-volt) 70%, transparent);
-  color: var(--color-ink);
+  background: var(--color-sun);
+  color: var(--color-marine);
 }
 
-/* Display face: Archivo variable, pushed wide to echo the wordmark's
-   extended letterforms. font-stretch needs the wdth axis loaded. */
 .font-display {
   font-family: var(--font-display), var(--font-sans), sans-serif;
-  font-stretch: 118%;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  font-variation-settings: "wdth" 92;
 }
 
-/* Outlined display type used by the manifesto section */
-.text-stroke {
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-ink) 38%, transparent);
-  color: transparent;
-}
-
-/* Focus visibility on dark ground */
 :focus-visible {
-  outline: 2px solid var(--color-glow);
+  outline: 2px solid var(--color-sun);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-/* Révélation au défilement — voir Reveal.tsx.
+/* ---------------------------------------------------------------- */
+/*  Surligneur : un trait jaune qui se trace derrière le mot.        */
+/*  Le texte reste lisible même si l'animation ne joue pas.          */
+/* ---------------------------------------------------------------- */
+.highlight {
+  position: relative;
+  white-space: nowrap;
+  color: var(--color-marine);
+  isolation: isolate;
+  padding: 0 0.12em;
+}
+.highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0.08em -0.04em 0.02em;
+  z-index: -1;
+  background: var(--color-sun);
+  border-radius: 0.14em;
+  transform-origin: left center;
+  transform: skewX(-6deg) scaleX(1);
+  animation: highlight-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--hl-delay, 0.5s) both;
+}
+@keyframes highlight-draw {
+  from {
+    transform: skewX(-6deg) scaleX(0);
+  }
+  to {
+    transform: skewX(-6deg) scaleX(1);
+  }
+}
 
-   Le principe tient en une phrase : l'état rendu par le serveur est
-   VISIBLE. Avec Motion, `initial={{opacity:0}}` était inscrit dans le
-   HTML, donc une quarantaine de blocs arrivaient invisibles et le
-   contenu n'existait qu'après hydratation — page blanche garantie sur
-   un mobile lent, et page blanche définitive si le JavaScript échoue.
+/* Texte lumineux : dégradé blanc-lavande avec halo doux. */
+.glow-text {
+  background: linear-gradient(100deg, #ffffff 0%, #c9d2ff 35%, #7b8cff 70%, #ffffff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 40px rgba(43, 75, 255, 0.35);
+  animation: glow-sweep 6s ease-in-out infinite;
+}
+@keyframes glow-sweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
 
-   Ici, c'est le JavaScript qui ARME l'effet (il ajoute `reveal-armed`
-   aux blocs situés sous la ligne de flottaison, donc jamais visibles
-   au moment où on les cache), puis le déclenche à l'entrée dans le
-   viewport. Sans JavaScript, tout reste simplement lisible. */
+/* Grain discret posé sur les grandes surfaces sombres. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------- */
+/*  Révélation au défilement (voir Reveal.tsx) : le HTML du serveur  */
+/*  est visible ; seul le JavaScript arme l'effet sous la ligne de   */
+/*  flottaison.                                                      */
+/* ---------------------------------------------------------------- */
 .reveal-armed {
   opacity: 0;
   transform: translateY(var(--reveal-y, 28px));
 }
-
 .reveal-in {
-  animation: reveal-in 0.7s cubic-bezier(0.16, 1, 0.3, 1)
-    var(--reveal-delay, 0s) both;
+  animation: reveal-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s) both;
 }
-
 @keyframes reveal-in {
   from {
     opacity: 0;
@@ -164,39 +187,16 @@ video {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal-armed {
-    transform: none;
-  }
-  .reveal-in {
-    animation-name: hero-fade;
-  }
-}
-
-/* Entrée du contenu du hero (titre, paragraphe, boutons).
-
-   CRITIQUE, et volontairement en CSS. Pilotée par Motion, elle
-   inscrivait `opacity:0` dans le HTML rendu par le serveur : le hero
-   arrivait invisible et n'apparaissait qu'une fois le JavaScript
-   téléchargé, React hydraté, puis l'animation jouée. Sur un mobile —
-   CPU 4 à 8 fois plus lent qu'un ordinateur — cela faisait plusieurs
-   secondes de page blanche, et c'est exactement ce que voyaient les
-   visiteurs.
-
-   Une animation CSS démarre au premier rendu, sans attendre le
-   moindre octet de JavaScript. Le mouvement est identique à celui que
-   produisait Motion (même durée, même courbe, même translation). */
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
 @keyframes hero-fade {
   from {
     opacity: 0;
@@ -205,108 +205,78 @@ video {
     opacity: 1;
   }
 }
-
 .hero-rise {
-  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s)
-    both;
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s) both;
 }
 
-/* Mouvement réduit : on garde le fondu, on retire la translation —
-   c'est ce que faisait déjà MotionConfig reducedMotion="user". */
+/* Cartes de pub qui flottent autour du téléphone du hero. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(calc(var(--rot, 0deg) * 0.6));
+  }
+}
+.drift {
+  animation: drift var(--drift, 8s) ease-in-out infinite;
+  transform: rotate(var(--rot, 0deg));
+}
+
+/* Barre de progression des accroches (section « 1 vidéo, 3 accroches »). */
+@keyframes hook-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Lueur qui balaye les cartes « vidéo bientôt disponible ». */
+@keyframes shimmer {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* Triangle « lecture » du logo qui pulse. */
+@keyframes play-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.55);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 18px rgba(255, 210, 63, 0);
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal-armed {
+    transform: none;
+  }
+  .reveal-in,
   .hero-rise {
     animation-name: hero-fade;
   }
-}
-
-/* Entrée du film du hero.
-
-   Volontairement en CSS et non en JavaScript : pilotée par Motion, elle
-   partait d'une opacité nulle écrite dans le HTML du serveur, donc le
-   film restait invisible jusqu'à ce que le JavaScript soit téléchargé,
-   analysé et hydraté. Sur un téléphone lent, c'était plusieurs secondes
-   — et comme le film est le plus grand élément de la page, il tirait le
-   LCP avec lui. Une animation CSS, elle, démarre au premier rendu, sans
-   attendre quoi que ce soit. */
-@keyframes hero-film-in {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
+  .highlight::before,
+  .glow-text,
+  .drift,
+  .animate-marquee,
+  .animate-marquee-vertical {
+    animation: none !important;
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.hero-film-in {
-  animation: hero-film-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-film-in {
-    animation: none;
-  }
-}
-
-/* Masque alpha du film du hero — voir HeroVideo.tsx.
-
-   Il vit ici plutôt qu'en style inline parce qu'il change au point de
-   rupture xl : le cadre y passe du 4:3 au 5:4, le recadrage n'est donc
-   plus le même et la zone à laisser douce non plus.
-
-   IL Y AVAIT UNE ELLIPSE ICI, ET C'ÉTAIT UNE ERREUR.
-
-   Le masque était un `radial-gradient` dont les rayons étaient plus
-   courts que la demi-diagonale : les coins tombaient donc à zéro et
-   le film se retrouvait découpé en ovale, posé sur le fond comme une
-   bulle. Pire, l'opacité commençait à chuter dès 44 % du rayon sous
-   xl — le dégradé mordait sur l'ordinateur, situé à gauche du plan,
-   bien avant d'atteindre la marge vide. L'animation d'entrée, qui
-   met le cadre à l'échelle, rendait la frontière encore plus lisible.
-
-   Une forme ne peut pas fondre un rectangle sans se voir. On fond
-   donc les BORDS, un par un :
-
-   — à droite, rien : le cadre déborde volontairement hors de l'écran,
-     ce bord n'existe pas pour le regard ;
-   — à gauche, une descente large, c'est le bord qui fait face au
-     texte et le seul que l'œil longe vraiment ;
-   — en haut et en bas, une descente courte, juste de quoi effacer
-     l'arête sans manger la composition.
-
-   `mask-composite` croise les deux dégradés : un pixel n'est opaque
-   que s'il l'est dans les deux. Sans lui, le comportement par défaut
-   les additionnerait et il ne resterait presque plus de fondu. */
-.hero-film-mask {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 24%),
-    linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 24%),
-    linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-@media (min-width: 80rem) {
-  /* Le cadre est plus haut (5:4) et jouxte la colonne de texte : le
-     bord gauche mérite une descente un peu plus longue, les bords
-     horizontaux un peu moins puisqu'il reste plus de marge verticale. */
-  .hero-film-mask {
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, #000 30%),
-      linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
-    mask-image:
-      linear-gradient(to right, transparent 0%, #000 30%),
-      linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
-  }
-}
-
-/* Horizontal snap tracks: hide scrollbar without killing scroll */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }

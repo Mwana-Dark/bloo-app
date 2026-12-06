@@ -4,34 +4,38 @@ import {
   LegalSection,
   ToComplete,
 } from "@/components/site/LegalLayout";
-import { LEGAL, SITE_URL } from "@/lib/data";
+import { HEBERGEUR, LEGAL, SITE_URL } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
   description: "Mentions légales du site BLOO.",
   alternates: { canonical: "/mentions-legales" },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 export default function MentionsLegales() {
   return (
-    <LegalLayout title="Mentions légales" updated="26 août 2026">
+    <LegalLayout title="Mentions légales" updated="6 décembre 2026">
       <LegalSection title="Éditeur du site">
         <p>
           Le site {SITE_URL.replace("https://", "")} est édité par{" "}
-          <strong className="text-ink">{LEGAL.brand}</strong>,{" "}
-          {LEGAL.status.toLowerCase()}.
+          <strong className="text-ink">{LEGAL.exploitant}</strong>,
+          entrepreneur individuel (EI), sous le nom commercial{" "}
+          <strong className="text-ink">{LEGAL.brand}</strong>.
         </p>
         <ul className="flex list-none flex-col gap-2">
-          <li>SIREN : {LEGAL.siren}</li>
+          <li>SIREN : {LEGAL.siren} · SIRET : {LEGAL.siret}</li>
+          <li>Immatriculation : {LEGAL.immatriculation}</li>
           <li>Code APE : {LEGAL.ape}</li>
           <li>
-            Adresse du siège : <ToComplete>adresse complète du siège</ToComplete>
+            Adresse de l&apos;établissement :{" "}
+            {LEGAL.adresse.startsWith("[") ? (
+              <ToComplete>adresse professionnelle publiable</ToComplete>
+            ) : (
+              LEGAL.adresse
+            )}
           </li>
-          <li>
-            Directeur de la publication :{" "}
-            <ToComplete>nom et prénom de l&apos;exploitant</ToComplete>
-          </li>
+          <li>Directeur de la publication : {LEGAL.directeurPublication}</li>
           <li>
             Contact :{" "}
             <a href={`mailto:${LEGAL.email}`} className="text-ink underline underline-offset-4">
@@ -41,26 +45,28 @@ export default function MentionsLegales() {
         </ul>
         <p>
           En qualité de micro-entrepreneur, l&apos;éditeur bénéficie de la
-          franchise en base de TVA (article 293 B du Code général des impôts) :
-          TVA non applicable, sauf évolution du régime.{" "}
-          <ToComplete>confirmer le régime de TVA en vigueur</ToComplete>
+          franchise en base de TVA : {LEGAL.tva}.
         </p>
       </LegalSection>
 
       <LegalSection title="Hébergement">
         <p>
-          Le site est hébergé par{" "}
-          <ToComplete>
-            nom de l&apos;hébergeur, raison sociale, adresse et téléphone
-          </ToComplete>
+          Le site est hébergé par {HEBERGEUR.raisonSociale},{" "}
+          {HEBERGEUR.forme}, immatriculée sous le numéro{" "}
+          {HEBERGEUR.immatriculation}, {HEBERGEUR.adresse}. Site :{" "}
+          <a href={HEBERGEUR.site} className="text-ink underline underline-offset-4">
+            {HEBERGEUR.site.replace("https://", "")}
+          </a>
+          .
         </p>
       </LegalSection>
 
       <LegalSection title="Propriété intellectuelle">
         <p>
           L&apos;ensemble des éléments du site (textes, visuels, logo, charte
-          graphique, code) est la propriété exclusive de {LEGAL.brand}, sauf
-          mention contraire. Toute reproduction, représentation ou adaptation,
+          graphique, exemples de pubs, code) est la propriété exclusive de{" "}
+          {LEGAL.brand}, sauf mention contraire. Les exemples de pubs sont
+          réalisés avec l&apos;IA sur des produits et des marques inventés. Toute reproduction, représentation ou adaptation,
           totale ou partielle, sans autorisation écrite préalable est interdite.
         </p>
       </LegalSection>

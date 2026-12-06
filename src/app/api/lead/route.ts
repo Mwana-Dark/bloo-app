@@ -9,12 +9,57 @@ import {
   isProfileId,
   isValidEmail,
   isValidFirstName,
-  isValidPhone,
+  isKnownSource,
+  isValidOptionalPhone,
   labelOf,
   recommendOffer,
   type Lead,
 } from "@/lib/funnel";
-import { OFFERS } from "@/lib/offers";
+import { SITE_URL } from "@/lib/data";
+
+/* ------------------------------------------------------------------ */
+/*  Anti-spam, en plus du piège (champ caché) et du délai minimal :    */
+/*  - origine : seules les pages du site peuvent poster ;             */
+/*  - débit : 5 demandes par adresse IP et par heure (mémoire de       */
+/*    l'instance, imparfait sur plusieurs instances mais suffisant     */
+/*    contre un robot qui insiste) ;                                   */
+/*  - contenu : un message bourré de liens est écarté en silence.      */
+/* ------------------------------------------------------------------ */
+
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+const RATE_MAX = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > RATE_MAX;
+}
+
+function allowedOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    const host = new URL(origin).hostname;
+    const site = new URL(SITE_URL).hostname;
+    return (
+      host === site ||
+      host === `www.${site}` ||
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host.endsWith(".vercel.app") ||
+      /^(192\.168|10)\.\d+\.\d+\.\d+$/.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/.test(host)
+    );
+  } catch {
+    return false;
+  }
+}
+
+const URL_PATTERN = /(https?:\/\/|www\.)/gi;
 
 /* ------------------------------------------------------------------ */
 /*  Réception des demandes du tunnel.                                 */
@@ -81,7 +126,7 @@ function notificationHtml(lead: Lead): string {
   const rows: [string, string][] = [
     ["Prénom", lead.firstName],
     ["Email", lead.email],
-    ["Téléphone", lead.phone],
+    ["Téléphone", lead.phone || "non communiqué"],
     ["Profil", labelOf(PROFILES, lead.profile)],
     ["Besoin", labelOf(NEEDS, lead.need)],
     ["Budget", labelOf(BUDGETS, lead.budget)],
@@ -103,11 +148,11 @@ function notificationHtml(lead: Lead): string {
     : `<p style="margin:20px 0 0;color:#b3bdd4;font-size:13px;font-style:italic">Aucun message laissé.</p>`;
 
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;padding:24px">
-    <p style="margin:0 0 4px;color:#2e63ff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Nouvelle demande</p>
+    <p style="margin:0 0 4px;color:#1530c8;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Nouvelle demande</p>
     <h1 style="margin:0 0 20px;color:#0b1020;font-size:22px;line-height:1.25">${escapeHtml(lead.firstName)} — ${escapeHtml(labelOf(NEEDS, lead.need))}</h1>
     <table style="border-collapse:collapse;width:100%">${list}</table>
     ${description}
-    <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e4e8f2;color:#b3bdd4;font-size:12px">Envoyé depuis le tunnel de qualification BLOO.</p>
+    <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e4e8f2;color:#b3bdd4;font-size:12px">Envoyé depuis getbloo.fr. Consentement coché par le visiteur.</p>
   </div>`;
 }
 
@@ -115,13 +160,30 @@ function confirmationHtml(firstName: string): string {
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:520px;margin:0 auto;padding:24px">
     <h1 style="margin:0 0 16px;color:#0b1020;font-size:22px;line-height:1.3">Bien reçu, ${escapeHtml(firstName)}.</h1>
     <p style="margin:0 0 14px;color:#3d4761;font-size:16px;line-height:1.6">Votre demande est arrivée. On la lit en entier, pas en diagonale.</p>
-    <p style="margin:0 0 14px;color:#3d4761;font-size:16px;line-height:1.6">On revient vers vous sous 24 heures avec une réponse franche : ce qu'on ferait, comment, et à quel niveau de budget.</p>
+    <p style="margin:0 0 14px;color:#3d4761;font-size:16px;line-height:1.6">On revient vers vous sous 24 heures ouvrées avec une proposition claire : ce qu'on ferait pour votre produit, et son prix.</p>
     <p style="margin:0;color:#3d4761;font-size:16px;line-height:1.6">D'ici là, rien à faire de votre côté.</p>
     <p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e8f2;color:#8c99b8;font-size:13px">BLOO</p>
   </div>`;
 }
 
 export async function POST(request: Request) {
+  if (!allowedOrigin(request)) {
+    return Response.json({ error: "forbidden_origin" }, { status: 403 });
+  }
+
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "inconnue";
+  if (rateLimited(ip)) {
+    return Response.json({ error: "too_many_requests" }, { status: 429 });
+  }
+
+  const length = Number(request.headers.get("content-length") ?? 0);
+  if (length > 20_000) {
+    return Response.json({ error: "payload_too_large" }, { status: 413 });
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -149,6 +211,13 @@ export async function POST(request: Request) {
   const phone = str(body.phone, 40);
   const projectDescription = str(body.projectDescription, MAX_DESCRIPTION);
   const { profile, need, budget } = body;
+  const consent = body.consent === true;
+
+  /* Plus de trois liens dans un message : profil typique du spam. */
+  if ((projectDescription.match(URL_PATTERN) ?? []).length > 3) {
+    console.warn("[lead] message écarté (liens)");
+    return Response.json({ ok: true }, { status: 200 });
+  }
 
   /*  Un seul test groupé : au-delà, TypeScript sait que les trois
       identifiants appartiennent bien à leur ensemble de valeurs, sans
@@ -156,7 +225,8 @@ export async function POST(request: Request) {
   if (
     !isValidFirstName(firstName) ||
     !isValidEmail(email) ||
-    !isValidPhone(phone) ||
+    !isValidOptionalPhone(phone) ||
+    !consent ||
     !isProfileId(profile) ||
     !isNeedId(need) ||
     !isBudgetId(budget)
@@ -164,7 +234,8 @@ export async function POST(request: Request) {
     const invalid = [
       !isValidFirstName(firstName) && "firstName",
       !isValidEmail(email) && "email",
-      !isValidPhone(phone) && "phone",
+      !isValidOptionalPhone(phone) && "phone",
+      !consent && "consent",
       !isProfileId(profile) && "profile",
       !isNeedId(need) && "need",
       !isBudgetId(budget) && "budget",
@@ -177,7 +248,7 @@ export async function POST(request: Request) {
   /* La provenance n'est retenue que si elle correspond à une offre
      connue : un paramètre d'URL forgé ne pollue pas les statistiques. */
   const rawSource = str(body.source, 40);
-  const source = OFFERS.some((o) => o.id === rawSource) ? rawSource : "direct";
+  const source = isKnownSource(rawSource) ? rawSource : "direct";
 
   const recommendation = recommendOffer(need, budget);
 

@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { CONTACT_EMAIL } from "@/lib/data";
 import { CalComInline } from "./CalComInline";
+import { CalendarGate } from "@/components/consent/CalendarGate";
 import {
   BUDGETS,
   CALCOM_URL,
@@ -14,7 +15,7 @@ import {
   PROFILES,
   isValidEmail,
   isValidFirstName,
-  isValidPhone,
+  isValidOptionalPhone,
   type BudgetId,
   type FunnelEntry,
   type NeedId,
@@ -32,9 +33,10 @@ type Answers = {
   email: string;
   phone: string;
   projectDescription: string;
+  consent: boolean;
 };
 
-type FieldErrors = Partial<Record<"firstName" | "email" | "phone", string>>;
+type FieldErrors = Partial<Record<"firstName" | "email" | "phone" | "consent", string>>;
 
 /* Choix unique présenté en boutons pleine largeur : la cible tactile
    fait toute la ligne, et le clavier les parcourt comme des radios. */
@@ -143,6 +145,7 @@ export function FunnelForm({
     email: "",
     phone: "",
     projectDescription: "",
+    consent: false,
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -184,8 +187,10 @@ export function FunnelForm({
   const validateStep4 = (): boolean => {
     const next: FieldErrors = {};
     if (!isValidFirstName(answers.firstName)) next.firstName = FUNNEL_COPY.errors.firstName;
-    if (!isValidEmail(answers.email)) next.email = FUNNEL_COPY.errors.email;
-    if (!isValidPhone(answers.phone)) next.phone = FUNNEL_COPY.errors.phone;
+    if (!isValidEmail(answers.email))
+      next.email = answers.email.trim() === "" ? FUNNEL_COPY.errors.emailEmpty : FUNNEL_COPY.errors.email;
+    if (!isValidOptionalPhone(answers.phone)) next.phone = FUNNEL_COPY.errors.phone;
+    if (!answers.consent) next.consent = FUNNEL_COPY.errors.consent;
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -296,11 +301,13 @@ export function FunnelForm({
                   site sur tout son pourtour. */}
               <div className="overflow-hidden rounded-card bg-gradient-to-br from-glow/50 via-volt/60 to-viole/50 p-px shadow-[0_24px_80px_rgba(0,56,208,0.3)]">
                 <div className="overflow-hidden rounded-[calc(var(--radius-card)-1px)] bg-white">
-                  <CalComInline
-                    firstName={answers.firstName.trim()}
-                    email={answers.email.trim()}
-                    onScheduled={onScheduled}
-                  />
+                  <CalendarGate>
+                    <CalComInline
+                      firstName={answers.firstName.trim()}
+                      email={answers.email.trim()}
+                      onScheduled={onScheduled}
+                    />
+                  </CalendarGate>
                 </div>
               </div>
             </div>
@@ -470,14 +477,13 @@ export function FunnelForm({
                   />
                 </Field>
 
-                <Field id="phone" label="Téléphone" error={errors.phone}>
+                <Field id="phone" label="Téléphone (facultatif)" error={errors.phone}>
                   <input
                     id="phone"
                     name="phone"
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel"
-                    required
                     value={answers.phone}
                     onChange={(e) => set("phone", e.target.value)}
                     aria-invalid={!!errors.phone}
@@ -505,6 +511,41 @@ export function FunnelForm({
                     className={`${INPUT_CLASS} resize-y`}
                   />
                 </Field>
+
+                <div>
+                  <label
+                    htmlFor="consent"
+                    className="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-night-900/60 p-4 text-sm leading-relaxed text-ink-dim"
+                  >
+                    <input
+                      id="consent"
+                      name="consent"
+                      type="checkbox"
+                      checked={answers.consent}
+                      onChange={(e) => set("consent", e.target.checked)}
+                      aria-invalid={!!errors.consent}
+                      aria-describedby={errors.consent ? "consent-error" : "consent-help"}
+                      className="mt-0.5 size-5 shrink-0 accent-volt"
+                    />
+                    <span>
+                      <span className="text-ink">{FUNNEL_COPY.consentLabel}</span>{" "}
+                      <span id="consent-help">
+                        {FUNNEL_COPY.consentHelp.replace(" Détails dans la politique de confidentialité.", "")}{" "}
+                        <Link
+                          href="/politique-de-confidentialite"
+                          className="underline underline-offset-4 hover:text-ink"
+                        >
+                          Politique de confidentialité
+                        </Link>
+                      </span>
+                    </span>
+                  </label>
+                  {errors.consent && (
+                    <p id="consent-error" role="alert" className="mt-2 text-sm text-glow">
+                      {errors.consent}
+                    </p>
+                  )}
+                </div>
 
                 {status === "error" && (
                   <p role="alert" className="text-sm leading-relaxed text-glow">

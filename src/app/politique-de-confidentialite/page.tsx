@@ -3,91 +3,129 @@ import { LegalLayout, LegalSection } from "@/components/site/LegalLayout";
 import { LEGAL } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité",
-  description: "Politique de confidentialité du site BLOO.",
+  title: "Politique de confidentialité (RGPD)",
+  description: "Quelles données BLOO collecte, pourquoi, combien de temps, et comment exercer vos droits.",
   alternates: { canonical: "/politique-de-confidentialite" },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
+
+const A = "text-ink underline underline-offset-4";
 
 export default function PolitiqueDeConfidentialite() {
   return (
-    <LegalLayout title="Politique de confidentialité" updated="26 août 2026">
+    <LegalLayout title="Politique de confidentialité" updated="6 décembre 2026">
       <LegalSection title="En résumé">
         <p>
-          Le site {LEGAL.brand} ne comporte ni formulaire, ni compte
-          utilisateur, ni outil de suivi publicitaire. La seule donnée
-          personnelle que nous traitons est celle que vous choisissez de nous
-          transmettre en nous écrivant par email.
+          Pas de compte, pas de pistage publicitaire, pas de mesure
+          d&apos;audience. Nous traitons seulement ce que vous nous envoyez
+          (formulaire ou e-mail), pour vous répondre et, si vous devenez
+          client, pour exécuter la prestation. Nous ne vendons ni ne louons
+          vos données.
         </p>
       </LegalSection>
 
       <LegalSection title="Responsable du traitement">
         <p>
-          {LEGAL.brand}, {LEGAL.status.toLowerCase()}, SIREN {LEGAL.siren}.
-          Contact :{" "}
-          <a href={`mailto:${LEGAL.email}`} className="text-ink underline underline-offset-4">
-            {LEGAL.email}
-          </a>
+          {LEGAL.exploitant}, entrepreneur individuel (EI), nom commercial{" "}
+          {LEGAL.brand}, SIREN {LEGAL.siren}. Contact :{" "}
+          <a href={`mailto:${LEGAL.email}`} className={A}>{LEGAL.email}</a>
         </p>
       </LegalSection>
 
-      <LegalSection title="Données collectées">
+      <LegalSection title="Données collectées et finalités">
         <p>
-          Lorsque vous nous contactez à l&apos;adresse {LEGAL.email}, nous
-          recevons les informations contenues dans votre message : adresse
-          email, nom éventuel et contenu de votre demande.
+          <strong className="text-ink">Formulaire de demande</strong> (page
+          « Commander ou nous écrire ») : prénom, adresse e-mail, téléphone
+          (facultatif), profil professionnel, besoin, budget indicatif et
+          votre message. Finalité : répondre à votre demande et vous faire
+          une proposition. Base légale : mesures précontractuelles prises à
+          votre demande (article 6.1.b du RGPD). Le formulaire n&apos;est
+          envoyé que si vous cochez la case d&apos;accord.
         </p>
         <p>
-          Ces données sont utilisées uniquement pour répondre à votre demande et
-          assurer le suivi de nos échanges (base légale : mesures
-          précontractuelles et intérêt légitime, article 6 du RGPD).
+          <strong className="text-ink">E-mails</strong> envoyés à {LEGAL.email} :
+          adresse, nom éventuel et contenu du message, pour vous répondre
+          (intérêt légitime, article 6.1.f).
+        </p>
+        <p>
+          <strong className="text-ink">Clients</strong> : coordonnées,
+          éléments fournis pour la production (logo, photos du produit),
+          devis et factures, pour exécuter le contrat (6.1.b) et respecter
+          nos obligations comptables (6.1.c).
+        </p>
+        <p>
+          <strong className="text-ink">Sécurité du formulaire</strong> : pour
+          bloquer les robots, nous vérifions un champ invisible, le temps de
+          remplissage et le nombre d&apos;envois par adresse IP sur une heure.
+          L&apos;adresse IP n&apos;est conservée qu&apos;en mémoire, le temps
+          de ce contrôle (intérêt légitime : protéger le service).
         </p>
       </LegalSection>
 
-      <LegalSection title="Durée de conservation">
+      <LegalSection title="Durées de conservation">
         <p>
-          Les échanges par email sont conservés pendant la durée nécessaire au
-          traitement de la demande, puis au maximum trois ans après le dernier
-          contact, sauf obligation légale de conservation plus longue (par
-          exemple en cas de relation contractuelle).
+          Demandes et échanges sans suite : 3 ans après le dernier contact.
+          Clients : pendant la relation, puis 5 ans (prescription) ; factures
+          et pièces comptables : 10 ans, comme la loi l&apos;impose.
         </p>
       </LegalSection>
 
-      <LegalSection title="Cookies">
+      <LegalSection title="Qui reçoit vos données">
+        <p>
+          Seul {LEGAL.exploitant} (BLOO) y a accès. Elles transitent par des
+          prestataires techniques, dans la seule mesure nécessaire :
+        </p>
+        <ul className="flex list-disc flex-col gap-2 pl-5">
+          <li>Vercel Inc. (États-Unis) : hébergement du site ;</li>
+          <li>Resend (États-Unis) : envoi par e-mail des demandes du formulaire et de l&apos;accusé de réception ;</li>
+          <li>Hostinger (Lituanie, UE) : messagerie {LEGAL.email} ;</li>
+          <li>Google (Irlande / États-Unis) : tableur de suivi des contacts et des commandes ;</li>
+          <li>Cal.com (États-Unis) : prise de rendez-vous, seulement si vous affichez le calendrier et réservez.</li>
+        </ul>
+        <p>
+          Les transferts hors de l&apos;Union européenne s&apos;appuient sur
+          les garanties du RGPD (cadre de protection des données UE–États-Unis
+          ou clauses contractuelles types de la Commission européenne).
+        </p>
+      </LegalSection>
+
+      <LegalSection id="cookies" title="Cookies et stockage local">
         <p>
           Le site ne dépose aucun cookie de mesure d&apos;audience ni de
-          publicité. Seuls des éléments techniques strictement nécessaires au
-          fonctionnement du site peuvent être stockés par votre navigateur. Si
-          un outil de mesure d&apos;audience venait à être installé, cette page
-          serait mise à jour et votre consentement serait recueilli au
-          préalable lorsque la réglementation l&apos;exige.
+          publicité. Il enregistre seulement, dans votre navigateur, votre
+          choix sur les cookies (clé « bloo-cookies »), pour ne pas vous le
+          redemander à chaque page.
         </p>
-      </LegalSection>
-
-      <LegalSection title="Partage des données">
         <p>
-          Vos données ne sont ni vendues, ni louées, ni transmises à des tiers à
-          des fins commerciales. Elles peuvent transiter par nos prestataires
-          techniques (hébergement du site, messagerie) dans la seule mesure
-          nécessaire au fonctionnement du service.
+          Le calendrier de rendez-vous, proposé après l&apos;envoi du
+          formulaire, est fourni par Cal.com, qui dépose ses propres cookies.
+          Il ne se charge que si vous l&apos;acceptez. Vous pouvez changer
+          d&apos;avis à tout moment avec le lien « Gérer les cookies », en bas
+          de chaque page.
         </p>
       </LegalSection>
 
       <LegalSection title="Vos droits">
         <p>
-          Conformément au RGPD et à la loi Informatique et Libertés, vous
-          disposez d&apos;un droit d&apos;accès, de rectification,
-          d&apos;effacement, de limitation, d&apos;opposition et de portabilité
-          sur vos données. Pour l&apos;exercer, écrivez-nous à{" "}
-          <a href={`mailto:${LEGAL.email}`} className="text-ink underline underline-offset-4">
-            {LEGAL.email}
-          </a>
-          .
+          Vous pouvez accéder à vos données, les faire corriger ou effacer,
+          limiter leur utilisation, vous y opposer et les récupérer
+          (portabilité). Écrivez à{" "}
+          <a href={`mailto:${LEGAL.email}`} className={A}>{LEGAL.email}</a> :
+          réponse sous un mois au plus.
         </p>
         <p>
-          Si vous estimez, après nous avoir contactés, que vos droits ne sont
-          pas respectés, vous pouvez adresser une réclamation à la CNIL
-          (cnil.fr).
+          Si vous estimez que vos droits ne sont pas respectés, vous pouvez
+          saisir la CNIL (
+          <a href="https://www.cnil.fr" className={A} rel="noopener noreferrer" target="_blank">cnil.fr</a>
+          ).
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Sécurité">
+        <p>
+          Le site n&apos;est accessible qu&apos;en HTTPS (connexion chiffrée).
+          Les clés d&apos;accès aux services ne sont jamais exposées dans les
+          pages : elles restent côté serveur.
         </p>
       </LegalSection>
     </LegalLayout>

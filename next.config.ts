@@ -23,6 +23,33 @@ const nextConfig: NextConfig = {
     "172.20.*.*",
     "*.local",
   ],
+
+  /* En-têtes de sécurité sur toutes les pages.
+     - HSTS : le navigateur n'utilise plus que HTTPS pendant 2 ans
+       (Vercel redirige déjà tout HTTP vers HTTPS).
+     - nosniff, Referrer-Policy, Permissions-Policy : durcissement de base.
+     - frame-ancestors : le site ne peut pas être affiché dans le cadre
+       d'un autre site (anti-clickjacking). Pas de CSP plus stricte : le
+       calendrier Cal.com charge ses propres scripts. */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        ],
+      },
+    ];
+  },
+
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
 };
 
 export default nextConfig;

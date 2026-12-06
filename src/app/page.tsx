@@ -1,50 +1,68 @@
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
-import { BrokenGlass } from "@/components/site/BrokenGlass";
-import { Services } from "@/components/site/Services";
-import { Offers } from "@/components/site/Offers";
-import { Parcours } from "@/components/site/Parcours";
-import { Care } from "@/components/site/Care";
-import { SitesShowcase } from "@/components/site/SitesShowcase";
-import { UgcShowcase } from "@/components/site/UgcShowcase";
-import { WhyBloo } from "@/components/site/WhyBloo";
+import { Ticker } from "@/components/site/Ticker";
+import { Problem } from "@/components/site/Problem";
+import { Examples } from "@/components/site/Examples";
+import { Hooks } from "@/components/site/Hooks";
 import { Method } from "@/components/site/Method";
-import { Constat } from "@/components/site/Constat";
-import { Chain } from "@/components/site/Chain";
+import { Offers } from "@/components/site/Offers";
+import { Agencies } from "@/components/site/Agencies";
+import { SiteOption } from "@/components/site/SiteOption";
+import { Faq } from "@/components/site/Faq";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Footer } from "@/components/site/Footer";
+import { MobileCta } from "@/components/site/MobileCta";
+import { FAQ, OFFERS } from "@/lib/offers";
+import { SITE_URL } from "@/lib/data";
 
-/*  La page est régénérée au maximum une fois par heure.
-
-    Sans cela, la grille tarifaire serait figée au moment du build : le
-    jour où les tarifs de lancement expirent (voir config/lancement),
-    le site continuerait d'afficher les prix barrés jusqu'au prochain
-    déploiement. Une heure suffit largement pour une bascule datée à la
-    journée, et le coût de rendu reste marginal. */
-export const revalidate = 3600;
+/* Données structurées de la page : offres (prix publics) et FAQ. */
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Pubs vidéo et images faites avec l'IA",
+    provider: { "@type": "Organization", name: "BLOO", url: SITE_URL },
+    areaServed: "FR",
+    offers: OFFERS.map((o) => ({
+      "@type": "Offer",
+      name: o.name,
+      price: o.price,
+      priceCurrency: "EUR",
+      url: `${SITE_URL}/demarrer?offre=${o.id}`,
+      description: o.includes.join(", "),
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar />
-      <main>
+      <main id="contenu">
         <Hero />
-        <BrokenGlass />
-        <Services />
-        <Offers />
-        {/* Le parcours suit immédiatement les prix : c'est la question
-            qui vient juste après la lecture d'un montant. */}
-        <Parcours />
-        <Care />
-        <SitesShowcase />
-        <UgcShowcase />
-        <WhyBloo />
+        <Ticker />
+        <Problem />
+        <Examples />
+        <Hooks />
         <Method />
-        <Constat />
-        <Chain />
+        <Offers />
+        <Agencies />
+        <SiteOption />
+        <Faq />
         <FinalCta />
       </main>
       <Footer />
+      <MobileCta />
     </>
   );
 }

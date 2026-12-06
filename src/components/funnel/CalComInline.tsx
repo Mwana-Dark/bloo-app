@@ -166,7 +166,7 @@ export function CalComInline({ firstName, email, onScheduled }: Props) {
         que ce qui était déjà tenté (sans effet) du temps de Calendly. */
     Cal.ns![NAMESPACE]("ui", {
       theme: "light",
-      styles: { branding: { brandColor: "#2e63ff" } },
+      styles: { branding: { brandColor: "#2b4bff" } },
       layout: "month_view",
       hideEventTypeDetails: false,
     });

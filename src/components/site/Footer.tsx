@@ -1,128 +1,90 @@
-import Image from "next/image";
-import Link from "next/link";
-import { CONTACT_EMAIL, LEGAL, NAV_LINKS, SERVICES, STUDIO } from "@/lib/data";
+"use client";
 
-/* Footer : logo officiel (lockup complet), navigation, services,
-   contact et mentions légales. Aucun réseau social affiché tant
-   qu'aucun compte officiel n'existe. */
+import Link from "next/link";
+import { CONTACT_EMAIL, LEGAL } from "@/lib/data";
+import { openCookieSettings } from "@/lib/consent";
+import { Logo } from "./Logo";
+import { NAV } from "./Navbar";
+
+const LEGAL_LINKS = [
+  { href: "/mentions-legales", label: "Mentions légales" },
+  { href: "/conditions-generales-de-vente", label: "Conditions générales de vente" },
+  { href: "/conditions-generales-utilisation", label: "Conditions d'utilisation" },
+  { href: "/politique-de-confidentialite", label: "Confidentialité (RGPD)" },
+];
+
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/8">
-      <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Image
-              src="/brand/bloo-logo.png"
-              alt="BLOO"
-              width={1669}
-              height={565}
-              className="h-10 w-auto"
-            />
-            <p className="mt-6 max-w-[36ch] text-base leading-relaxed text-ink-dim">
-              Le studio qui transforme l&apos;attention en clients.
-              Sites et contenus vidéo, pensés pour être remarqués.
-            </p>
-
-            {/* Coordonnées du studio : un lieu, des horaires, une ligne.
-                Aucun nom de personne — BLOO se présente comme un studio.
-                Le marqueur reste visible tant que la donnée manque, voir
-                l'avertissement en tête de lib/data.ts. */}
-            <ul className="mt-6 flex flex-col gap-2 text-sm text-ink-dim">
-              <li>{STUDIO.zone}</li>
-              <li>{STUDIO.disponibilite}</li>
-              <li>
-                {STUDIO.mobile.startsWith("[") ? (
-                  <span className="rounded-md border border-dashed border-glow/40 bg-volt/8 px-2 py-0.5 font-mono text-[13px] text-glow">
-                    {STUDIO.mobile}
-                  </span>
-                ) : (
-                  <a
-                    href={`tel:${STUDIO.mobile.replace(/\s/g, "")}`}
-                    className="text-ink underline decoration-volt/60 underline-offset-4 transition-colors hover:text-glow"
-                  >
-                    {STUDIO.mobile}
-                  </a>
-                )}
-              </li>
-            </ul>
-
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-4 inline-block text-base text-ink underline decoration-volt/60 underline-offset-4 transition-colors hover:text-glow"
-            >
-              {CONTACT_EMAIL}
-            </a>
-          </div>
-
-          <nav className="lg:col-span-2 lg:col-start-7" aria-label="Navigation du site">
-            <h3 className="text-sm font-semibold text-ink">Navigation</h3>
-            <ul className="mt-5 flex flex-col gap-3">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={`/${link.href}`}
-                    className="text-sm text-ink-dim transition-colors hover:text-ink"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold text-ink">Services</h3>
-            <ul className="mt-5 flex flex-col gap-3">
-              {SERVICES.map((s) => (
-                <li key={s.index} className="text-sm text-ink-dim">
-                  {s.title}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <nav className="lg:col-span-2" aria-label="Informations légales">
-            <h3 className="text-sm font-semibold text-ink">Légal</h3>
-            <ul className="mt-5 flex flex-col gap-3">
-              <li>
-                <Link
-                  href="/mentions-legales"
-                  className="text-sm text-ink-dim transition-colors hover:text-ink"
-                >
-                  Mentions légales
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/politique-de-confidentialite"
-                  className="text-sm text-ink-dim transition-colors hover:text-ink"
-                >
-                  Politique de confidentialité
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/conditions-generales-de-vente"
-                  className="text-sm text-ink-dim transition-colors hover:text-ink"
-                >
-                  CGV
-                </Link>
-              </li>
-            </ul>
-          </nav>
+    <footer className="relative border-t border-white/8 bg-night-950">
+      <div className="mx-auto grid w-full max-w-[1320px] gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-10">
+        <div>
+          <Logo />
+          <p className="mt-5 max-w-[30ch] text-sm leading-relaxed text-ink-dim">
+            Pubs vidéo et images faites avec l&apos;IA, pour les marques qui
+            vendent sur Meta, TikTok et Instagram.
+          </p>
+          <Link
+            href="/demarrer?offre=pub-test"
+            className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-sun px-5 text-sm font-bold text-marine"
+          >
+            Commander ma Pub test
+          </Link>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-white/8 pt-8 sm:flex-row">
-          <p className="text-xs text-ink-faint">
-            © {new Date().getFullYear()} {LEGAL.brand}. Tous droits réservés.
-          </p>
-          <p className="text-xs text-ink-faint">
-            {LEGAL.status} · SIREN{" "}
-            {LEGAL.siren.startsWith("[") ? (
-              <span className="font-mono text-glow">{LEGAL.siren}</span>
-            ) : (
-              LEGAL.siren
-            )}
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Le studio</p>
+          <ul className="mt-4 flex flex-col gap-1">
+            {NAV.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex min-h-[36px] items-center text-sm text-ink-dim hover:text-ink">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Légal</p>
+          <ul className="mt-4 flex flex-col gap-1">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex min-h-[36px] items-center text-sm text-ink-dim hover:text-ink">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={openCookieSettings}
+                className="inline-flex min-h-[36px] items-center text-left text-sm text-ink-dim hover:text-ink"
+              >
+                Gérer les cookies
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Contact</p>
+          <ul className="mt-4 flex flex-col gap-1 text-sm text-ink-dim">
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-[36px] items-center hover:text-ink">
+                {CONTACT_EMAIL}
+              </a>
+            </li>
+            <li className="min-h-[36px] pt-2">Réponse du lundi au vendredi</li>
+            <li className="min-h-[36px] pt-2">Studio basé à Istres (13), clients partout en France</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/8">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-2 px-4 py-6 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
+          <p>© {new Date().getFullYear()} {LEGAL.brand}. Tous droits réservés.</p>
+          <p>
+            {LEGAL.exploitant} EI · SIREN {LEGAL.siren} · {LEGAL.tva}
           </p>
         </div>
       </div>

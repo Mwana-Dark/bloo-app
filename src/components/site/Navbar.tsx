@@ -1,120 +1,119 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-} from "motion/react";
+import { useEffect, useState } from "react";
 import { ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
-import { CTA_LABEL, NAV_LINKS } from "@/lib/data";
-import { EASE } from "@/components/motion/Reveal";
+import { Logo } from "./Logo";
+
+/* Ancres préfixées par « / » : depuis une page légale, elles ramènent
+   à la bonne section de l'accueil au lieu de casser. */
+export const NAV = [
+  { href: "/#exemples", label: "Exemples" },
+  { href: "/#accroches", label: "Accroches" },
+  { href: "/#methode", label: "Méthode" },
+  { href: "/#offres", label: "Offres" },
+  { href: "/#agences", label: "Agences" },
+  { href: "/#faq", label: "FAQ" },
+];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { scrollY } = useScroll();
-  const reduce = useReducedMotion();
 
-  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div
-        className={`mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-4 transition-all duration-500 sm:px-6 lg:h-[72px] lg:px-10 ${
-          scrolled && !open
-            ? "mt-3 max-w-[1200px] rounded-full border border-white/8 bg-night-900/80 shadow-[0_16px_48px_rgba(0,0,0,0.45)] backdrop-blur-xl lg:h-16"
-            : "border border-transparent"
-        }`}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? "border-b border-white/8 bg-night-950/80 backdrop-blur-xl"
+          : "border-b border-transparent"
+      }`}
+    >
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-sun focus:px-4 focus:py-2 focus:text-marine"
       >
-        {/* Lockup officiel : le wordmark BLOO fait partie de l'asset,
-            il n'est jamais recomposé en texte. */}
-        <Link
-          href="/"
-          className="flex shrink-0 items-center"
-          aria-label="BLOO, retour à l'accueil"
-          onClick={() => setOpen(false)}
-        >
-          <Image
-            src="/brand/bloo-logo.png"
-            alt="BLOO"
-            width={1669}
-            height={565}
-            priority
-            sizes="120px"
-            className="h-7 w-auto sm:h-8"
-          />
-        </Link>
+        Aller au contenu
+      </a>
+      <nav
+        aria-label="Navigation principale"
+        className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-6 px-4 sm:h-[72px] sm:px-6 lg:px-10"
+      >
+        <Logo priority />
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={`/${link.href}`}
-              className="text-sm text-ink-dim transition-colors duration-300 hover:text-ink"
-            >
-              {link.label}
-            </a>
+        <ul className="hidden items-center gap-1 lg:flex">
+          {NAV.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-dim transition-colors hover:bg-white/6 hover:text-ink"
+              >
+                {l.label}
+              </Link>
+            </li>
           ))}
-        </nav>
+        </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Link
-            href="/demarrer"
-            className="hidden items-center rounded-full bg-volt px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-volt-deep active:translate-y-px lg:inline-flex"
+            href="/demarrer?offre=pub-test"
+            className="hidden min-h-[44px] items-center rounded-full bg-sun px-5 text-sm font-bold text-marine shadow-[0_8px_30px_rgba(255,210,63,0.25)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
-            {CTA_LABEL}
+            Pub test · 290 €
           </Link>
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
+            aria-controls="menu-mobile"
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-white/10 text-ink lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-white/12 text-ink lg:hidden"
           >
             {open ? <XIcon size={20} /> : <ListIcon size={20} />}
           </button>
         </div>
-      </div>
+      </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduce ? 0 : -12 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="fixed inset-0 top-16 z-40 flex flex-col justify-between bg-night-950/97 px-6 pb-10 pt-8 backdrop-blur-2xl lg:hidden"
-          >
-            <nav className="flex flex-col" aria-label="Navigation mobile">
-              {NAV_LINKS.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={`/${link.href}`}
+      {open && (
+        <div id="menu-mobile" className="h-[calc(100dvh-64px)] overflow-y-auto px-4 pb-10 pt-4 lg:hidden">
+          <ul className="flex flex-col">
+            {NAV.map((l) => (
+              <li key={l.href} className="border-b border-white/8">
+                <Link
+                  href={l.href}
                   onClick={() => setOpen(false)}
-                  initial={reduce ? false : { opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 + i * 0.05, duration: 0.4, ease: EASE }}
-                  className="font-display border-b border-white/6 py-5 text-3xl font-bold text-ink"
+                  className="font-display flex min-h-[60px] items-center text-2xl font-bold text-ink"
                 >
-                  {link.label}
-                </motion.a>
-              ))}
-            </nav>
-            <Link
-              href="/demarrer"
-              onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center rounded-full bg-volt px-6 py-4 text-base font-semibold text-white"
-            >
-              {CTA_LABEL}
-            </Link>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/demarrer?offre=pub-test"
+            onClick={() => setOpen(false)}
+            className="mt-8 flex min-h-[56px] items-center justify-center rounded-full bg-sun text-base font-bold text-marine"
+          >
+            Commander ma Pub test · 290 €
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

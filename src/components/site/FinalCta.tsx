@@ -1,91 +1,43 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-
-/* Le bouton magnétique reste un lien de navigation interne */
-const MotionLink = motion.create(Link);
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { CONTACT_EMAIL, CTA_LABEL } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
+import { CONTACT_EMAIL } from "@/lib/data";
 
-/* Le grand moment centré de la page : une question, un bouton.
-   Le bouton est magnétique : il vient chercher le curseur. */
 export function FinalCta() {
-  const zone = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const x = useSpring(mx, { stiffness: 140, damping: 16 });
-  const y = useSpring(my, { stiffness: 140, damping: 16 });
-
-  const onMove = (e: React.PointerEvent) => {
-    if (reduce || !zone.current) return;
-    const r = zone.current.getBoundingClientRect();
-    mx.set((e.clientX - (r.left + r.width / 2)) * 0.22);
-    my.set((e.clientY - (r.top + r.height / 2)) * 0.22);
-  };
-  const onLeave = () => {
-    mx.set(0);
-    my.set(0);
-  };
-
   return (
-    <section className="relative overflow-hidden py-32 lg:py-44" aria-labelledby="cta-title">
-      <div aria-hidden className="absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[70vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-volt/12 blur-[60px] lg:blur-[140px]" />
-        <div className="absolute bottom-0 right-[10%] h-[36vh] w-[30vw] rounded-full bg-viole/10 blur-[60px] lg:blur-[120px]" />
-      </div>
-
-      <div className="relative mx-auto max-w-[900px] px-4 text-center sm:px-6">
-        <Reveal>
-          <h2
-            id="cta-title"
-            className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-7xl"
+    <section aria-labelledby="cta-titre" className="px-4 pb-24 sm:px-6 sm:pb-32 lg:px-10">
+      <Reveal>
+        <div className="grain relative mx-auto max-w-[1320px] overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-volt via-volt-deep to-marine px-6 py-20 text-center sm:px-12 sm:py-28">
+          <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-white/15 blur-[90px]" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 size-96 rounded-full bg-sun/25 blur-[110px]" />
+          <span
+            aria-hidden
+            className="relative mx-auto grid size-16 place-items-center rounded-full bg-sun"
+            style={{ animation: "play-pulse 2.4s ease-in-out infinite" }}
           >
-            Prêt à faire
-            <span className="block bg-gradient-to-r from-glow via-volt to-viole bg-clip-text text-transparent">
-              du bruit ?
-            </span>
+            <span className="ml-1 inline-block size-0 border-y-[11px] border-l-[18px] border-y-transparent border-l-marine" />
+          </span>
+          <h2 id="cta-titre" className="font-display relative mx-auto mt-8 max-w-[16ch] text-[clamp(2.4rem,6.5vw,5.4rem)] font-extrabold leading-[0.95] text-white">
+            Votre prochaine pub <span className="highlight">commence ici.</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-[42ch] text-base leading-relaxed text-ink-dim sm:text-lg">
-            Racontez-nous votre marque. On vous dit ce qu&apos;on en ferait,
-            sans détour et sans jargon.
+          <p className="relative mx-auto mt-6 max-w-[48ch] text-lg leading-relaxed text-white/85">
+            Quatre questions, deux minutes. On vous répond sous 24 h ouvrées
+            avec une proposition claire et son prix.
           </p>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <div
-            ref={zone}
-            onPointerMove={onMove}
-            onPointerLeave={onLeave}
-            className="mt-12 inline-block p-6"
-          >
-            <MotionLink
-              href="/demarrer"
-              style={{ x, y }}
-              className="group inline-flex items-center gap-3 rounded-full bg-volt px-9 py-5 text-lg font-semibold text-white shadow-[0_16px_60px_rgba(46,99,255,0.45)] transition-colors duration-300 hover:bg-volt-deep"
+          <div className="relative mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link
+              href="/demarrer?offre=pub-test"
+              className="group inline-flex min-h-[60px] items-center gap-3 rounded-full bg-sun px-8 text-lg font-bold text-marine shadow-[0_16px_50px_rgba(255,210,63,0.4)] transition-transform hover:-translate-y-0.5"
             >
-              {CTA_LABEL}
-              <ArrowRightIcon
-                size={20}
-                aria-hidden
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </MotionLink>
-          </div>
-          <p className="mt-4 text-sm text-ink-faint">
-            ou écrivez-nous :{" "}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="text-ink-dim underline decoration-white/20 underline-offset-4 transition-colors hover:text-glow"
-            >
-              {CONTACT_EMAIL}
+              Commander ma Pub test · 290 €
+              <ArrowRightIcon size={20} weight="bold" className="transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-[48px] items-center text-base font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+              ou poser une question
             </a>
-          </p>
-        </Reveal>
-      </div>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

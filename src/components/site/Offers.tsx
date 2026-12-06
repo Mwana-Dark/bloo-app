@@ -1,367 +1,124 @@
-import Image from "next/image";
 import Link from "next/link";
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
-import { CTA_LABEL } from "@/lib/data";
-import { dateFinLisible, lancementEnCours } from "@/config/lancement";
-import {
-  COMMITMENTS,
-  PRIMARY_OFFERS,
-  QUOTE_REQUIRED,
-  SECONDARY_OFFERS,
-  SIGNAL_FORMATS,
-  SIGNAL_PRODUCTION,
-  CARE,
-  formatCarePrice,
-  formatOfferPrice,
-  formatPrice,
-  formatTierPrice,
-  ondeDeChocEconomie,
-  showsStruckPrice,
-  tierShowsStruckPrice,
-  type Offer,
-  type OfferTier,
-} from "@/lib/offers";
+import { CheckIcon, ArrowRightIcon, ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/motion/Reveal";
+import { OFFERS, PAYMENT_TERMS, formatPrice } from "@/lib/offers";
 
-/* Triptyque asymétrique : deux offres socles, une offre dominante.
-   ONDE DE CHOC est plus large, cadrée d'un dégradé aux couleurs du
-   logo et porte le seul bouton de la section.
-
-   Aucun prix n'est écrit ici : tout vient de `lib/offers`, et
-   l'affichage du barré comme du badge dépend de `config/lancement`.
-
-   Aucun bouton d'achat : tous les liens mènent au formulaire. */
-
-/* Le prix public reste visible, barré, tant que le lancement court :
-   un tarif promotionnel sans référence n'a pas de sens, et l'annoncer
-   ainsi est ce que le droit de la consommation attend. */
-function Price({ offer, large = false }: { offer: Offer; large?: boolean }) {
-  const strike = showsStruckPrice(offer);
-  return (
-    <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      {strike && offer.publicPrice !== null && (
-        <span className="text-base text-ink-faint line-through decoration-ink-faint/60">
-          {formatPrice(offer.publicPrice)}
-        </span>
-      )}
-      <span
-        className={`font-display font-bold text-ink ${
-          large ? "text-3xl lg:text-4xl" : "text-2xl"
-        }`}
-      >
-        {formatOfferPrice(offer)}
-      </span>
-    </p>
-  );
-}
-
-/* Badge de lancement : la date, rien d'autre. Aucun compteur de places,
-   aucune urgence fabriquée. Il disparaît de lui-même à l'échéance. */
-function LaunchBadge() {
-  if (!lancementEnCours()) return null;
-  return (
-    <span className="inline-flex items-center rounded-full border border-glow/35 bg-glow/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-glow">
-      Tarif de lancement — jusqu&apos;au {dateFinLisible()}
-    </span>
-  );
-}
-
-/* BLOO CARE est indissociable des offres de site : le dire sur la
-   carte, pas dans une note de bas de page. */
-function CareRequirement() {
-  return (
-    <p className="mt-4 rounded-xl border border-white/10 bg-night-800/60 px-4 py-3 text-[0.82rem] leading-relaxed text-ink-dim">
-      <span className="font-semibold text-ink">{CARE.name}</span> inclus et
-      obligatoire : {formatCarePrice()}, engagement 12 mois.
-    </p>
-  );
-}
-
-function FeatureList({ items, dense }: { items: string[]; dense?: boolean }) {
-  return (
-    <ul className={`mt-6 flex flex-col ${dense ? "gap-2" : "gap-2.5"}`}>
-      {items.map((item) => (
-        <li
-          key={item}
-          className="flex items-start gap-2.5 text-[0.9rem] leading-snug text-ink"
-        >
-          <CheckIcon size={15} aria-hidden className="mt-0.5 shrink-0 text-volt" />
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/* Pied de la carte SIGNAL : ce qu'on produit, et comment.
-
-   Deux lignes discrètes, volontairement sous les paliers. Elles
-   occupaient auparavant deux sous-sections numérotées en tête de carte,
-   ce qui superposait deux axes de lecture — le format et le volume — et
-   obligeait à croiser deux grilles pour comprendre ce qu'on achète.
-   Un seul axe subsiste au-dessus : le volume. Le format n'est plus une
-   décision d'achat, c'est une précision. */
-function SignalFooter() {
-  return (
-    <div className="mt-6 flex flex-col gap-2.5 border-t border-white/8 pt-5">
-      <p className="text-[0.8rem] leading-relaxed text-ink-faint">
-        <span className="text-ink-dim">Formats :</span>{" "}
-        {SIGNAL_FORMATS.join(" · ")}.
-      </p>
-      <p className="text-[0.8rem] leading-relaxed text-ink-faint">
-        {SIGNAL_PRODUCTION}
-      </p>
-    </div>
-  );
-}
-
-/* Les trois paliers de SIGNAL, chacun avec son volume chiffré et son
-   mode de facturation. Un palier ponctuel et deux abonnements : la
-   distinction doit se lire sans effort.
-
-   Plus de boîtes : une carte qui contient trois cartes, c'est la
-   hiérarchie qui s'effondre. Un simple filet suffit à séparer les
-   paliers, et le prix cadré à droite fait la colonne. */
-function TierList({ tiers }: { tiers: OfferTier[] }) {
-  return (
-    <ul className="mt-6 flex flex-col">
-      {tiers
-        .filter((t) => t.isEnabled)
-        .map((tier) => (
-          <li
-            key={tier.id}
-            className="border-b border-white/8 py-4 first:pt-0 last:border-b-0 last:pb-0"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <span className="text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-glow">
-                {tier.name}
-              </span>
-              <span className="flex items-baseline gap-2">
-                {tierShowsStruckPrice(tier) && (
-                  <span className="text-xs text-ink-faint line-through">
-                    {formatPrice(tier.publicPrice)}
-                  </span>
-                )}
-                <span className="font-display text-base font-bold text-ink">
-                  {formatTierPrice(tier)}
-                </span>
-              </span>
-            </div>
-            {/*  Le volume figure déjà dans le nom du palier : on ne le
-                répète que s'il y ajoute quelque chose — pour START, la
-                précision « vidéo ou statique ». */}
-            <p className="mt-1.5 text-[0.82rem] leading-snug text-ink-dim">
-              {!tier.name.includes(tier.volume) && `${tier.volume} · `}
-              {tier.description}
-            </p>
-            {(tier.commitment || tier.note) && (
-              <p className="mt-1.5 text-[0.76rem] leading-snug text-ink-faint">
-                {[tier.commitment, tier.note].filter(Boolean).join(" · ")}
-              </p>
-            )}
-          </li>
-        ))}
-    </ul>
-  );
-}
-
+/* Section claire : le seul grand aplat blanc de la page, pour que les
+   prix se lisent d'un coup d'œil et tranchent avec le reste. */
 export function Offers() {
-  const standard = PRIMARY_OFFERS.filter((o) => !o.isHighlighted);
-  const featured = PRIMARY_OFFERS.find((o) => o.isHighlighted);
-  const economie = ondeDeChocEconomie();
-  const audit = SECONDARY_OFFERS.find((o) => o.id === "bloo-audit");
-
   return (
-    <section id="offres" className="relative py-24 lg:py-36" aria-labelledby="offres-title">
-      {/* Halo discret pour marquer le cœur commercial de la page */}
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-0 h-[40vh] w-[70vw] -translate-x-1/2 rounded-full bg-volt/8 blur-[60px] lg:blur-[140px]"
-      />
-      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+    <section id="offres" aria-labelledby="offres-titre" className="relative bg-paper py-24 text-marine sm:py-32">
+      <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-glow">Offres</p>
-          <h2
-            id="offres-title"
-            className="font-display mt-4 max-w-[18ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl"
-          >
-            Choisissez votre niveau de bruit.
-          </h2>
-          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-ink-dim sm:text-lg">
-            Trois offres, une logique : exister, émettre, tout embarquer.
-            Rien ne se paie en ligne : chaque parcours passe par un devis.
-          </p>
-          {lancementEnCours() && (
-            <div className="mt-6">
-              <LaunchBadge />
-            </div>
-          )}
+          <div className="text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-volt-deep">Offres</p>
+            <h2 id="offres-titre" className="font-display mx-auto mt-4 max-w-[18ch] text-[clamp(2.2rem,5.5vw,4.4rem)] font-extrabold leading-[0.98] text-marine">
+              Des prix fixes. <span className="highlight">Écrits ici.</span>
+            </h2>
+            <p className="mx-auto mt-6 max-w-[52ch] text-lg leading-relaxed text-slate-600">
+              Pas de devis mystère : vous savez ce que vous payez avant même de
+              nous écrire. Commencez petit, passez au mois quand ça vous plaît.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1fr_1.3fr] lg:items-stretch">
-          {standard.map((offer, i) => (
-            <Reveal key={offer.id} delay={i * 0.1} className="h-full">
-              <article className="flex h-full flex-col rounded-card border border-white/8 bg-night-900/60 p-7 backdrop-blur-sm transition-colors duration-500 hover:border-white/16 lg:p-8">
-                <span className="font-mono text-sm text-ink-faint">{offer.index}</span>
-                <h3 className="font-display mt-3 text-2xl font-extrabold tracking-wide text-ink">
-                  {offer.name}
-                </h3>
-                {/* Ce que contient l'offre, lisible avant la promesse */}
-                <p className="mt-2 flex items-center gap-2.5 text-[0.9rem] font-semibold uppercase tracking-[0.16em] text-glow">
-                  <span aria-hidden className="h-px w-6 bg-glow/50" />
-                  {offer.subtitle}
-                </p>
-                {/*  Pas de prix de tête quand l'offre a des paliers : il
-                    reprenait celui du premier et laissait croire à deux
-                    offres différentes sur la même carte. Le prix vit
-                    dans le palier, une seule fois. */}
-                {!offer.tiers && (
-                  <div className="mt-5">
-                    <Price offer={offer} />
-                  </div>
-                )}
-                {offer.requiresCare && <CareRequirement />}
-                <p className="mt-5 text-base font-medium text-ink">{offer.tagline}</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink-dim">
-                  {offer.description}
-                </p>
-                {offer.tiers ? (
-                  <>
-                    <TierList tiers={offer.tiers} />
-                    <SignalFooter />
-                  </>
-                ) : (
-                  <FeatureList items={offer.features} dense={offer.features.length > 8} />
-                )}
-                {/* Le bénéfice suit la liste au lieu d'être poussé en pied :
-                    les offres n'ont pas le même nombre de lignes, un
-                    `mt-auto` creuserait un vide au milieu des plus courtes. */}
-                <p className="mt-7 text-sm text-ink-dim">{offer.benefit}</p>
-                {/* Le clic transmet l'offre : le tunnel s'ouvre avec le
-                    besoin correspondant déjà coché. Aucun paiement. */}
-                <Link
-                  href={{ pathname: "/demarrer", query: { offre: offer.id } }}
-                  className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/14 px-6 text-sm font-semibold text-ink transition-colors duration-300 hover:border-glow/50 hover:text-glow"
+        <div className="mt-16 grid items-stretch gap-5 lg:grid-cols-3">
+          {OFFERS.map((o, i) => {
+            const dark = o.featured;
+            return (
+              <Reveal key={o.id} delay={i * 0.08} className="h-full">
+                <article
+                  className={`relative flex h-full flex-col rounded-[1.75rem] p-7 sm:p-8 ${
+                    dark
+                      ? "bg-gradient-to-b from-marine to-[#060d3d] text-white shadow-[0_30px_80px_rgba(11,26,107,0.45)] lg:-translate-y-4"
+                      : "border border-slate-200 bg-white text-marine shadow-[0_10px_40px_rgba(11,26,107,0.06)]"
+                  }`}
                 >
-                  Discuter de {offer.name}
-                </Link>
-              </article>
-            </Reveal>
-          ))}
+                  {o.badge && (
+                    <span
+                      className={`absolute right-6 top-6 rounded-full px-3 py-1 text-xs font-bold ${
+                        dark ? "bg-sun text-marine" : "bg-volt/10 text-volt-deep"
+                      }`}
+                    >
+                      {o.badge}
+                    </span>
+                  )}
+                  <h3 className="font-display text-2xl font-extrabold">{o.name}</h3>
+                  <p className={`mt-2 min-h-[3em] text-sm leading-relaxed ${dark ? "text-white/75" : "text-slate-600"}`}>{o.tagline}</p>
 
-          {/* L'offre recommandée : plus large, plus haute en présence */}
-          {featured && (
-            <Reveal delay={0.2} className="h-full">
-              <article className="relative h-full overflow-hidden rounded-card bg-gradient-to-br from-glow/50 via-volt/60 to-viole/50 p-px shadow-[0_24px_80px_rgba(0,56,208,0.3)]">
-                <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(var(--radius-card)-1px)] bg-night-900 p-7 lg:p-9">
-                  <div
-                    aria-hidden
-                    className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-volt/18 blur-[60px] lg:blur-[80px]"
-                  />
-                  <Image
-                    src="/brand/bloo-mark.png"
-                    alt=""
-                    width={480}
-                    height={549}
-                    sizes="176px"
-                    className="pointer-events-none absolute -bottom-10 -right-8 w-44 opacity-[0.07]"
-                  />
-                  <div className="relative">
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="font-mono text-sm text-ink-faint">{featured.index}</span>
-                      <span className="rounded-full bg-volt/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-glow">
-                        Le choix BLOO
-                      </span>
-                    </div>
-                    <h3 className="font-display mt-4 text-3xl font-extrabold tracking-wide text-ink lg:text-4xl">
-                      {featured.name}
-                    </h3>
-                    <p className="mt-2.5 flex items-center gap-2.5 text-[0.95rem] font-semibold uppercase tracking-[0.16em] text-glow">
-                      <span aria-hidden className="h-px w-7 bg-glow/60" />
-                      {featured.subtitle}
-                    </p>
-                    <div className="mt-5">
-                      <Price offer={featured} large />
-                    </div>
-                    {/* L'écart est calculé depuis les deux montants, jamais
-                        écrit à la main : il ne peut pas devenir faux. */}
-                    {economie !== null && showsStruckPrice(featured) && (
-                      <p className="mt-2 text-sm font-medium text-glow">
-                        {formatPrice(economie)} de moins que les deux offres
-                        séparément.
-                      </p>
-                    )}
-                    {featured.requiresCare && <CareRequirement />}
-                    <p className="mt-5 text-lg font-medium text-ink">{featured.tagline}</p>
-                    <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-ink-dim lg:text-base">
-                      {featured.description}
-                    </p>
-                    <FeatureList items={featured.features} />
-                  </div>
-                  {/*  `mt-auto` collait le pied au bas de la carte pour
-                      aligner les boutons entre colonnes. Depuis que
-                      SIGNAL porte ses deux formats, il est nettement
-                      plus haut : l'alignement creusait un vide de
-                      plusieurs centaines de pixels au milieu de l'offre
-                      recommandée. Le pied suit désormais son contenu. */}
-                  <div className="relative mt-12">
-                    <p className="text-sm text-ink-dim">{featured.benefit}</p>
-                    <div className="mt-5">
-                      <Link
-                        href={{ pathname: "/demarrer", query: { offre: featured.id } }}
-                        className="inline-flex min-h-[48px] items-center rounded-full bg-volt px-6 text-sm font-semibold text-white transition-all duration-300 hover:bg-volt-deep active:translate-y-px"
-                      >
-                        {CTA_LABEL}
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          )}
+                  <p className="mt-6 flex items-baseline gap-2">
+                    <span className="font-display text-5xl font-extrabold tracking-tight sm:text-6xl">{formatPrice(o.price)}</span>
+                    <span className={`text-base font-medium ${dark ? "text-white/70" : "text-slate-500"}`}>
+                      {o.period ? `/ ${o.period}` : "une fois"}
+                    </span>
+                  </p>
+                  {o.math && <p className={`mt-1 text-sm font-semibold ${dark ? "text-sun" : "text-volt-deep"}`}>{o.math}</p>}
+
+                  <ul className="mt-7 flex flex-col gap-3">
+                    {o.includes.map((item) => (
+                      <li key={item} className="flex gap-3 text-[15px] leading-snug">
+                        <span
+                          className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${
+                            dark ? "bg-sun text-marine" : "bg-volt text-white"
+                          }`}
+                        >
+                          <CheckIcon size={12} weight="bold" aria-hidden />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className={`mt-7 border-t pt-5 text-sm leading-relaxed ${dark ? "border-white/15 text-white/70" : "border-slate-200 text-slate-500"}`}>
+                    {o.commitment}
+                  </p>
+
+                  <Link
+                    href={`/demarrer?offre=${o.id}`}
+                    className={`group mt-6 inline-flex min-h-[56px] items-center justify-center gap-2 rounded-full px-6 text-base font-bold transition-transform hover:-translate-y-0.5 ${
+                      dark ? "bg-sun text-marine" : "bg-marine text-white"
+                    }`}
+                  >
+                    {o.cta}
+                    <ArrowRightIcon size={18} weight="bold" className="transition-transform group-hover:translate-x-1" aria-hidden />
+                  </Link>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
-        {/* Le périmètre, annoncé plutôt que découvert en cours de route */}
-        <Reveal delay={0.1}>
-          <p className="mx-auto mt-8 max-w-[76ch] text-center text-sm leading-relaxed text-ink-faint">
-            Le prix final dépend de la complexité, du nombre de pages et des
-            fonctionnalités : {QUOTE_REQUIRED.slice(0, -1).join(", ")} ou{" "}
-            {QUOTE_REQUIRED.at(-1)} font l&apos;objet d&apos;un devis personnalisé.
-          </p>
-        </Reveal>
-
-        {/* BLOO AUDIT : mentionné, jamais mis en avant. Ce n'est pas une
-            porte d'entrée, et la page ne doit pas le laisser croire. */}
-        {audit && (
-          <Reveal delay={0.12}>
-            <p className="mx-auto mt-4 max-w-[76ch] text-center text-sm leading-relaxed text-ink-faint">
-              Vous hésitez encore ?{" "}
-              <Link
-                href={{ pathname: "/demarrer", query: { offre: audit.id } }}
-                className="text-ink-dim underline decoration-white/20 underline-offset-4 transition-colors hover:text-ink"
-              >
-                {audit.name} — {audit.subtitle.toLowerCase()},{" "}
-                {formatOfferPrice(audit)}
-              </Link>
-              . Un état des lieux écrit, sans engagement.
-            </p>
-          </Reveal>
-        )}
-
-        {/* Nos engagements : uniquement des faits vérifiables */}
-        <Reveal delay={0.15}>
-          <div className="mt-16 border-t border-white/8 pt-12 lg:mt-20">
-            <h3 className="font-display text-center text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-              Nos engagements
-            </h3>
-            <ul className="mx-auto mt-10 grid max-w-[1100px] grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {COMMITMENTS.map((c) => (
-                <li key={c.title}>
-                  <span aria-hidden className="block h-px w-8 bg-volt" />
-                  <h4 className="mt-4 text-base font-semibold text-ink">{c.title}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-dim">{c.text}</p>
+        <Reveal>
+          <div className="mt-12 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+            <div className="flex gap-5 rounded-[1.75rem] border-2 border-sun bg-white p-7 sm:p-8">
+              <ShieldCheckIcon size={40} weight="duotone" className="shrink-0 text-volt-deep" aria-hidden />
+              <div>
+                <h3 className="font-display text-xl font-extrabold">La garantie Pub test</h3>
+                <p className="mt-2 leading-relaxed text-slate-600">
+                  Si, après la série de retouches, la deuxième version ne vous
+                  convient toujours pas, <strong className="text-marine">vous ne payez pas le solde</strong>.
+                  L&apos;acompte (116 €) reste acquis : il couvre le travail
+                  engagé, et les fichiers sans filigrane ne sont pas livrés.
+                </p>
+              </div>
+            </div>
+            <ul className="flex flex-col justify-center gap-3 rounded-[1.75rem] bg-white p-7 text-sm leading-relaxed text-slate-600 sm:p-8">
+              {PAYMENT_TERMS.map((t) => (
+                <li key={t} className="flex gap-3">
+                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-volt" />
+                  {t}
                 </li>
               ))}
+              <li className="flex gap-3">
+                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-volt" />
+                <span>
+                  Conditions complètes :{" "}
+                  <Link href="/conditions-generales-de-vente" className="font-semibold text-volt-deep underline underline-offset-4">
+                    conditions générales de vente
+                  </Link>
+                  .
+                </span>
+              </li>
             </ul>
           </div>
         </Reveal>

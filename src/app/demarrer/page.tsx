@@ -5,9 +5,9 @@ import { FunnelForm } from "@/components/funnel/FunnelForm";
 import { FUNNEL_COPY, resolveEntry } from "@/lib/funnel";
 
 export const metadata: Metadata = {
-  title: "Parlons du projet",
+  title: "Commander ou nous écrire",
   description:
-    "Quatre questions pour cadrer votre projet. On vous rappelle sous 24 heures.",
+    "Commandez votre Pub test ou parlez-nous de vos pubs : quatre questions, réponse sous 24 h ouvrées.",
   /* Une page de tunnel n'a pas vocation à être indexée : elle n'apporte
      rien en recherche et diluerait les pages qui, elles, comptent. */
   robots: { index: false, follow: false },
@@ -39,10 +39,10 @@ export default async function DemarrerPage(props: DemarrerProps) {
           aria-label="BLOO, retour à l'accueil"
         >
           <Image
-            src="/brand/bloo-logo.png"
-            alt="BLOO"
-            width={1669}
-            height={565}
+            src="/brand-v2/logo-white.png"
+            alt="bloo"
+            width={458}
+            height={178}
             priority
             sizes="110px"
             className="h-6 w-auto sm:h-7"
