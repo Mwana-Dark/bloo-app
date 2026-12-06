@@ -30,16 +30,15 @@ export function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-title"
-      className="fixed inset-x-2 bottom-2 z-[60] flex items-center gap-3 rounded-2xl border border-white/12 bg-night-900/95 px-3 py-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-md sm:inset-x-auto sm:bottom-5 sm:left-5 sm:block sm:max-w-[340px] sm:p-4"
+      className="fixed inset-x-2 bottom-2 z-[60] flex items-center gap-3 rounded-2xl border border-white/12 bg-night-900/95 px-3 py-2.5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-md sm:inset-x-auto sm:bottom-5 sm:right-5 sm:block sm:max-w-[340px] sm:p-4"
     >
       <p id="cookie-title" className="sr-only font-display text-base font-bold text-ink sm:not-sr-only">
         Cookies : on fait simple.
       </p>
       <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-dim sm:mt-1.5 sm:text-[13px]">
-        Aucun pistage. Seul notre calendrier (Cal.com) dépose des cookies, si
-        vous l&apos;affichez.{" "}
+        Aucun pistage. Cookies Cal.com seulement si vous l&apos;affichez.{" "}
         <Link href="/politique-de-confidentialite#cookies" className="underline underline-offset-4 hover:text-ink">
-          En savoir plus
+          Détails
         </Link>
       </p>
       <div className="flex shrink-0 gap-2 sm:mt-3">
