@@ -1,40 +1,16 @@
 // La machine à billes : un mur, un rail, des messages qui roulent. Blanc = à faire ou à vous, jaune = fait.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { gouttiere } from './rail.js';
+import { objets } from './objets.js';
+
+window.objetsBLOO = objets;
 
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const pas = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-const G = 3, D = 8.2, R = .52, BILLE = .43;
-
-// Rail en gouttière, ouvert vers le visiteur.
-function gouttiere(courbe, n, u0 = 0, u1 = 1) {
-  const A = 1.72, ep = .09, arc = 14, bandes = [];
-  const tours = [];
-  for (let i = 0; i <= n; i++) {
-    const u = clamp(u0 + (u1 - u0) * i / n), p = courbe.getPointAt(u), t = courbe.getTangentAt(u);
-    const nn = new THREE.Vector3(0, 0, 1).cross(t).normalize(), b = t.clone().cross(nn).normalize();
-    tours.push({ p, nn, b });
-  }
-  const bande = profil => {
-    const pos = [], idx = [], m = profil.length;
-    for (const { p, nn, b } of tours) for (const [a, r] of profil) {
-      const s = Math.sin(a) * r, c = -Math.cos(a) * r;
-      pos.push(p.x + nn.x * s + b.x * c, p.y + nn.y * s + b.y * c, p.z + nn.z * s + b.z * c);
-    }
-    for (let i = 0; i < n; i++) for (let j = 0; j < m - 1; j++) {
-      const k = i * m + j; idx.push(k, k + 1, k + m, k + 1, k + m + 1, k + m);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); bandes.push(g);
-  };
-  const angles = [...Array(arc + 1)].map((_, i) => -A + 2 * A * i / arc);
-  bande(angles.map(a => [a, R])); bande(angles.map(a => [a, R + ep]));
-  bande([[A, R], [A, R + ep]]); bande([[-A, R], [-A, R + ep]]);
-  return mergeGeometries(bandes); // un seul objet à dessiner par rail
-}
+const G = 3, D = 8.2, BILLE = .43;
 
 // Suite de rails en zigzag. boucle = looping sur ce rail.
 function trace(rails, fin) {
@@ -81,11 +57,8 @@ window.machineBLOO = async function ({ toile, bulles, messages, calme, surEtape 
   const lueur = new THREE.PointLight(0xf2c35b, 0, 9, 1.6);
   scene.add(ambiance, soleil, soleil.target, lueur);
 
-  // Mur percé, comme un panneau d'atelier.
-  const pc = document.createElement('canvas'); pc.width = pc.height = 128; const pg = pc.getContext('2d');
-  pg.fillStyle = '#fff'; pg.fillRect(0, 0, 128, 128); pg.fillStyle = '#c9cfee'; pg.beginPath(); pg.arc(64, 64, 6.5, 0, 7); pg.fill();
-  const trous = new THREE.CanvasTexture(pc); trous.wrapS = trous.wrapT = THREE.RepeatWrapping; trous.repeat.set(70, 90); trous.anisotropy = 8; trous.colorSpace = THREE.SRGBColorSpace;
-  const mMur = new THREE.MeshLambertMaterial({ map: trous });
+  // Mur lisse : le moindre motif se lit comme un défaut sous les lettres.
+  const mMur = new THREE.MeshLambertMaterial();
   const mur = new THREE.Mesh(new THREE.PlaneGeometry(84, 108), mMur); mur.position.set(3, -20, -.72); mur.receiveShadow = true; scene.add(mur);
 
   const mRail = new THREE.MeshStandardMaterial({ roughness: .24, side: THREE.DoubleSide, envMapIntensity: .42 });
@@ -134,7 +107,7 @@ window.machineBLOO = async function ({ toile, bulles, messages, calme, surEtape 
 
   const bille = () => ajoute(gB, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .14, envMapIntensity: .7, emissive: 0xd98a1a, emissiveIntensity: 0 }));
   const N = 5, file = [...Array(N)].map((_, i) => ({ o: bille(), i, m: i, u: 0, dom: bulles[i] }));
-  const heroine = bille(), seconde = bille();
+  const heroine = bille(), seconde = bille(), goutte = bille();
   const blanc = new THREE.Color(0xffffff), jaune = new THREE.Color(0xe39a1c);
 
   const teintes = { jour: new THREE.Color('#33499F'), nuit: new THREE.Color('#16205A'), matin: new THREE.Color('#DDE3F2'), railMatin: new THREE.Color('#93A5DA') }, teinte = new THREE.Color();
@@ -150,7 +123,7 @@ window.machineBLOO = async function ({ toile, bulles, messages, calme, surEtape 
   const voile = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: { coul: { value: teinte }, bas: { value: .7 } }, transparent: true, depthTest: false, depthWrite: false,
     vertexShader: 'varying float h; void main(){ h = .5 - position.y * .5; gl_Position = vec4(position.xy, 0., 1.); }',
-    fragmentShader: 'uniform vec3 coul; uniform float bas; varying float h; void main(){ gl_FragColor = vec4(coul, .86 * (1. - smoothstep(bas - .03, bas + .11, h)));\n#include <colorspace_fragment>\n}'
+    fragmentShader: 'uniform vec3 coul; uniform float bas; varying float h; void main(){ gl_FragColor = vec4(coul, .93 * (1. - smoothstep(bas - .03, bas + .11, h)));\n#include <colorspace_fragment>\n}'
   })); voile.frustumCulled = false; voile.renderOrder = 99; scene.add(voile);
 
   let W = 0, H = 0, portrait, hAcc, hRec, zones = { accueil: .66, etapes: [.55, .4, .4, .55, .4] }, sale = true;
@@ -167,19 +140,26 @@ window.machineBLOO = async function ({ toile, bulles, messages, calme, surEtape 
   const souris = { x: 0, y: 0, sx: 0, sy: 0 };
   if (!calme) addEventListener('pointermove', e => { souris.x = e.clientX / W - .5; souris.y = e.clientY / H - .5; }, { passive: true });
 
+  // Le point final du titre tombe ici, juste après l'anneau. La file laisse un trou pour lui, puis repart.
+  const uChute = uPorte + .055 * uFinH, V_FILE = .052; let chute = 0, uGoutte = -1, approche = 0; // approche : ce qu'il reste à défiler avant que l'atelier remplisse l'écran
+  goutte.material.color.copy(jaune); goutte.visible = false;
+  const reste = () => { const v = (uChute / uFinH - .5 / N - temps * V_FILE) % (1 / N); return v < 0 ? v + 1 / N : v; };
+
   const cible = { h: 0, r: 0 }, etat = { h: 0, r: 0, bas: zones.accueil }; let etape = -1, temps = 6, avant = 0, tourne = false;
   const voir = (f, o) => { if (f.o2 !== o) f.dom.style.opacity = f.o2 = o; };
   const v3 = V(0, 0), poser = (o, c, u) => { o.position.copy(c.getPointAt(clamp(u))); o.position.z += .03; };
 
   function dessiner(dt, sec) {
-    const but = etat.h < .5 || etape < 0 ? zones.accueil : zones.etapes[etape], ecartBas = but - etat.bas;
+    const but = etat.h < .5 || etape < 0 ? Math.min(1.2, zones.accueil + approche) : zones.etapes[etape]; if (!cible.h) etat.bas = but; const ecartBas = but - etat.bas; // le voile suit le texte qui monte
     // Rien ne bouge : on ne redessine pas.
     if (!sec && !sale && etat.h > .98 && Math.abs(cible.h - etat.h) + Math.abs(cible.r - etat.r) * 20 < 1e-3 && Math.abs(souris.x - souris.sx) + Math.abs(souris.y - souris.sy) < .002 && Math.abs(ecartBas) < .002 && panneaux.every(q => (q.t || 0) === q.but)) return false;
     sale = false;
     const k = sec ? 1 : 1 - Math.exp(-dt * 7);
     etat.h += (cible.h - etat.h) * k; etat.r += (cible.r - etat.r) * k;
     souris.sx += (souris.x - souris.sx) * Math.min(1, dt * 3); souris.sy += (souris.y - souris.sy) * Math.min(1, dt * 3);
-    if (!calme) temps += dt;
+    if (!calme) temps += chute > .35 && chute < 1 ? Math.min(dt * 2.6, reste() / V_FILE) : dt;
+    if (chute < 1) uGoutte = -1; else if (uGoutte < 0) uGoutte = uChute; else if (!calme) uGoutte += dt * V_FILE * uFinH;
+    goutte.visible = uGoutte >= 0 && uGoutte < uFinH - .01 && etat.h < .98; if (goutte.visible) poser(goutte, heros, uGoutte);
     const p = clamp(etat.r / .9), u = uDeb + (1 - uDeb) * p;
 
     etat.bas += ecartBas * (sec ? 1 : 1 - Math.exp(-dt * 5)); voile.material.uniforms.bas.value = etat.bas;
@@ -202,14 +182,14 @@ window.machineBLOO = async function ({ toile, bulles, messages, calme, surEtape 
     // Billes d'accueil
     const montre = etat.h < .98;
     file.forEach(f => {
-      const t = temps * .052 + f.i / N, tour = Math.floor(t); f.u = (t - tour) * uFinH; f.o.visible = montre;
+      const t = temps * V_FILE + f.i / N, tour = Math.floor(t); f.u = (t - tour) * uFinH; f.o.visible = montre;
       f.m = (f.i + tour * N) % messages.length; if (!montre) { voir(f, 0); return; }
       poser(f.o, heros, f.u); const fait = pas(uPorte - .004, uPorte + .012, f.u);
       f.o.material.color.copy(blanc).lerp(jaune, fait);
       const [q, r] = messages[f.m], txt = fait > .5 ? r : q; if (f.txt !== txt) { f.dom.textContent = f.txt = txt; f.dom.classList.toggle('fait', fait > .5); f.l = f.dom.offsetWidth / 2 + 10; }
       v3.copy(f.o.position); v3.y += .62; v3.project(cam);
       const px = (v3.x + 1) / 2 * W, py = (1 - v3.y) / 2 * H, larg = f.l;
-      const cache = px > W + 10 || etat.h > .3 || (portrait ? py - 40 < H * zones.accueil : py < 120); voir(f, cache ? 0 : 1);
+      const cache = px > W + 10 || etat.h > .3 || (portrait ? py - 46 < H * etat.bas : py < 120 || py > H - 4); voir(f, cache ? 0 : 1);
       if (!cache) f.dom.style.transform = `translate(${clamp(px, larg + (portrait ? 0 : zones.gauche || 0), W - larg)}px,${py}px) translate(-50%,-100%)`;
     });
     const eclat = Math.max(...file.map(f => Math.max(0, 1 - Math.abs(f.u - uPorte) / .02))); porte.scale.setScalar(1 + eclat * .12);
@@ -240,7 +220,12 @@ window.machineBLOO = async function ({ toile, bulles, messages, calme, surEtape 
   }
   await rendu.compileAsync(scene, cam).catch(() => {}); dessiner(.016, true);
   return {
-    defile(h, r) { cible.h = h; cible.r = r; },
+    defile(h, r, c, a) { cible.h = h; cible.r = r; if (c !== chute) { chute = c; sale = true; } approche = a; },
+    // Où la bille du titre doit se poser, en pixels d'écran, quand l'atelier remplit l'écran.
+    arrivee() {
+      const p = heros.getPointAt(uChute), h = hAcc, dy = portrait ? 5.3 : 0, dx = portrait ? 5.6 : .95, d = h / T30, k = H / h * d / (d - p.z);
+      return { x: W / 2 + (p.x - dx) * k, y: H / 2 - (p.y - dy) * k, r: BILLE * k };
+    },
     zones(z) { zones = z; sale = true; },
     marche(oui) { if (oui && !tourne) { tourne = true; requestAnimationFrame(t => { avant = t; image(t); }); } else if (!oui) tourne = false; },
     fige: () => dessiner(.016, true)

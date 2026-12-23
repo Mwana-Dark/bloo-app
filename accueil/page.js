@@ -7,18 +7,32 @@ const MESSAGES = [
   ['« Où est mon colis ? »', 'Suivi envoyé'], ['« Vous avez une table pour 6 ? »', 'Table réservée'], ['« Je peux avoir ma facture ? »', 'Facture envoyée'],
   ['« Vous êtes ouverts lundi ? »', 'Horaires donnés'], ['« C’est combien, un devis ? »', 'Devis préparé'], ['« Comment je renvoie l’article ? »', 'Retour lancé'], ['« Mon rendez-vous, c’est quand ? »', 'Rappel envoyé']];
 const scene = $('#scene'), recit = $('#recit'), etapes = $$('.etape'), toile = $('#toile');
-const vue = $('.vue'); let m3d, haut = 0, course = 1;
+const vue = $('.vue'), ciel = $('.ciel'), atelier = $('#atelier'), chute = $('#chute'), point = $('h1 .pt b'); let m3d, haut = 0, course = 1, seuil = 1, vol = null;
 const surEtape = i => { etapes.forEach((e, k) => e.classList.toggle('la', k === i)); document.body.classList.toggle('matin', i === 4); };
 function mesurer() {
-  const r = recit.getBoundingClientRect(), visible = r.bottom > 0;
-  m3d?.defile(clamp(scrollY / haut), clamp(-r.top / course));
-  m3d?.marche(visible); vue.style.visibility = visible ? '' : 'hidden';
+  const r = recit.getBoundingClientRect(), visible = r.bottom > 0 && ciel.getBoundingClientRect().bottom < haut * 1.3;
+  m3d?.defile(clamp((scrollY - seuil) / haut), clamp(-r.top / course), tomber(), Math.max(0, (seuil - scrollY) / haut));
+  m3d?.marche(visible); vue.style.visibility = r.bottom > 0 ? '' : 'hidden';
+}
+// Le point final du titre est une bille : il tombe avec le défilement et se pose sur le rail de la machine.
+function tomber() {
+  if (!vol || calme) return 1;
+  const t = clamp(scrollY / seuil), enLair = t > .002 && t < 1; document.body.classList.toggle('tombee', t > .002);
+  chute.style.visibility = enLair ? 'visible' : ''; if (!enLair) return t;
+  const e = t * t * (3 - 2 * t), x = vol.x0 + (vol.x1 - vol.x0) * e, y = vol.y0 + (vol.y1 - vol.y0) * Math.pow(t, 1.35) + Math.sin(t * Math.PI) * haut * .09;
+  chute.style.transform = `translate(${x - vol.r1}px,${y - vol.r1}px) scale(${(vol.r0 + (vol.r1 - vol.r0) * e) / vol.r1})`; return t;
 }
 // Hauteur stable (la barre d'adresse du téléphone la fait varier) et bas de chaque texte, pour que la bille passe dessous.
 function mesures() {
-  haut = vue.clientHeight; course = recit.offsetHeight - haut;
-  const titre = document.createRange(); titre.selectNodeContents($('h1'));
-  m3d?.zones({ gauche: titre.getBoundingClientRect().right + 16, accueil: ($('.accueil>div').getBoundingClientRect().bottom + scrollY) / haut, etapes: etapes.map(e => (e.offsetTop + e.offsetHeight) / haut) }); mesurer();
+  haut = vue.clientHeight; course = recit.offsetHeight - haut; seuil = atelier.getBoundingClientRect().top + scrollY;
+  const titre = document.createRange(); titre.selectNodeContents($('h2', atelier));
+  m3d?.zones({ gauche: titre.getBoundingClientRect().right + 16, accueil: ($('div', atelier).getBoundingClientRect().bottom + scrollY - seuil) / haut, etapes: etapes.map(e => (e.offsetTop + e.offsetHeight) / haut) });
+  if (m3d) {
+    // offset* ignore l'animation d'arrivée du titre : c'est toujours la position au repos.
+    let x = point.offsetWidth / 2, y = point.offsetHeight / 2; for (let e = point; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+    const a = m3d.arrivee(); vol = { x0: x, y0: y, r0: point.offsetWidth / 2, x1: a.x, y1: a.y, r1: a.r }; chute.style.width = chute.style.height = a.r * 2 + 'px';
+  }
+  mesurer();
 }
 const charger = src => new Promise((ok, non) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = non; document.head.append(s); });
 (async () => {
@@ -26,9 +40,29 @@ const charger = src => new Promise((ok, non) => { const s = document.createEleme
   await new Promise(f => requestAnimationFrame(() => setTimeout(f, 0)));
   const police = document.fonts.load('650 40px Titre').catch(() => {});
   try { await Promise.all([charger('/accueil/machine.js'), police]); m3d = await machineBLOO({ toile, bulles: $$('.bulle'), messages: MESSAGES, calme, surEtape }); } catch (e) { console.warn('3D indisponible', e); document.body.classList.add('sans3d'); surEtape(0); return; }
-  document.body.classList.add('prete'); mesures(); addEventListener('scroll', mesurer, { passive: true }); addEventListener('resize', mesures);
-  if (location.hash.startsWith('#fige')) { mesurer(); m3d.fige(); }
+  document.body.classList.add('prete'); mesures(); document.fonts.ready.then(mesures); addEventListener('scroll', mesurer, { passive: true }); addEventListener('resize', mesures);
+  (window.requestIdleCallback || setTimeout)(meubler);
 })();
+
+// Les petits objets 3D arrivent quand la machine est prête. Sans 3D, le bocal reste dessiné à plat.
+let bocal3d, bouton3d;
+function meubler() {
+  try {
+    const o = objetsBLOO({ calme, surRail: (nom, n) => $$('.ok', $(`[data-machine=${nom}]`).parentElement).forEach(e => e.classList.toggle('la', +e.dataset.n <= n)) });
+    const plate = $('#bocal'), neuve = plate.cloneNode(); plate.replaceWith(neuve); bocal3d = o.bocal(neuve); bocal3d.nombre(choix.size);
+    $$('[data-machine]').forEach(c => o.machine(c, c.dataset.machine, !!c.closest('.phare')));
+    bouton3d = o.bouton($('#arret canvas')); bouton3d.etat($('#arret').getAttribute('aria-checked') === 'true'); o.chauffer();
+  } catch (e) { console.warn('Objets 3D indisponibles', e); $$('.vitrine .ok').forEach(x => x.classList.add('la')); }
+}
+// Ce qui se redresse au défilement : --p va de 0 (l'objet entre dans l'écran) à 1 (il est en place).
+{
+  const suivis = $$('[data-suit]').map(el => ({ el, vu: false }));
+  const redresser = () => suivis.forEach(s => { if (s.vu && !calme) s.el.style.setProperty('--p', clamp((innerHeight * 1.02 - s.el.getBoundingClientRect().top) / (innerHeight * .74)).toFixed(3)); });
+  const io = new IntersectionObserver(l => { l.forEach(e => { suivis.find(s => s.el === e.target).vu = e.isIntersecting; }); redresser(); }, { rootMargin: '20% 0px' });
+  suivis.forEach(s => io.observe(s.el)); addEventListener('scroll', redresser, { passive: true });
+}
+// Les objets de la file sautent quand on les touche.
+$$('.defile img').forEach(o => { o.onpointerenter = () => { if (!calme) o.classList.add('saute'); }; o.onanimationend = () => o.classList.remove('saute'); });
 
 /* ---------- 2. Le bocal ---------- */
 const METIERS = {
@@ -42,19 +76,31 @@ onglets.innerHTML = noms.map((n, i) => `<button type="button" aria-pressed="${!i
 $$('button', onglets).forEach((b, i) => b.onclick = () => { $$('button', onglets).forEach(x => x.setAttribute('aria-pressed', x === b)); lister(noms[i]); });
 function lister(n) {
   liste.innerHTML = METIERS[n].map(([t, a]) => `<label><input type="checkbox" value="${t}" ${choix.has(t) ? 'checked' : ''}><span>${t}</span></label>`).join('');
-  $$('input', liste).forEach((c, i) => c.onchange = () => { c.checked ? choix.set(c.value, METIERS[n][i][1]) : choix.delete(c.value); bocal(); });
+  $$('input', liste).forEach((c, i) => c.onchange = () => { if (c.checked) { choix.set(c.value, METIERS[n][i][1]); envoler(c.parentElement); } else choix.delete(c.value); bocal(); });
+}
+// La bille quitte l'étiquette et file dans le bocal.
+let enVol = 0;
+function envoler(etiquette) {
+  const but = $('#bocal').getBoundingClientRect(); if (calme || !bocal3d || but.bottom < 0 || but.top > innerHeight) return;
+  const d = etiquette.getBoundingClientRect(), bille = document.createElement('i'), x0 = d.left + 17, y0 = d.top + d.height / 2 - 15, x1 = but.left + but.width / 2 - 15, y1 = but.top + but.height * .03;
+  bille.className = 'volante'; document.body.append(bille);
+  const images = [...Array(13)].map((_, i) => { const k = i / 12; return { transform: `translate(${x0 + (x1 - x0) * k}px,${y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * 120}px) scale(${1 + k * but.width / 520 * .9})` }; });
+  enVol++; bille.animate(images, { duration: 520, easing: 'cubic-bezier(.35,.1,.6,1)' }).onfinish = () => { bille.parentNode?.removeChild(bille); enVol--; bocal3d.nombre(Math.max(0, choix.size - enVol)); };
 }
 const toile2 = $('#bocal'), g2 = toile2.getContext('2d'); let billes = [], actif = false, repos = 0;
 const L = 420, H = 460, r0 = 41;
 { const d = Math.min(devicePixelRatio, 2); toile2.width = L * d; toile2.height = H * d; g2.scale(d, d); }
-function bocal() {
-  const n = choix.size; while (billes.length > n) billes.splice(billes.length - 1, 1);
+function plat(n) {
+  while (billes.length > n) billes.splice(billes.length - 1, 1);
   while (billes.length < n) { const k = billes.length; billes.push({ x: L / 2 + ((k * 53) % 90) - 45, y: -40 - (k % 3) * 60, px: 0, py: 0, a: k }); const b = billes[k]; b.px = b.x - ((k % 2) * 2 - 1); b.py = b.y; }
-  $$('button', onglets).forEach((b, i) => { const k = METIERS[noms[i]].filter(([t]) => choix.has(t)).length; b.innerHTML = noms[i] + (k ? ` <b>${k}</b>` : ''); });
   repos = 0; if (calme) { for (let i = 0; i < 400; i++) physique(); peindre(); } else if (!actif) { actif = true; requestAnimationFrame(boucle); }
+}
+function bocal() {
+  const n = choix.size; if (bocal3d) bocal3d.nombre(Math.max(0, n - enVol)); else plat(n);
+  $$('button', onglets).forEach((b, i) => { const k = METIERS[noms[i]].filter(([t]) => choix.has(t)).length; b.innerHTML = noms[i] + (k ? ` <b>${k}</b>` : ''); });
   const agent = [...choix.values()].some(Boolean), p = !n ? 0 : agent || n > 3 ? 990 : n > 1 ? 490 : 190;
   prixBocal = p; $('#px').textContent = p === 990 ? 'dès 990 €' : p ? p + ' €' : 'dès 190 €';
-  $('#pq').textContent = !n ? 'Cochez une tâche, le prix se met à jour.' : p === 190 ? 'La plus pénible en moins.' : p === 490 ? (n === 2 ? 'Deux tâches reliées. Il vous en reste une à choisir, au même prix.' : 'Trois tâches reliées entre elles, soit 163 € la tâche.') : agent ? 'Un agent IA qui répond à vos clients, avec vos règles.' : `${n} tâches dans un seul système.`;
+  $('#pq').textContent = !n ? 'Touchez une tâche, elle tombe dans le bocal.' : p === 190 ? 'La plus pénible en moins.' : p === 490 ? (n === 2 ? 'Deux tâches reliées. Il vous en reste une à choisir, au même prix.' : 'Trois tâches reliées entre elles, soit 163 € la tâche.') : agent ? 'Un agent IA qui répond à vos clients, avec vos règles.' : `${n} tâches dans un seul système.`;
   $('#versform').textContent = n ? 'Recevoir mon plan gratuit' : 'Décrire une autre tâche';
 }
 function physique() {
@@ -76,12 +122,17 @@ function peindre() {
 }
 function boucle() { physique(); peindre(); const v = billes.reduce((s, b) => s + Math.abs(b.x - b.px) + Math.abs(b.y - b.py), 0); repos = v < .4 ? repos + 1 : 0; if (repos > 40) { actif = false; return; } requestAnimationFrame(boucle); }
 lister(noms[0]); peindre(); bocal();
-$('#versform').onclick = () => { if (choix.size) { formule = prixBocal === 990 ? 'systeme' : prixBocal === 490 ? 'trois' : 'une'; montrerChoix(); $('#tache').value = 'Je ne veux plus : ' + [...choix.keys()].map(t => t.toLowerCase()).join(', ') + '. '; } $('#plan').scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); setTimeout(() => $('#tache').focus({ preventScroll: true }), calme ? 0 : 900); };
+$('#versform').onclick = () => { if (choix.size) { formule = prixBocal === 990 ? 'systeme' : prixBocal === 490 ? 'trois' : 'une'; montrerChoix(); $('#tache').value = 'Je ne veux plus : ' + [...choix.keys()].map(t => t.toLowerCase()).join(', ') + '. '; } versFormulaire(() => $('#tache').focus({ preventScroll: true })); };
+
+// Sur un écran étroit le formulaire est sous le texte : on y va directement, pour voir la formule et la tâche déjà remplies.
+function versFormulaire(ensuite) {
+  if (ensuite) { let fait = false; const fin = () => { if (!fait) { fait = true; ensuite(); } }; addEventListener('scrollend', fin, { once: true }); setTimeout(fin, calme ? 50 : 3000); }
+  (matchMedia('(max-width:999px)').matches ? $('form') : $('#plan')).scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
+}
 
 /* ---------- 3. Le reste ---------- */
-// Titres et vitrines : l'animation part quand on les voit.
-$$('main>section h2').forEach(h => vu(h, () => h.classList.add('vu'), '0px 0px -18% 0px'));
-$$('.vitrine').forEach(v => { vu(v, () => v.classList.add('vu')); v.parentElement.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !calme) { v.classList.remove('vu'); void v.offsetWidth; v.classList.add('vu'); } }); });
+// Titres : la bille du point se pose quand on les voit.
+$$('.jour h2,.soiree h2').forEach(h => vu(h, () => h.classList.add('vu'), '0px 0px -18% 0px'));
 // Le calcul du temps rendu.
 const cMin = $('#cMin'), cTaux = $('#cTaux'), semaines = n => n < 1.5 ? 'une semaine' : n < 9 ? Math.round(n) + ' semaines' : Math.round(n / 4.33) + ' mois';
 function calcul() {
@@ -99,7 +150,7 @@ const FORMULES = { une: 'Une tâche, 190 €', trois: 'Trois tâches reliées, 
 const avec = $('#avec'), choixF = $('#choix');
 function montrerChoix() { choixF.hidden = !formule; $('span', choixF).textContent = formule ? `Votre formule : ${FORMULES[formule]}${avec.getAttribute('aria-checked') === 'true' ? ', puis 99 € par mois de suivi' : ''}.` : ''; }
 avec.onclick = () => { const o = avec.getAttribute('aria-checked') !== 'true'; avec.setAttribute('aria-checked', o); $('span', avec).textContent = o ? 'Suivi ajouté' : 'Ajouter le suivi'; $('.offres').classList.toggle('avec99', o); montrerChoix(); };
-$$('.offre').forEach(o => $('.bouton', o).addEventListener('click', () => { formule = o.dataset.offre; montrerChoix(); }));
+$$('.offre').forEach(o => $('.bouton', o).addEventListener('click', e => { e.preventDefault(); formule = o.dataset.offre; montrerChoix(); versFormulaire(); }));
 $('button', choixF).onclick = () => { formule = ''; montrerChoix(); $('#tache').focus(); };
 // Entre vos mains : quatre billes roulent ensemble dans le rail, chacune s'arrête à sa décision.
 {
@@ -134,9 +185,11 @@ $('button', choixF).onclick = () => { formule = ''; montrerChoix(); $('#tache').
   function pas() { const e = but - tete; tete += calme ? e : e * .16; if (Math.abs(e) < .4) tete = but; placer(); if (tete !== but) requestAnimationFrame(pas); else court = false; }
   document.fonts.ready.then(tracer); new ResizeObserver(tracer).observe(z); addEventListener('scroll', suivre, { passive: true });
   $$('#rembourse button').forEach(b => b.onclick = () => { $$('#rembourse button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#rembourse [role=status]').textContent = b.dataset.r; });
-  marche.onclick = () => { const o = marche.getAttribute('aria-checked') !== 'true'; marche.setAttribute('aria-checked', o); $('span', marche).textContent = o ? 'En marche' : 'En pause. Plus rien ne part.'; };
+  marche.onclick = () => { const o = marche.getAttribute('aria-checked') !== 'true'; marche.setAttribute('aria-checked', o); $('b', marche).textContent = o ? 'En marche' : 'En pause'; $('small', marche).textContent = o ? 'Appuyez, tout s’arrête. Ce bouton est à vous.' : 'Plus rien ne part. Appuyez pour relancer.'; document.body.classList.toggle('pause', !o); bouton3d?.etat(o); };
+  marche.onpointerdown = () => bouton3d?.appuie(true); for (const e of ['pointerup', 'pointerleave', 'pointercancel']) marche.addEventListener(e, () => bouton3d?.appuie(false));
 }
-$$('.demo').forEach(d => { const v = $('video', d); $('button', d).onclick = () => { d.classList.add('joue'); v.controls = true; v.play(); }; v.onplay = () => $$('video').forEach(o => o !== v && o.pause()); });
+// L'affiche de chaque démo n'est téléchargée qu'à l'approche : elle ne ralentit pas l'ouverture de la page.
+$$('.demo').forEach(d => { const v = $('video', d); vu(d, () => { v.poster = v.dataset.poster; }, '900px 0px'); $('button', d).onclick = () => { d.classList.add('joue'); v.controls = true; v.play(); }; v.onplay = () => $$('video').forEach(o => o !== v && o.pause()); });
 // Le formulaire part vers /api/plan. Si l'envoi échoue, on le dit et on donne l'adresse e-mail : aucune demande perdue en silence.
 const ouvert = Date.now(), formulaire = $('form'), envoyer = $('.bouton', formulaire), recu = $('#recu');
 formulaire.onsubmit = async e => {
