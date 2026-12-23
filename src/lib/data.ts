@@ -48,7 +48,10 @@ export const LEGAL = {
   siret: "980 292 510 00024",
   immatriculation: "10 septembre 2026 (Registre national des entreprises)",
   ape: "62.01Z (programmation informatique)",
-  adresse: MARQUEUR.adresse,
+  /*  Provisoire (23/12/2026) : commune seule, vraie mais incomplète.
+      La loi demande l'adresse complète de l'établissement ; elle est
+      aussi le domicile de l'exploitant, qui doit donner son accord écrit. */
+  adresse: "Istres (Bouches-du-Rhône), France",
   directeurPublication: "Kylian HAIDAR",
   email: CONTACT_EMAIL,
   /*  Franchise en base : régime de droit commun de la micro-entreprise

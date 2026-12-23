@@ -33,9 +33,9 @@ export default function ConditionsPubs() {
 
       <LegalSection title="2. Les formules">
         <ul className="flex list-disc flex-col gap-2 pl-5">
-          <li><strong className="text-ink">Pub test, 190 €</strong> : 1 vidéo de 15 s en 2 formats (9:16 et 4:5), 3 accroches, sous-titres, 2 images, 1 série de retouches.</li>
-          <li><strong className="text-ink">Croissance, 690 € par mois</strong>, 3 mois minimum : 4 vidéos × 3 accroches = 12 variantes, 8 images. Droits de diffusion payante inclus. Renouvelées chaque mois d&apos;après vos pubs.</li>
-          <li><strong className="text-ink">Studio, 1 290 € par mois</strong> : 8 vidéos (24 variantes), 16 images, un point mensuel sur vos résultats, priorité.</li>
+          <li><strong className="text-ink">Pub test, 190 €</strong> : 1 vidéo de 15 s en 2 formats (9:16 et 4:5), 3 accroches, sous-titres, 2 images, 2 séries de retouches.</li>
+          <li><strong className="text-ink">Croissance, 690 € par mois</strong>, sans engagement : 4 vidéos × 3 accroches = 12 variantes, 8 images. Droits de diffusion payante inclus. Renouvelées chaque mois d&apos;après vos pubs.</li>
+          <li><strong className="text-ink">Studio, 1 290 € par mois</strong>, sans engagement : 8 vidéos (24 variantes), 16 images, un point mensuel sur vos résultats, priorité.</li>
           <li><strong className="text-ink">Agences en marque blanche</strong> : −25 % sur Croissance et Studio. Livrables sans signature BLOO. L&apos;agence revend au prix qu&apos;elle veut.</li>
         </ul>
         <p>Une « variante » est la même vidéo avec une autre accroche (un début différent).</p>
@@ -86,11 +86,11 @@ export default function ConditionsPubs() {
 
       <LegalSection title="8. Validation et retouches">
         <ul className="flex list-disc flex-col gap-2 pl-5">
-          <li>Chaque livraison comprend une série de retouches, demandées en une seule fois.</li>
+          <li>Retouches : 2 séries pour la Pub test, 1 série par mois pour les abonnements. Chaque série est demandée en une seule fois.</li>
           <li>Une retouche corrige ce qui a été livré. Un nouveau concept est une nouvelle demande.</li>
           <li>Sans retour sous 7 jours ouvrés, la livraison est considérée comme acceptée.</li>
           <li>
-            Garantie de la Pub test : si, après la série de retouches, la
+            Garantie de la Pub test : si, après les retouches, la
             deuxième version ne convient toujours pas, le client ne paie pas
             le solde. L&apos;acompte reste acquis (il couvre le travail
             engagé) et les fichiers sans filigrane ne sont pas livrés.
@@ -134,7 +134,7 @@ export default function ConditionsPubs() {
 
       <LegalSection title="13. La durée et l'arrêt de l'abonnement">
         <ul className="flex list-disc flex-col gap-2 pl-5">
-          <li>Croissance et Studio : 3 mois minimum. Ensuite, mois par mois, arrêt possible avec 15 jours de préavis.</li>
+          <li>Croissance et Studio : sans engagement, mois par mois. Arrêt possible à tout moment, avec 15 jours de préavis.</li>
           <li>Arrêt avant la fin d&apos;un mois : le mois commencé est dû.</li>
         </ul>
       </LegalSection>

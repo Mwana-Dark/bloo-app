@@ -2,7 +2,7 @@
 /*  Offres et contenu commercial de BLOO — studio de pubs IA.         */
 /*                                                                    */
 /*  Source unique : COMMERCIAL/PUBS-IA/CONDITIONS-PUBS-IA.txt         */
-/*  (version du 30/11/2026 ; Pub test à 190 € : grille du 15/12/2026). */
+/*  (version du 15/12/2026).                                          */
 /*  Toute modification de prix, de contenu ou de condition se fait     */
 /*  d'abord dans ce document, puis ici. Aucun délai n'est promis :     */
 /*  il est écrit dans chaque devis.                                    */
@@ -38,7 +38,7 @@ export const OFFERS: Offer[] = [
       "3 accroches différentes, donc 3 débuts à tester",
       "Sous-titres incrustés",
       "2 images publicitaires",
-      "1 série de retouches",
+      "2 séries de retouches",
       "Droits de diffusion payante inclus",
     ],
     commitment: "Paiement unique. Déduite du 1er mois si vous passez en Croissance ou Studio dans les 30 jours.",
@@ -60,7 +60,7 @@ export const OFFERS: Offer[] = [
       "Droits de diffusion payante inclus",
     ],
     math: "soit 57,50 € la variante vidéo",
-    commitment: "3 mois minimum, puis mois par mois (préavis de 15 jours).",
+    commitment: "Sans engagement : vous arrêtez quand vous voulez (préavis de 15 jours).",
     cta: "Choisir Croissance",
     featured: true,
     badge: "Recommandé",
@@ -80,7 +80,7 @@ export const OFFERS: Offer[] = [
       "Droits de diffusion payante inclus",
     ],
     math: "soit 53,75 € la variante vidéo",
-    commitment: "3 mois minimum, puis mois par mois (préavis de 15 jours).",
+    commitment: "Sans engagement : vous arrêtez quand vous voulez (préavis de 15 jours).",
     cta: "Choisir Studio",
   },
 ];
@@ -277,7 +277,7 @@ export const FAQ = [
   },
   {
     q: "Et si la pub ne me plaît pas ?",
-    a: "Chaque livraison comprend une série de retouches, demandées en une fois. Pour la Pub test, si la deuxième version ne vous convient toujours pas, vous ne payez pas le solde : l'acompte reste acquis et les fichiers sans filigrane ne sont pas livrés.",
+    a: "La Pub test comprend 2 séries de retouches, les abonnements une par livraison ; chaque série est demandée en une fois. Pour la Pub test, si, après les retouches, la deuxième version ne vous convient toujours pas, vous ne payez pas le solde : l'acompte reste acquis et les fichiers sans filigrane ne sont pas livrés.",
   },
   {
     q: "Je peux diffuser les pubs où je veux ?",

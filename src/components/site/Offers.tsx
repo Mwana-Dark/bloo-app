@@ -95,7 +95,7 @@ export function Offers() {
               <div>
                 <h3 className="font-display text-xl font-extrabold">La garantie Pub test</h3>
                 <p className="mt-2 leading-relaxed text-slate-600">
-                  Si, après la série de retouches, la deuxième version ne vous
+                  Si, après les retouches, la deuxième version ne vous
                   convient toujours pas, <strong className="text-marine">vous ne payez pas le solde</strong>.
                   L&apos;acompte (76 €) reste acquis : il couvre le travail
                   engagé, et les fichiers sans filigrane ne sont pas livrés.
