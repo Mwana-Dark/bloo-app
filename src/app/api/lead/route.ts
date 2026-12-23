@@ -181,11 +181,10 @@ export async function POST(request: Request) {
   const from = process.env.LEAD_FROM_EMAIL;
 
   if (!to || !from) {
-    /* Sans configuration d'envoi, la demande est tout de même tracée
-       côté serveur : elle n'est pas perdue, et le prospect voit une
-       confirmation normale plutôt qu'une panne. */
-    console.error("[lead] envoi non configuré (LEAD_TO_EMAIL / LEAD_FROM_EMAIL)", lead);
-    return Response.json({ ok: true, delivered: false }, { status: 200 });
+    /* Sans configuration d'envoi, personne ne reçoit la demande : on le
+       dit au visiteur, qui voit l'adresse e-mail (23/12/2026). */
+    console.error("[lead] envoi non configuré (LEAD_TO_EMAIL / LEAD_FROM_EMAIL)");
+    return Response.json({ error: "not_configured" }, { status: 502 });
   }
 
   /* Les deux envois sont indépendants : l'échec de la confirmation ne
@@ -207,7 +206,8 @@ export async function POST(request: Request) {
   ]);
 
   if (!notification.ok) {
-    console.error("[lead] notification non délivrée", notification.error, lead);
+    console.error("[lead] notification non délivrée", notification.error);
+    return Response.json({ error: "not_delivered" }, { status: 502 });
   }
   if (!confirmation.ok) {
     console.error("[lead] confirmation non délivrée", confirmation.error, {
@@ -215,12 +215,7 @@ export async function POST(request: Request) {
     });
   }
 
-  /* Le prospect voit une confirmation dès lors que sa demande est
-     enregistrée : un incident d'envoi nous regarde, pas lui. */
-  return Response.json(
-    { ok: true, delivered: notification.ok },
-    { status: 200 },
-  );
+  return Response.json({ ok: true }, { status: 200 });
 }
 
 /* Toute autre méthode reçoit un 405 explicite plutôt qu'un silence. */

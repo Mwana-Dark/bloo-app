@@ -148,9 +148,14 @@ formulaire.onsubmit = async e => {
     const r = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tache: $('#tache').value, outils: $('#outils').value, email: $('#mail').value, accord: true, formule, suivi: avec.getAttribute('aria-checked') === 'true', site: $('#site').value, duree: Date.now() - ouvert }) });
     if (!r.ok) throw new Error(r.status);
     formulaire.classList.add('parti'); recu.textContent = 'Bien reçu. Je vous réponds avec votre plan et son prix.';
-    // Les champs disparaissent, la page raccourcit : on ramène le message au milieu de l'écran.
-    recu.focus({ preventScroll: true }); recu.scrollIntoView({ block: 'center', behavior: 'instant' });
-  } catch { recu.innerHTML = 'L’envoi n’a pas abouti. Réessayez, ou écrivez-moi à <a href="mailto:contact@getbloo.fr">contact@getbloo.fr</a>.'; }
+  } catch { 
+    // Secours : la même demande, déjà rédigée dans la messagerie du visiteur.
+    recu.innerHTML = 'L’envoi n’a pas abouti. <a>Ouvrez votre demande dans un e-mail</a>, elle est déjà rédigée : il ne reste qu’à l’envoyer à contact@getbloo.fr.';
+    const outils = $('#outils').value.trim(), texte = [$('#tache').value.trim(), outils && 'Mes outils : ' + outils, formule && 'Formule : ' + FORMULES[formule]].filter(Boolean).join('\n\n');
+    $('a', recu).href = 'mailto:contact@getbloo.fr?subject=' + encodeURIComponent('Mon plan gratuit') + '&body=' + encodeURIComponent(texte.slice(0, 1500));
+  }
+  // La page raccourcit ou le message naît sous l'écran : on le ramène au milieu.
+  recu.focus({ preventScroll: true }); recu.scrollIntoView({ block: 'center', behavior: 'instant' });
   envoyer.disabled = false; envoyer.textContent = 'Recevoir mon plan gratuit';
 };
 vu($('.enseigne'), () => $('.enseigne').classList.add('tombe'), '0px 0px -30% 0px');
