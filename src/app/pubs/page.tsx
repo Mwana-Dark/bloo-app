@@ -18,7 +18,7 @@ import { SITE_URL } from "@/lib/data";
 
 const TITLE = "Pubs vidéo et images faites avec l'IA · BLOO";
 const DESCRIPTION =
-  "Studio de pubs IA pour les marques e-commerce : vidéos 9:16 et 4:5, 3 accroches par vidéo, images publicitaires. Pub test à 290 €, puis de nouvelles créas chaque mois.";
+  "Studio de pubs IA pour les marques e-commerce : vidéos 9:16 et 4:5, 3 accroches par vidéo, images publicitaires. Pub test à 190 €, puis de nouvelles créas chaque mois.";
 const PARTAGE = "Des pubs qui arrêtent le pouce · BLOO";
 
 export const metadata: Metadata = {

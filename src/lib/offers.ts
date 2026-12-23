@@ -2,7 +2,7 @@
 /*  Offres et contenu commercial de BLOO — studio de pubs IA.         */
 /*                                                                    */
 /*  Source unique : COMMERCIAL/PUBS-IA/CONDITIONS-PUBS-IA.txt         */
-/*  (version du 30/11/2026, grille validée par Kylian le 29/11).       */
+/*  (version du 30/11/2026 ; Pub test à 190 € : grille du 15/12/2026). */
 /*  Toute modification de prix, de contenu ou de condition se fait     */
 /*  d'abord dans ce document, puis ici. Aucun délai n'est promis :     */
 /*  il est écrit dans chaque devis.                                    */
@@ -29,7 +29,7 @@ export const OFFERS: Offer[] = [
   {
     id: "pub-test",
     name: "Pub test",
-    price: 290,
+    price: 190,
     period: null,
     tagline: "Pour voir ce que l'IA donne sur votre produit, sans vous engager.",
     includes: [
@@ -103,7 +103,7 @@ export function formatPrice(amount: number): string {
 
 /** Offres reconnues par le formulaire (`?offre=`), avec leur libellé. */
 export const ENTRY_OFFERS: Record<string, string> = {
-  "pub-test": "Pub test · 290 €",
+  "pub-test": "Pub test · 190 €",
   croissance: "Croissance · 690 € / mois",
   studio: "Studio · 1 290 € / mois",
   agences: "Agences · marque blanche",

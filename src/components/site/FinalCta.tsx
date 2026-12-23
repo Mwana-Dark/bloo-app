@@ -29,7 +29,7 @@ export function FinalCta() {
               href="/demarrer?offre=pub-test"
               className="group inline-flex min-h-[60px] items-center gap-3 rounded-full bg-sun px-8 text-lg font-bold text-marine shadow-[0_16px_50px_rgba(255,210,63,0.4)] transition-transform hover:-translate-y-0.5"
             >
-              Commander ma Pub test · 290 €
+              Commander ma Pub test · 190 €
               <ArrowRightIcon size={20} weight="bold" className="transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-[48px] items-center text-base font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">

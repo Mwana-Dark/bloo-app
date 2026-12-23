@@ -28,7 +28,7 @@ export function MobileCta() {
         tabIndex={show ? 0 : -1}
         className="flex min-h-[52px] items-center justify-center rounded-full bg-sun text-base font-bold text-marine"
       >
-        Commander ma Pub test · 290 €
+        Commander ma Pub test · 190 €
       </Link>
     </div>
   );

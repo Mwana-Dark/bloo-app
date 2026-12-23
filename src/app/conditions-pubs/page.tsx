@@ -33,7 +33,7 @@ export default function ConditionsPubs() {
 
       <LegalSection title="2. Les formules">
         <ul className="flex list-disc flex-col gap-2 pl-5">
-          <li><strong className="text-ink">Pub test, 290 €</strong> : 1 vidéo de 15 s en 2 formats (9:16 et 4:5), 3 accroches, sous-titres, 2 images, 1 série de retouches.</li>
+          <li><strong className="text-ink">Pub test, 190 €</strong> : 1 vidéo de 15 s en 2 formats (9:16 et 4:5), 3 accroches, sous-titres, 2 images, 1 série de retouches.</li>
           <li><strong className="text-ink">Croissance, 690 € par mois</strong>, 3 mois minimum : 4 vidéos × 3 accroches = 12 variantes, 8 images. Droits de diffusion payante inclus. Renouvelées chaque mois d&apos;après vos pubs.</li>
           <li><strong className="text-ink">Studio, 1 290 € par mois</strong> : 8 vidéos (24 variantes), 16 images, un point mensuel sur vos résultats, priorité.</li>
           <li><strong className="text-ink">Agences en marque blanche</strong> : −25 % sur Croissance et Studio. Livrables sans signature BLOO. L&apos;agence revend au prix qu&apos;elle veut.</li>

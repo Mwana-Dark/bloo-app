@@ -83,7 +83,7 @@ export function Hero() {
               href="/demarrer?offre=pub-test"
               className="group inline-flex min-h-[58px] items-center justify-center gap-3 rounded-full bg-sun px-7 text-base font-bold text-marine shadow-[0_14px_44px_rgba(255,210,63,0.3)] transition-transform hover:-translate-y-0.5 sm:text-lg"
             >
-              Commander ma Pub test · 290 €
+              Commander ma Pub test · 190 €
               <ArrowRightIcon size={20} weight="bold" className="transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <Link

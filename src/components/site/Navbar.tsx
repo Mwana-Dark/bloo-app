@@ -27,7 +27,7 @@ export const NAV_COMMUNE = [
 export function Navbar({ pubs = false }: { pubs?: boolean }) {
   const nav = pubs ? NAV : NAV_COMMUNE;
   const action = pubs
-    ? { href: "/demarrer?offre=pub-test", court: "Pub test · 290 €", long: "Commander ma Pub test · 290 €" }
+    ? { href: "/demarrer?offre=pub-test", court: "Pub test · 190 €", long: "Commander ma Pub test · 190 €" }
     : { href: "/#plan", court: "Mon plan gratuit", long: "Recevoir mon plan gratuit" };
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);

@@ -76,7 +76,7 @@ export function Examples() {
                 href="/demarrer?offre=pub-test"
                 className="group mt-7 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-sun px-6 font-bold text-marine transition-transform hover:-translate-y-0.5"
               >
-                Tester sur mon produit · 290 €
+                Tester sur mon produit · 190 €
                 <ArrowRightIcon size={18} weight="bold" className="transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             </div>

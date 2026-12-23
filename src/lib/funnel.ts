@@ -49,8 +49,8 @@ export type NeedId = (typeof NEEDS)[number]["id"];
 /* ------------------------------------------------------------------ */
 
 export const BUDGETS = [
-  { id: "under-290", label: "Moins de 290 €", isLow: true },
-  { id: "290-700", label: "290 – 700 €", isLow: false },
+  { id: "under-190", label: "Moins de 190 €", isLow: true },
+  { id: "190-700", label: "190 – 700 €", isLow: false },
   { id: "700-1300", label: "700 – 1 300 €", isLow: false },
   { id: "1300-plus", label: "Plus de 1 300 €", isLow: false },
   { id: "unsure", label: "Je ne sais pas encore", isLow: false },
@@ -129,7 +129,7 @@ export const FUNNEL_COPY = {
   submit: "Envoyer ma demande",
   submitting: "Envoi…",
   lowBudgetNotice:
-    "Merci pour votre franchise. Notre plus petite offre, la Pub test, est à 290 € (1 vidéo, 3 accroches, 2 images). Si c'est juste au-dessus de votre budget, dites-le dans le message : on vous répondra honnêtement sur ce qui est possible.",
+    "Merci pour votre franchise. Notre plus petite offre, la Pub test, est à 190 € (1 vidéo, 3 accroches, 2 images). Si c'est juste au-dessus de votre budget, dites-le dans le message : on vous répondra honnêtement sur ce qui est possible.",
   descriptionLabel: "Votre produit, en une phrase (et le lien de votre site)",
   descriptionOptional: "Facultatif, mais ça nous aide beaucoup",
   descriptionEncouraged:
