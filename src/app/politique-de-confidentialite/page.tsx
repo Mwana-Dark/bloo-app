@@ -85,9 +85,8 @@ export default function PolitiqueDeConfidentialite() {
         </p>
         <ul className="flex list-disc flex-col gap-2 pl-5">
           <li>Vercel Inc. (États-Unis) : hébergement du site ;</li>
-          <li>Resend (États-Unis) : envoi par e-mail des demandes du formulaire et de l&apos;accusé de réception ;</li>
           <li>Hostinger (Lituanie, UE) : messagerie {LEGAL.email} ;</li>
-          <li>Google (Irlande / États-Unis) : tableur de suivi des contacts et des commandes ;</li>
+          <li>Google (Irlande / États-Unis) : envoi par e-mail des demandes du formulaire, et tableur de suivi des contacts et des commandes ;</li>
           <li>Cal.com (États-Unis) : prise de rendez-vous, seulement si vous affichez le calendrier et réservez.</li>
         </ul>
         <p>

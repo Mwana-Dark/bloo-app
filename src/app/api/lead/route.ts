@@ -22,6 +22,8 @@ import {
   escapeHtml,
   methodNotAllowed,
   rateLimited,
+  relaisConfigure,
+  relayer,
   sendEmail,
 } from "@/lib/server/envoi";
 
@@ -81,6 +83,8 @@ function confirmationHtml(firstName: string): string {
     <p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e4e8f2;color:#8c99b8;font-size:13px">BLOO</p>
   </div>`;
 }
+
+export const maxDuration = 30;
 
 export async function POST(request: Request) {
   if (!allowedOrigin(request)) {
@@ -176,6 +180,20 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
     offerRecommendation: recommendation.label,
   };
+
+  if (relaisConfigure()) {
+    const relais = await relayer({
+      sujet: `Demande pub : ${firstName}, ${labelOf(NEEDS, need)}`.slice(0, 90),
+      texte: [
+        "Nouvelle demande sur getbloo.fr/pubs",
+        projectDescription || "Aucun message laissé.",
+        `Prénom : ${firstName}\nTéléphone : ${phone || "non communiqué"}\nProfil : ${labelOf(PROFILES, profile)}\nBesoin : ${labelOf(NEEDS, need)}\nBudget : ${labelOf(BUDGETS, budget)}\nProvenance : ${source}`,
+      ].join("\n\n"),
+      email,
+    });
+    if (relais.ok) return Response.json({ ok: true });
+    console.error("[lead] relais en échec", relais.error);
+  }
 
   const to = process.env.LEAD_TO_EMAIL;
   const from = process.env.LEAD_FROM_EMAIL;

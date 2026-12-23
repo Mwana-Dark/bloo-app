@@ -5,6 +5,8 @@ import {
   escapeHtml,
   methodNotAllowed,
   rateLimited,
+  relaisConfigure,
+  relayer,
   sendEmail,
 } from "@/lib/server/envoi";
 import { MIN_FILL_MS, isValidEmail } from "@/lib/funnel";
@@ -44,6 +46,9 @@ const CONFIRMATION = `<div style="font-family:-apple-system,BlinkMacSystemFont,'
     <p style="margin:0">Kylian Haidar<br>BLOO, getbloo.fr</p>
   </div>`;
 
+/* Le relais met jusqu'à une dizaine de secondes à répondre. */
+export const maxDuration = 30;
+
 export async function POST(request: Request) {
   if (!allowedOrigin(request)) {
     return Response.json({ error: "forbidden_origin" }, { status: 403 });
@@ -81,6 +86,20 @@ export async function POST(request: Request) {
     typeof body.formule === "string" && Object.prototype.hasOwnProperty.call(FORMULES, body.formule)
       ? FORMULES[body.formule]
       : "";
+
+  if (relaisConfigure()) {
+    const relais = await relayer({
+      sujet: `Plan gratuit : ${tache.replace(/\s+/g, " ").slice(0, 60)}`,
+      texte: [
+        "Nouvelle demande de plan gratuit sur getbloo.fr",
+        tache,
+        `Outils : ${outils || "non précisés"}\nFormule : ${formule || "pas encore choisie"}\nSuivi à 99 € par mois : ${body.suivi === true ? "oui" : "non"}`,
+      ].join("\n\n"),
+      email,
+    });
+    if (relais.ok) return Response.json({ ok: true });
+    console.error("[plan] relais en échec", relais.error);
+  }
 
   const to = process.env.LEAD_TO_EMAIL;
   const from = process.env.LEAD_FROM_EMAIL;

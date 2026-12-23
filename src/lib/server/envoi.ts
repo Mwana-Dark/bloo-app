@@ -92,6 +92,32 @@ export async function sendEmail(payload: {
   }
 }
 
+/** Relais gratuit : le CRM (Google Apps Script) envoie la demande à contact@getbloo.fr.
+    PLAN_RELAIS vaut « adresse|jeton » et n'existe que dans Vercel (ce dépôt est public).
+    Le jeton ne permet que cet envoi. Posé par outils/brancher_formulaire.py. */
+export function relaisConfigure(): boolean {
+  return Boolean(process.env.PLAN_RELAIS?.includes("|"));
+}
+
+export async function relayer(demande: { sujet: string; texte: string; email: string }): Promise<SendResult> {
+  const [adresse, jeton] = (process.env.PLAN_RELAIS ?? "").trim().split("|");
+  if (!adresse || !jeton) return { ok: false, error: "PLAN_RELAIS absent ou incomplet" };
+
+  try {
+    /* Google répond par une redirection vers le résultat : fetch la suit. */
+    const res = await fetch(adresse, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "site_demande", token: jeton, ...demande }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    const reponse = (await res.json().catch(() => null)) as { ok?: boolean; erreur?: string } | null;
+    return reponse?.ok === true ? { ok: true } : { ok: false, error: `relais ${res.status} ${reponse?.erreur ?? "réponse illisible"}` };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : "échec réseau" };
+  }
+}
+
 export function methodNotAllowed() {
   return Response.json(
     { error: "method_not_allowed" },
