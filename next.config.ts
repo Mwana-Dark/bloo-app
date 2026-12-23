@@ -44,7 +44,17 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
         ],
       },
+      { source: "/accueil/medias/:fichier*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
     ];
+  },
+
+  /* L'accueil (automatisation) est une page HTML autonome, avec sa 3D :
+     public/accueil/, sources dans accueil/. Les pubs vivent sur /pubs. */
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/accueil/index.html" }], afterFiles: [], fallback: [] };
+  },
+  async redirects() {
+    return [{ source: "/accueil", destination: "/", permanent: true }];
   },
 
   images: {

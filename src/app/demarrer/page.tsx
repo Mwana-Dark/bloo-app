@@ -34,9 +34,9 @@ export default async function DemarrerPage(props: DemarrerProps) {
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <Link
-          href="/"
+          href="/pubs"
           className="inline-flex items-center gap-3"
-          aria-label="BLOO, retour à l'accueil"
+          aria-label="BLOO, retour aux pubs"
         >
           <Image
             src="/brand-v2/logo-white.png"

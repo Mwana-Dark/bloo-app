@@ -15,7 +15,7 @@ const A = "text-ink underline underline-offset-4";
 export default function CGU() {
   const domain = SITE_URL.replace("https://", "");
   return (
-    <LegalLayout title="Conditions générales d'utilisation" updated="6 décembre 2026">
+    <LegalLayout title="Conditions générales d'utilisation" updated="23 décembre 2026">
       <LegalSection title="1. Objet">
         <p>
           Ces conditions encadrent l&apos;utilisation du site {domain}, édité
@@ -47,6 +47,10 @@ export default function CGU() {
       </LegalSection>
 
       <LegalSection title="4. Exemples présentés">
+        <p>
+          Les démonstrations d&apos;automatisation montrent des systèmes
+          construits par BLOO, pour des entreprises inventées.
+        </p>
         <p>
           Les pubs montrées sur le site sont des exemples réalisés par BLOO
           avec l&apos;IA, sur des produits et des marques inventés. Toute

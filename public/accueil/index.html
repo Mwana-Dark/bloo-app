@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLOO, automatisation pour les petites entreprises</title>
+<meta name="description" content="Réservations, factures, relances, réponses aux clients : si c'est répétitif, je l'automatise. Prix fixe, dès 190 €.">
+<link rel="canonical" href="https://getbloo.fr/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="BLOO"><meta property="og:url" content="https://getbloo.fr/">
+<meta property="og:title" content="Si c’est répétitif, je l’automatise."><meta property="og:description" content="Réservations, factures, relances, réponses aux clients. Prix fixe, dès 190 €.">
+<meta property="og:image" content="https://getbloo.fr/accueil/medias/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BLOO : si c’est répétitif, je l’automatise.">
+<meta name="twitter:card" content="summary_large_image"><meta name="format-detection" content="telephone=no">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "Automatisation des tâches répétitives", "provider": {"@type": "Organization", "name": "BLOO", "url": "https://getbloo.fr", "email": "contact@getbloo.fr"}, "areaServed": "FR", "offers": [{"@type": "Offer", "name": "Une tâche", "price": 190, "priceCurrency": "EUR", "url": "https://getbloo.fr/#prix"}, {"@type": "Offer", "name": "Trois tâches reliées", "price": 490, "priceCurrency": "EUR", "url": "https://getbloo.fr/#prix"}, {"@type": "Offer", "name": "Un système complet", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 990, "priceCurrency": "EUR"}, "url": "https://getbloo.fr/#prix"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Et si l’IA répond une bêtise ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle peut se tromper. C’est pour ça qu’elle ne répond qu’à partir de vos tarifs, de vos règles et de votre agenda, et qu’elle vous passe le message quand elle doute. Au début, rien ne part sans votre relecture."}}, {"@type": "Question", "name": "Je n’y connais rien, c’est un problème ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Vous continuez avec votre boîte mail et vos outils habituels. Une courte vidéo vous montre où regarder et comment tout mettre en pause."}}, {"@type": "Question", "name": "Mes clients sauront-ils que c’est une IA ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Quand l’agent leur répond seul, il le dit dès le premier message."}}, {"@type": "Question", "name": "Avec quels outils ça marche ?", "acceptedAnswer": {"@type": "Answer", "text": "Gmail, Outlook, Google Sheets, Shopify, WooCommerce et beaucoup d’autres. J’utilise n8n, un outil qui relie vos logiciels entre eux. Donnez-moi les vôtres, je vous réponds avant toute commande."}}, {"@type": "Question", "name": "Où vont les données de mes clients ?", "acceptedAnswer": {"@type": "Answer", "text": "Tout tourne sur vos comptes et vous pouvez retirer mon accès à tout moment. Si une IA lit vos messages, je vous dis laquelle, et ce qu’elle reçoit, avant de commencer."}}, {"@type": "Question", "name": "Combien de temps ça prend ?", "acceptedAnswer": {"@type": "Answer", "text": "Ça dépend de la tâche. La date est écrite avec le prix, avant que vous ne commandiez."}}]}]</script>
+<link rel="icon" href="/accueil/medias/icon.png"><link rel="apple-touch-icon" href="/apple-icon.png">
+<meta name="theme-color" content="#33499F">
+<link rel="preload" href="/accueil/medias/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/accueil/medias/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/accueil/medias/accueil-telephone.webp" as="image" media="(max-aspect-ratio:1/1)">
+<link rel="preload" href="/accueil/medias/accueil-bureau.webp" as="image" media="not all and (max-aspect-ratio:1/1)">
+<style>
+@font-face{font-family:Titre;src:url(/accueil/medias/funnel-display.woff2) format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Texte;src:url(/accueil/medias/funnel-sans.woff2) format('woff2');font-weight:300 800;font-display:swap}
+/* Une seule couleur vive, le miel : elle veut dire « c'est fait » ou « c'est ici qu'on clique ». */
+:root{--encre:#141D49;--nuit:#18235C;--bleu:#2F48A8;--jour:#33499F;--miel:#F2C35B;--ciel:#E2E8F6;--brume:#F3F5FB;--trait:#D3DBEF;--gris:#535E8A;--bord:clamp(20px,5vw,88px);
+--perle:radial-gradient(circle at 34% 28%,#fff 0 12%,#e8edfb 46%,#a9b7e2);--or:radial-gradient(circle at 34% 28%,#fff6da 0 7%,#f6cf74 34%,#d99e2b);--ombre:0 1px 2px rgba(20,29,73,.05),0 24px 48px -28px rgba(20,29,73,.28)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.6 Texte,system-ui,sans-serif;color:var(--encre);background:var(--jour);overflow-x:clip}
+h1,h2,h3{font-family:Titre,system-ui,sans-serif;font-weight:560;letter-spacing:-.034em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.35rem,5vw,4.6rem)}h3{font-weight:600;letter-spacing:-.025em}
+/* Le point final des titres est une bille. */
+.pt{display:inline-block;position:relative;width:.24em;color:transparent;font-style:normal;white-space:nowrap}
+.pt::after{content:"";position:absolute;left:.05em;bottom:.2em;width:.19em;height:.19em;border-radius:50%;background:var(--or);animation:pose .9s both paused}
+.pt.perle::after{background:radial-gradient(circle at 34% 28%,#fff 0 8%,#c9d4f3 40%,#7488c9);box-shadow:0 .02em .05em rgba(20,29,73,.3)}
+.vu .pt::after,h1 .pt::after{animation-play-state:running}
+@keyframes pose{0%{transform:translateY(-1.1em);opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.6)}15%{opacity:1}50%{transform:none;animation-timing-function:cubic-bezier(.1,.5,.5,1)}66%{transform:translateY(-.24em);animation-timing-function:cubic-bezier(.5,0,.9,.6)}80%{transform:none;animation-timing-function:cubic-bezier(.1,.5,.5,1)}89%{transform:translateY(-.06em);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:none;opacity:1}}
+p,li,dd{text-wrap:pretty}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+:is(.accueil,.phare,#plan>div,footer) :focus-visible{outline-color:#fff}
+.saut{position:absolute;left:-999px}.saut:focus{left:16px;top:16px;z-index:30;background:#fff;padding:12px 18px;border-radius:10px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 28px;border:0;border-radius:99px;background:var(--miel);color:var(--encre);font-weight:650;letter-spacing:-.01em;text-decoration:none;text-align:center;line-height:1.15;transition:transform .2s cubic-bezier(.3,1.6,.6,1),background .2s}
+.bouton:hover{transform:scale(1.035)}.bouton:active{transform:scale(.97)}
+.bouton.bleu{background:var(--bleu);color:#fff}.bouton.bleu:hover{background:#263C93}
+
+/* Barre */
+header{position:fixed;z-index:20;top:16px;left:50%;translate:-50%;display:flex;align-items:center;gap:30px;width:min(1000px,calc(100% - 28px));padding:8px 8px 8px 24px;border-radius:99px;background:#fff;box-shadow:0 1px 0 rgba(20,29,73,.06),0 14px 34px -18px rgba(20,29,73,.5)}
+header img{height:34px;width:auto;display:block}
+header nav{display:flex;gap:26px;margin-left:auto;font-size:1rem;font-weight:500}
+header nav a{text-decoration:none;padding:10px 0}header nav a:hover{color:var(--bleu)}
+header .bouton{min-height:46px;padding:6px 22px;font-size:1rem}
+
+/* Machine */
+#scene{position:relative}
+.vue{position:fixed;inset:0;overflow:hidden;height:100vh;height:100lvh;z-index:0;background:var(--jour) url(/accueil/medias/accueil-bureau.webp) center/auto 100% no-repeat}
+#toile{width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}
+.prete #toile{opacity:1}
+.sans3d .vue{background:linear-gradient(160deg,var(--jour) 40%,var(--nuit))}
+.bulle{position:absolute;z-index:1;left:0;top:0;white-space:nowrap;padding:9px 16px;border-radius:18px 18px 18px 5px;background:#fff;color:var(--encre);font-size:1rem;font-weight:600;letter-spacing:-.015em;box-shadow:0 12px 26px -10px rgba(6,14,70,.6);opacity:0;transition:opacity .3s,background .25s;pointer-events:none}
+.bulle.fait{background:var(--miel);border-radius:18px 18px 5px 18px}
+.accueil{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px var(--bord) 60px;color:#fff;pointer-events:none}
+.accueil>div{width:min(53%,780px)}.accueil a{pointer-events:auto}
+h1{font-size:clamp(2.9rem,6.5vw,6.4rem);line-height:.98;letter-spacing:-.04em}
+h1 span{white-space:nowrap}
+.accueil p{font-size:clamp(1.1rem,1.5vw,1.35rem);max-width:29em;margin:28px 0 32px}
+.gestes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.gestes a:not(.bouton){font-weight:600;text-underline-offset:5px;padding:12px 0}
+.accueil small{display:block;margin-top:22px;font-size:1rem;font-weight:500}
+#recit{position:relative;z-index:1;height:680vh;color:#fff;transition:color .4s;pointer-events:none}
+.matin #recit{color:var(--encre)}
+.cadre{position:sticky;top:0;height:100vh;height:100svh}
+.etape{position:absolute;left:var(--bord);top:50%;width:min(44%,600px);transform:translateY(calc(-50% + 40px));opacity:0;visibility:hidden;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.etape.la{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:.12s,.12s,0s}
+.etape h2{font-size:clamp(2.2rem,4.4vw,4.2rem)}
+.etape p{font-size:clamp(1.08rem,1.4vw,1.28rem);margin-top:22px;max-width:27em}
+.etape q{display:block;quotes:none;margin-top:26px;padding:18px 22px;border-radius:24px 24px 24px 6px;background:#fff;color:var(--encre);font-weight:500;max-width:27em}
+.etape q.rep{background:var(--miel);border-radius:24px 24px 6px 24px}
+
+/* Pages pleines */
+main>section{position:relative;z-index:2;padding:clamp(88px,10.5vw,160px) var(--bord)}
+.suite{border-radius:44px 44px 0 0;margin-top:-44px}
+.tete{max-width:16em}.tete+p,.sous{font-size:clamp(1.12rem,1.5vw,1.35rem);max-width:33em;margin-top:24px}
+
+/* Bocal */
+#bocal-s{background:var(--brume)}
+.labo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,2.8vw,40px) clamp(32px,5.5vw,92px);align-items:center}.dit{grid-area:1/1}.coche{grid-area:2/1}.pese{grid-area:1/2/3/3}
+#metiers{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:20px}
+#metiers button{border:0;background:none;padding:10px 0;font-weight:600;font-size:1.12rem;letter-spacing:-.01em;color:var(--gris);border-bottom:3px solid transparent}
+#metiers button[aria-pressed=true]{color:var(--encre);border-color:var(--encre)}
+#metiers b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:4px;border-radius:99px;background:var(--miel);color:var(--encre);font-size:.88rem}
+#taches{display:grid;gap:8px}
+#taches label{display:block;cursor:pointer}
+#taches input{position:absolute;opacity:0}
+#taches span{display:flex;align-items:center;gap:16px;min-height:58px;padding:12px 20px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--trait);font-weight:500;font-size:clamp(1.05rem,1.3vw,1.18rem);line-height:1.25;transition:background .2s,box-shadow .2s}
+#taches span::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--brume);box-shadow:inset 0 0 0 1.5px #a3aed0;transition:.25s cubic-bezier(.3,1.6,.6,1)}
+#taches span:hover{box-shadow:inset 0 0 0 1px #9fadd6}
+#taches input:checked+span{background:#FFF8E6;box-shadow:inset 0 0 0 1.5px #E3B347}
+#taches input:checked+span::before{background:var(--or);box-shadow:0 4px 8px -3px rgba(150,100,10,.6);transform:scale(1.08)}
+#taches input:focus-visible+span{outline:3px solid var(--bleu);outline-offset:3px}
+.pese{display:grid;justify-items:center;text-align:center;background:var(--ciel);border-radius:36px;padding:clamp(24px,3vw,44px)}
+#bocal{width:min(100%,320px);aspect-ratio:420/460;display:block}
+#px{font-family:Titre;font-size:clamp(3rem,5.4vw,4.9rem);font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:20px}
+#pq{min-height:3.2em;margin:10px 0 18px;max-width:22em}
+
+/* Démos */
+#demos{background:#fff}
+.demo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4.4vw,72px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.demo.inv{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}.demo.inv .ecran{order:2}
+.ecran{position:relative;border-radius:28px;box-shadow:0 40px 70px -44px rgba(20,29,73,.6);overflow:hidden;background:var(--encre);aspect-ratio:16/9}
+.ecran video{width:100%;height:100%;object-fit:cover;display:block}
+.ecran button{position:absolute;inset:0;border:0;background:none;display:grid;place-items:center}
+.ecran button i{width:clamp(76px,8vw,116px);aspect-ratio:1;border-radius:50%;background:var(--or);display:grid;place-items:center;box-shadow:0 22px 44px -14px rgba(6,14,70,.75);transition:transform .3s cubic-bezier(.3,1.6,.6,1)}
+.ecran button i::after{content:"";border-left:clamp(20px,2.3vw,32px) solid var(--encre);border-block:clamp(13px,1.5vw,21px) solid transparent;margin-left:12%}
+.ecran button:hover i{transform:scale(1.1)}.ecran button:focus-visible{outline-offset:-6px;outline-color:#fff}
+.joue .ecran button{display:none}
+.demo h3{font-size:clamp(1.75rem,2.7vw,2.5rem);line-height:1.08}.demo p{margin-top:16px}
+
+/* Prix */
+#prix{background:var(--ciel)}
+.calcul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4.5vw,76px);align-items:center;margin-top:18px;padding:clamp(24px,2.8vw,42px);border-radius:30px;background:#fff;box-shadow:var(--ombre)}.calcul h3{grid-column:1/-1;font-size:clamp(1.5rem,2.2vw,2.1rem)}
+.calcul label{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;font-weight:500}.calcul label+label{margin-top:22px}
+.calcul output{font-family:Titre;font-weight:600;font-size:1.5rem;letter-spacing:-.02em}
+.calcul input{grid-column:1/3;-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab;margin:0}
+.calcul input::-webkit-slider-runnable-track{height:16px;border-radius:99px;background:linear-gradient(90deg,var(--bleu) var(--v,40%),var(--ciel) var(--v,40%));box-shadow:inset 0 2px 4px rgba(20,29,73,.18)}
+.calcul input::-moz-range-track{height:16px;border-radius:99px;background:linear-gradient(90deg,var(--bleu) var(--v,40%),var(--ciel) var(--v,40%))}
+.calcul input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-10px;border-radius:50%;background:var(--or);box-shadow:0 8px 14px -5px rgba(20,29,73,.6)}
+.calcul input::-moz-range-thumb{width:36px;height:36px;border:0;border-radius:50%;background:var(--or);box-shadow:0 8px 14px -5px rgba(20,29,73,.6)}
+.verdict p:first-child{font-family:Titre;font-weight:560;font-size:clamp(1.7rem,2.9vw,2.7rem);line-height:1.12;letter-spacing:-.03em}
+.verdict small{display:block;margin-top:14px;font-size:1rem;color:var(--gris)}
+
+.offres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-top:clamp(36px,3.6vw,54px)}
+.offre{display:flex;flex-direction:column;background:#fff;border-radius:30px;box-shadow:var(--ombre);overflow:hidden}
+.vitrine{position:relative;background:var(--brume);border-bottom:1px solid var(--trait)}
+.vitrine svg{display:block;width:100%;height:auto}
+.vitrine text{font:600 14.5px Texte,system-ui,sans-serif;fill:var(--encre)}
+.vitrine .rail{fill:none;stroke-linecap:round}
+.vitrine .roule{offset-rotate:0deg}
+.r1{animation:roule 3.4s cubic-bezier(.45,.05,.6,1) both paused}.r2{animation:roule 5s cubic-bezier(.4,.1,.6,1) both paused}
+.dore{opacity:0}.r1.dore{animation-name:roule,dore1}.r2.dore{animation-name:roule,dore2}
+.dit1,.dit2{opacity:0;transform:translateY(14px);transition:.5s cubic-bezier(.2,.9,.2,1) .3s}.dit2{transition-delay:1.3s}.vu .dit1,.vu .dit2{opacity:1;transform:none}
+.vu .roule{animation-play-state:running}
+@keyframes roule{from{offset-distance:3%}to{offset-distance:var(--fin,86%)}}
+@keyframes dore1{0%,45%{opacity:0}47%,100%{opacity:1}}@keyframes dore2{0%,24%{opacity:0}26%,100%{opacity:1}}
+.dedans{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2vw,32px)}
+.offre h3{font-size:clamp(1.5rem,1.9vw,1.85rem)}
+.offre h3+p{min-height:4.35em;margin-top:8px;color:var(--gris);line-height:1.45}
+.montant{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin-top:22px;font-family:Titre;font-weight:600;font-size:clamp(3.6rem,5.2vw,5rem);letter-spacing:-.05em;line-height:1}
+.montant small{font-family:Texte;font-weight:500;font-size:1.05rem;letter-spacing:0;color:var(--gris)}
+.eco{align-self:start;margin-top:12px;padding:5px 13px;border-radius:99px;background:var(--miel);color:var(--encre);font-weight:600;font-size:1rem}
+.plus99{display:none;font-weight:600;margin-top:8px}.avec99 .plus99{display:block}
+.regle{display:grid;gap:0;margin:20px 0 0;font-size:1.03rem}
+.regle div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--trait)}.regle dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.offre .bouton{width:100%;margin-top:14px}
+.offre .rien{font-size:1rem;text-align:center;color:var(--gris);margin-top:10px;line-height:1.4}
+.offre ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:11px}
+.offre li{padding-left:32px;position:relative;line-height:1.42}
+.offre li::before{content:"";position:absolute;left:0;top:.12em;width:20px;height:20px;border-radius:50%;background:var(--ciel)}
+.offre li::after{content:"";position:absolute;left:7px;top:.36em;width:5px;height:9px;border:solid var(--bleu);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.amorti{margin-top:auto;padding-top:22px;font-weight:550;line-height:1.42}
+.offre:not(.phare){margin-block:26px}
+.offre.phare{background:var(--nuit);color:#fff;box-shadow:0 40px 70px -36px rgba(20,29,73,.75)}
+.phare .vitrine{background:#202D70;border-color:#2F3D85}
+.phare :is(h3+p,.montant small,.rien){color:#C3CDF0}.phare .regle div{border-color:#36458F}
+.phare li::before{background:#2F3E8B}.phare li::after{border-color:var(--miel)}
+.phare .dedans{padding-block:clamp(26px,2.5vw,40px)}
+
+.suivi{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:22px clamp(28px,5vw,80px);align-items:center;margin-top:18px;padding:clamp(24px,2.8vw,42px);border-radius:30px;background:#fff;box-shadow:var(--ombre)}
+.suivi h3{font-size:clamp(1.5rem,2.2vw,2.1rem)}.suivi h3+p{margin-top:10px;max-width:38em}
+.suivi ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:550}
+.suivi li{padding-left:22px;position:relative}.suivi li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--or)}
+.suivi .prix99{display:grid;gap:14px;justify-items:start;padding-left:clamp(0px,3.4vw,54px);border-left:1px solid var(--trait)}
+.suivi .montant{margin:0;font-size:clamp(3rem,4.2vw,4rem);flex-wrap:nowrap}
+.inter{display:flex;align-items:center;gap:14px;border:0;background:none;padding:6px 0;font-weight:600;text-align:left}
+.inter i{flex:none;position:relative;width:70px;height:40px;border-radius:99px;background:#C6D0EA;box-shadow:inset 0 2px 5px rgba(20,29,73,.22);transition:background .25s}
+.inter i::after{content:"";position:absolute;left:4px;top:4px;width:32px;height:32px;border-radius:50%;background:var(--perle);box-shadow:0 4px 8px -2px rgba(20,29,73,.5);transition:transform .35s cubic-bezier(.3,1.4,.6,1)}
+.inter[aria-checked=true] i{background:var(--bleu)}.inter[aria-checked=true] i::after{transform:translateX(30px);background:var(--or)}
+.toujours{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(32px,6vw,100px);margin-top:clamp(40px,4.6vw,68px)}
+.toujours h3{font-size:1.4rem;margin-bottom:10px}.toujours p{color:var(--gris)}
+
+/* Entre vos mains : quatre billes roulent ensemble, une s'arrête à chaque décision */
+#vous{background:#fff}
+.garde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(36px,6vw,110px);align-items:start}
+.colle{position:sticky;top:clamp(110px,20vh,210px)}.colle p{margin-top:22px;max-width:25em;font-size:clamp(1.08rem,1.3vw,1.22rem)}
+.mains{position:relative;--large:172px;display:grid;gap:clamp(20px,2.4vw,34px);margin:0}
+.mains>svg{position:absolute;left:0;top:0;width:var(--large);height:100%;overflow:visible;pointer-events:none}
+.mains>div{margin-left:var(--large);padding:clamp(20px,2vw,30px);border-radius:26px;background:var(--brume);box-shadow:inset 0 0 0 1px transparent;color:var(--gris);transition:background .45s,box-shadow .45s,color .45s,transform .6s cubic-bezier(.2,.9,.2,1);transform:translateX(18px)}
+.mains>div.la{background:#fff;color:var(--encre);box-shadow:inset 0 0 0 1px var(--trait),var(--ombre);transform:none}
+.mains h3{font-family:Titre;font-weight:600;font-size:clamp(1.4rem,1.9vw,1.75rem);letter-spacing:-.025em;line-height:1.15}
+.mains h3+div{margin:8px 0 0}
+.mains q{display:block;quotes:none;margin-top:16px;padding:12px 17px;border-radius:18px 18px 18px 5px;background:var(--ciel);font-weight:500;line-height:1.4;color:var(--encre)}
+.choisir{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.choisir button:not(.inter){min-height:46px;padding:6px 24px;border-radius:99px;border:1.5px solid #9BA9D3;background:#fff;color:var(--encre);font-weight:600;transition:background .2s,border-color .2s}
+.choisir button:not(.inter):hover{border-color:var(--encre)}.choisir button[aria-pressed=true]{background:var(--miel)!important;border-color:var(--miel)!important}
+.choisir [role=status]{flex-basis:100%;font-weight:550}.choisir [role=status]:empty{display:none}
+.moi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px clamp(36px,6vw,110px);background:var(--ciel);border-radius:36px;padding:clamp(28px,4.4vw,72px);margin-top:clamp(64px,8vw,120px)}
+.moi h3{font-size:clamp(1.9rem,3.2vw,3rem);font-weight:560;line-height:1.05}.moi p+p{margin-top:16px}
+.faq{margin-top:clamp(84px,10vw,150px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,110px);align-items:start}
+.faq h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+details{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-family:Titre;font-weight:600;font-size:1.3rem;letter-spacing:-.02em;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--perle);box-shadow:0 3px 6px -2px rgba(20,29,73,.4);transition:.25s}
+details[open] summary::after{background:var(--or);transform:translateY(5px) scale(1.12)}
+details p{padding:0 44px 24px 0;color:var(--gris)}
+
+/* Plan et enseigne */
+#plan{background:var(--nuit);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start}
+#plan ol{margin:34px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:16px}
+#plan li{counter-increment:n;display:flex;gap:16px;align-items:center}
+#plan li::before{content:counter(n);flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--or);color:var(--encre);font-family:Titre;font-weight:650;font-size:1.15rem}
+form{background:#fff;color:var(--encre);border-radius:32px;padding:clamp(22px,2.8vw,42px);display:grid;gap:20px}
+form label{display:block;font-weight:650}
+form textarea,form input:not([type=checkbox]){display:block;width:100%;margin-top:8px;padding:15px 18px;border:1.5px solid #A9B5D9;border-radius:14px;background:#fff;font-weight:400;min-height:56px}
+form textarea{min-height:172px;resize:vertical}
+#choix{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:#FFF5DC;font-weight:550;line-height:1.35}#choix[hidden]{display:none}#choix button{border:0;background:none;padding:8px 0;text-decoration:underline;text-underline-offset:4px;font-weight:550}
+form ::placeholder{color:#6B759C;opacity:1}
+form :is(textarea,input):focus{border-color:var(--bleu);outline:3px solid rgba(47,72,168,.22);outline-offset:0}
+form [aria-invalid=true]{border-color:#c22a1b!important}
+.accord{display:grid!important;grid-template-columns:26px 1fr;gap:12px;font-weight:400!important;font-size:1rem;line-height:1.45}.accord input{width:24px;height:24px;accent-color:var(--bleu)}.accord .erreur{grid-column:2}
+.erreur{color:#a92113;font-size:1rem;font-weight:500;margin-top:6px;display:block}.erreur[hidden]{display:none}
+#recu:empty{display:none}.piege{position:absolute!important;left:-9999px}form .bouton:disabled{opacity:.6}form.parti>:not(#recu){display:none!important}
+footer{position:relative;z-index:2;background:var(--nuit);color:#fff;padding:clamp(90px,10vw,160px) var(--bord) 34px;overflow:hidden}
+.enseigne{display:block;width:100%;overflow:visible}
+.enseigne .l{fill:none;stroke:#fff;stroke-width:34;stroke-linecap:round}
+.enseigne .b{transform:translateY(-420px);opacity:0}
+.enseigne.tombe .b{opacity:1;animation:tombe 1.5s forwards}
+.enseigne .t{opacity:0}.enseigne.tombe .t{opacity:1;transition:opacity .3s 1.5s}
+@keyframes tombe{0%{transform:translateY(-420px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}45%{transform:none;animation-timing-function:cubic-bezier(.1,.5,.5,1)}62%{transform:translateY(-70px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}78%{transform:none;animation-timing-function:cubic-bezier(.1,.5,.5,1)}88%{transform:translateY(-16px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:none}}
+.bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;margin-top:44px;font-size:1rem}.bas nav{display:flex;flex-wrap:wrap;gap:6px 24px}.bas a{padding:8px 0;display:inline-block;text-underline-offset:4px}
+
+@media(max-width:1139px){.offres{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto;gap:22px}.offre:not(.phare){margin-block:0}.offre h3+p{min-height:0}}
+@media(max-width:999px){
+ .labo,.demo,.demo.inv,.garde,.faq,#plan{grid-template-columns:minmax(0,1fr)}.demo.inv .ecran{order:0}
+ .calcul,.moi{grid-template-columns:minmax(0,1fr)}.colle{position:static}
+ .suivi{grid-template-columns:minmax(0,1fr)}.suivi .prix99{padding:20px 0 0;border-left:0;border-top:1px solid var(--trait)}
+ .toujours{grid-template-columns:1fr}
+ .tete{max-width:none}
+}
+@media(max-width:999px){
+ .labo{gap:20px}.dit,.coche,.pese{grid-area:auto}
+ .pese{position:sticky;top:82px;z-index:2;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;justify-items:start;text-align:left;align-items:center;background:var(--ciel);border-radius:24px;box-shadow:var(--ombre);padding:12px 16px 14px;order:1}.coche{order:2}
+ #bocal{width:92px;grid-row:1/3}#px{font-size:2.3rem;margin:0}#pq{font-size:1rem;line-height:1.3;min-height:2.6em;margin:4px 0 0}#versform{min-height:46px;padding:6px 20px;font-size:1rem;width:auto}
+ main>section{padding-top:108px}
+}
+@media(max-width:800px){header nav a{display:none}header nav{display:none}header .bouton{margin-left:auto}}
+@media(max-aspect-ratio:1/1){
+ .vue{background-image:url(/accueil/medias/accueil-telephone.webp);background-size:100% auto}
+ #recit{height:600vh}.accueil small span{display:none}
+ .gestes a:not(.bouton){display:none}
+ .accueil{align-items:flex-start;padding-top:100px}.accueil>div{width:100%}
+ h1{font-size:clamp(2.7rem,12.6vw,6rem)}
+ .accueil p{margin:16px 0 18px}.accueil small{margin-top:12px}
+ .bulle{font-size:.9rem;padding:7px 12px}
+ .etape{top:92px;width:auto;right:var(--bord);transform:translateY(30px)}.etape.la{transform:none}
+ .etape h2{font-size:clamp(2rem,8.6vw,4rem)}.etape p{margin-top:12px;font-size:1.05rem;line-height:1.45}.etape q{margin-top:14px;padding:13px 17px;font-size:1rem;line-height:1.4}
+}
+@media(max-width:640px){header{padding-left:18px}header img{height:29px}.mains{--large:74px}.mains>div{transform:none}.suite{border-radius:32px 32px 0 0}.gestes .bouton{width:100%}.gestes{gap:4px}form .bouton{width:100%}}
+@media(max-aspect-ratio:1/1) and (max-height:720px){.accueil{padding-top:82px}h1{font-size:2.5rem}.accueil p{font-size:1rem;line-height:1.45;margin:12px 0}.bouton{min-height:52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}.enseigne .b{transform:none!important;opacity:1}.pt::after{animation:none!important}.vitrine .roule{offset-distance:86%;opacity:0}.vitrine .dore{opacity:1}}
+</style>
+</head>
+<body>
+<a class="saut" href="#bocal-s">Aller au contenu</a>
+<header>
+ <a href="#scene" aria-label="BLOO, haut de page"><img src="/accueil/medias/logo.webp" alt="BLOO" width="87" height="34"></a>
+ <nav aria-label="Principal"><a href="#bocal-s">Vos tâches</a><a href="#demos">Démos</a><a href="#prix">Prix</a><a href="#questions">Questions</a></nav>
+ <a class="bouton bleu" href="#plan">Mon plan gratuit</a>
+</header>
+
+<div class="vue" aria-hidden="true"><canvas id="toile"></canvas><span class="bulle"></span><span class="bulle"></span><span class="bulle"></span><span class="bulle"></span><span class="bulle"></span></div>
+
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="gPerle" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#EEF2FC"/><stop offset="1" stop-color="#93A3D6"/></radialGradient>
+ <radialGradient id="gOr" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#FFF6DA"/><stop offset=".36" stop-color="#F5CC6C"/><stop offset="1" stop-color="#CF9222"/></radialGradient>
+</defs></svg>
+<div id="scene">
+ <div class="accueil"><div>
+  <h1>Si c’est répétitif, <span>je l’automatise<i class="pt">.</i></span></h1>
+  <p>Les mêmes questions, les mêmes factures, les mêmes relances. Je construis le système qui s’en charge, avec vos outils. Vous gardez les décisions.</p>
+  <div class="gestes"><a class="bouton" href="#plan">Recevoir mon plan gratuit</a><a href="#prix">Voir les prix</a></div>
+  <small>Prix fixe, dès 190 €. <span>Sans abonnement obligatoire.</span></small>
+ </div></div>
+ <div id="recit" aria-label="Exemple : un restaurant, un samedi soir"><div class="cadre">
+  <div class="etape la"><h2>21 h 42, la salle est pleine.</h2><q>« Bonsoir, une table pour 6 samedi vers 20 h ? L’un de nous est allergique aux noix. »</q><p>Personne n’a une main libre pour répondre. Le client, lui, écrit déjà au restaurant d’à côté.</p></div>
+  <div class="etape"><h2>Le message est compris.</h2><p>Six personnes, samedi, 20 h. Et une allergie, mise de côté tout de suite.</p></div>
+  <div class="etape"><h2>Le planning est vérifié.</h2><p>20 h est complet. Il reste une table à 20 h 15, on la propose.</p></div>
+  <div class="etape"><h2>La réponse part.</h2><q class="rep">« Bonsoir, je suis l’assistant IA du restaurant. J’ai une table pour 6 samedi à 20 h 15. Pour l’allergie, le chef vous répond demain matin. »</q><p>La table est notée au planning. En cuisine, personne n’a levé les yeux.</p></div>
+  <div class="etape"><h2>Le lendemain, il vous reste une décision.</h2><p>L’allergie. Parce que ça, une machine n’a pas à en décider. Tout le reste est fait.</p></div>
+ </div></div>
+</div>
+
+<section id="bocal-s" class="suite">
+ <div class="labo">
+  <div class="dit"><h2>Que ne voulez-vous plus jamais refaire ?</h2><p class="sous">Cochez, le prix tombe tout de suite.</p></div>
+  <div class="coche"><div id="metiers" role="group" aria-label="Votre métier"></div><div id="taches" role="group" aria-label="Tâches à automatiser"></div></div>
+  <div class="pese"><canvas id="bocal" role="img" aria-label="Un bocal qui se remplit d’une bille par tâche cochée"></canvas>
+   <div aria-live="polite"><p id="px"></p><p id="pq"></p></div><button class="bouton bleu" type="button" id="versform"></button></div>
+ </div>
+</section>
+
+<section id="demos">
+ <h2 class="tete">Regardez-les travailler<i class="pt">.</i></h2>
+ <p>Deux systèmes que j’ai construits, puis filmés en marche. Les entreprises sont inventées, le travail à l’écran est réel.</p>
+ <div class="demo"><div class="ecran"><video src="/accueil/medias/gig2.mp4" poster="/accueil/medias/gig2.webp" preload="none" playsinline></video><button type="button" aria-label="Lire la démo de l’agent qui répond aux clients"><i></i></button></div>
+  <div><h3>Un client écrit le soir, il a sa réponse le soir.</h3><p>L’agent lit le message, vérifie les tarifs et l’agenda, puis répond. Une urgence ? Il prévient le patron.</p></div></div>
+ <div class="demo inv"><div class="ecran"><video src="/accueil/medias/gig1.mp4" poster="/accueil/medias/gig1.webp" preload="none" playsinline></video><button type="button" aria-label="Lire la démo de la boutique en ligne"><i></i></button></div>
+  <div><h3>Une commande arrive, tout suit.</h3><p>La facture, l’e-mail au client, le tableau et le stock. Sans rien recopier.</p></div></div>
+</section>
+
+<section id="prix">
+ <h2 class="tete">Payé une fois. Utile tous les jours<i class="pt">.</i></h2>
+ <p>Un prix fixe, écrit noir sur blanc avant de commencer.</p>
+ <div class="offres">
+  <article class="offre " data-offre="une" data-prix="190"><div class="vitrine"><svg viewBox="0 0 360 180" role="img" aria-label="Un devis sans réponse entre dans la machine, la relance part"><path class="rail" d="M-30 66C90 66 120 112 200 112S330 128 400 128" stroke="#C5D0EC" stroke-width="30"/><path class="rail" d="M-30 66C90 66 120 112 200 112S330 128 400 128" stroke="#DFE6F7" stroke-width="24"/><path class="rail" d="M-30 66C90 66 120 112 200 112S330 128 400 128" stroke="#fff" stroke-width="3" opacity=".7" transform="translate(0 -7)"/><circle class="roule r1" r="12" fill="url(#gPerle)" style="offset-path:path('M-30 66C90 66 120 112 200 112S330 128 400 128')"/><circle class="roule r1 dore" r="12" fill="url(#gOr)" style="offset-path:path('M-30 66C90 66 120 112 200 112S330 128 400 128')"/><ellipse cx="196" cy="112" rx="8" ry="23" fill="none" stroke="#D99E2B" stroke-width="6" transform="rotate(4 196 112)"/><g><rect x="18" y="14" width="162" height="32" rx="16" fill="#fff" stroke="#C5D0EC"/><text x="99.0" y="35" text-anchor="middle">Devis sans réponse</text></g><g><rect x="196" y="58" width="146" height="32" rx="16" fill="#F2C35B" stroke="none"/><text x="269.0" y="79" text-anchor="middle">Relance envoyée</text></g></svg></div><div class="dedans">
+   <h3>Une tâche</h3><p>La plus pénible en moins, sans rien changer au reste.</p>
+   <p class="montant">190 € <small>payé une fois</small></p><p class="plus99">puis 99 € par mois de suivi</p>
+   <dl class="regle"><div><dt>À la commande</dt><dd>76 €</dd></div><div><dt>À la livraison</dt><dd>114 €</dd></div></dl>
+   <a class="bouton bleu" href="#plan">Commencer par une tâche</a><p class="rien">Vous recevez d’abord le plan. Rien à payer aujourd’hui.</p>
+   <ul><li>2 ou 3 de vos outils reliés</li><li>Testée sur vos vrais cas avant la mise en route</li><li>Une alerte si quelque chose bloque</li></ul><p class="amorti"><span id="am1"></span></p></div></article>
+  <article class="offre phare" data-offre="trois" data-prix="490"><div class="vitrine"><svg viewBox="0 0 360 224" role="img" aria-label="Une commande arrive, la facture part, puis le stock se met à jour"><path class="rail" d="M-30 30H262C334 30 334 111 262 111H98C26 111 26 192 98 192H400" stroke="#33428F" stroke-width="30"/><path class="rail" d="M-30 30H262C334 30 334 111 262 111H98C26 111 26 192 98 192H400" stroke="#4B5CB0" stroke-width="24"/><path class="rail" d="M-30 30H262C334 30 334 111 262 111H98C26 111 26 192 98 192H400" stroke="#6D7DCB" stroke-width="3" opacity=".7" transform="translate(0 -7)"/><circle class="roule r2" r="12" fill="url(#gPerle)" style="offset-path:path('M-30 30H262C334 30 334 111 262 111H98C26 111 26 192 98 192H400')"/><circle class="roule r2 dore" r="12" fill="url(#gOr)" style="offset-path:path('M-30 30H262C334 30 334 111 262 111H98C26 111 26 192 98 192H400')"/><ellipse cx="150" cy="30" rx="8" ry="23" fill="none" stroke="#D99E2B" stroke-width="6" transform="rotate(0 150 30)"/><g><rect x="18" y="54.5" width="150" height="32" rx="16" fill="#fff" stroke="#C5D0EC"/><text x="93" y="75.5" text-anchor="middle">Commande reçue</text></g><g><rect x="176" y="54.5" width="140" height="32" rx="16" fill="#F2C35B" stroke="none"/><text x="246" y="75.5" text-anchor="middle">Facture envoyée</text></g><g><rect x="196" y="135.5" width="112" height="32" rx="16" fill="#F2C35B" stroke="none"/><text x="252.0" y="156.5" text-anchor="middle">Stock à jour</text></g></svg></div><div class="dedans">
+   <h3>Trois tâches reliées</h3><p>La première déclenche la suivante. Une commande arrive, la facture part, le stock suit.</p>
+   <p class="montant">490 € <small>payé une fois</small></p><p class="eco">80 € de moins que trois tâches séparées</p><p class="plus99">puis 99 € par mois de suivi</p>
+   <dl class="regle"><div><dt>À la commande</dt><dd>196 €</dd></div><div><dt>À la livraison</dt><dd>294 €</dd></div></dl>
+   <a class="bouton" href="#plan">Relier trois tâches</a><p class="rien">Vous recevez d’abord le plan. Rien à payer aujourd’hui.</p>
+   <ul><li>Tout ce que contient « Une tâche », trois fois</li><li>Un tableau pour tout suivre d’un coup d’œil</li><li>Plus rien à recopier d’un outil à l’autre</li></ul><p class="amorti"><span id="am3"></span></p></div></article>
+  <article class="offre " data-offre="systeme" data-prix="990"><div class="vitrine"><svg viewBox="0 0 360 180" role="img" aria-label="À 23 h 12, un client demande si vous livrez à Nice, l’agent IA répond aussitôt"><text x="180" y="27" text-anchor="middle" style="fill:#535E8A;font-weight:500">Dimanche, 23 h 12</text>
+<g class="dit1"><path d="M34 42h176a16 16 0 0 1 16 16v14a16 16 0 0 1-16 16H22a4 4 0 0 1-4-4V58a16 16 0 0 1 16-16z" fill="#fff" stroke="#C5D0EC"/><text x="36" y="70">« Vous livrez à Nice ? »</text></g>
+<g class="dit2"><path d="M116 102h210a16 16 0 0 1 16 16v38a4 4 0 0 1-4 4H116a16 16 0 0 1-16-16v-26a16 16 0 0 1 16-16z" fill="#F2C35B"/><text x="118" y="126">« Oui, en 48 h, pour 6,90 €.</text><text x="118" y="147">Je suis l’assistant IA. »</text></g></svg></div><div class="dedans">
+   <h3>Un système complet</h3><p>Un agent IA répond à vos clients, jour et nuit, avec vos tarifs, votre agenda et vos règles.</p>
+   <p class="montant"><small>dès</small>990 €</p><p class="plus99">puis 99 € par mois de suivi</p>
+   <dl class="regle"><div><dt>À la commande</dt><dd>40 %</dd></div><div><dt>À la livraison</dt><dd>60 %</dd></div></dl>
+   <a class="bouton bleu" href="#plan">Parler de mon système</a><p class="rien">Vous recevez d’abord le plan. Rien à payer aujourd’hui.</p>
+   <ul><li>Il vous passe la main dès qu’il a un doute</li><li>Vous relisez tout au début, puis vous le laissez partir seul quand vous êtes prêt</li><li>Vos outils et vos tâches réunis au même endroit</li></ul><p class="amorti">Le prix exact est écrit avant de commencer. Il ne bouge plus.</p></div></article>
+ </div>
+ <div class="calcul">
+  <h3>Est-ce que ça vaut le coup pour vous ?</h3>
+  <div><label>Cette tâche me prend, chaque jour<output id="oMin">20 min</output><input id="cMin" type="range" min="5" max="90" step="5" value="20"></label>
+  <label>Une heure de mon temps vaut<output id="oTaux">25 €</output><input id="cTaux" type="range" min="15" max="80" step="5" value="25"></label></div>
+  <div class="verdict" aria-live="polite"><p id="verdict"></p><small>Calcul sur vos chiffres, 21 jours par mois, si la tâche est entièrement prise en charge. C’est un repère, pas une promesse.</small></div>
+ </div>
+ <div class="suivi"><div><h3>Le suivi, seulement si vous le voulez</h3><p>Sans lui, votre système continue de tourner et reste à vous. Avec lui, vous n’avez plus à y penser.</p><ul><li>Je surveille</li><li>Je répare</li><li>J’améliore un détail chaque mois</li></ul></div>
+  <div class="prix99"><p class="montant">99 € <small>par mois, vous arrêtez<br>quand vous voulez</small></p><button class="inter" type="button" role="switch" aria-checked="false" id="avec"><i></i><span>Ajouter le suivi</span></button></div></div>
+ <div class="toujours">
+  <div><h3>Toujours compris</h3><p>L’installation sur vos propres comptes, une vidéo de prise en main et 14 jours de corrections. Ce que je construis est à vous.</p></div>
+  <div><h3>À prévoir en plus</h3><p>Les abonnements de vos outils, que je vous chiffre avant la commande. Acompte de 40 %, le solde à la livraison. TVA non applicable, article 293 B du CGI.</p></div>
+ </div>
+</section>
+
+<section id="vous">
+ <div class="garde">
+  <div class="colle"><h2>Ce qui reste entre vos mains<i class="pt perle">.</i></h2><p>La machine fait le répétitif. Dès qu’il faut un jugement, elle s’arrête et vous attend.</p></div>
+  <div class="mains"><svg aria-hidden="true"></svg>
+   <div><h3>Un client mécontent</h3><div>Vous recevez son message avec tout l’historique. C’est vous qui répondez.<q>« Ça fait deux fois que je vous écris pour cette livraison. »</q></div></div>
+   <div><h3>Un remboursement</h3><div>Le dossier est prêt, vous dites oui ou non.<div class="choisir" id="rembourse"><button type="button" aria-pressed="false" data-r="Dit et fait : le client est remboursé, puis prévenu.">Oui</button><button type="button" aria-pressed="false" data-r="Rien ne part. Une réponse vous est proposée, à relire.">Non</button><span role="status"></span></div></div></div>
+   <div><h3>Un prix hors de votre liste</h3><div>Rien n’est inventé, la question vous est posée.<q>« Et pour une livraison en Corse ? »</q></div></div>
+   <div><h3>Le bouton d’arrêt</h3><div>Vous mettez tout en pause vous-même, quand vous voulez.<div class="choisir"><button class="inter" type="button" role="switch" aria-checked="true" id="arret"><i></i><span>En marche</span></button></div></div></div></div>
+ </div>
+ <div class="moi"><h3>Vous parlez à celui qui construit.</h3><div><p>Je m’appelle Kylian Haidar. Depuis trois ans, j’automatise des e-mails, des factures, des prises de commande et des appels, pour moi et pour des clients.</p><p>Du premier message à la mise en route, vous n’avez qu’un seul interlocuteur. Et si votre tâche ne vaut pas la peine d’être automatisée, je vous le dis avant que vous ne payiez quoi que ce soit.</p></div></div>
+ <div class="faq" id="questions"><h2>Vous vous demandez sûrement…</h2><div>
+  <details open><summary>Et si l’IA répond une bêtise ?</summary><p>Elle peut se tromper. C’est pour ça qu’elle ne répond qu’à partir de vos tarifs, de vos règles et de votre agenda, et qu’elle vous passe le message quand elle doute. Au début, rien ne part sans votre relecture.</p></details>
+  <details><summary>Je n’y connais rien, c’est un problème ?</summary><p>Non. Vous continuez avec votre boîte mail et vos outils habituels. Une courte vidéo vous montre où regarder et comment tout mettre en pause.</p></details>
+  <details><summary>Mes clients sauront-ils que c’est une IA ?</summary><p>Oui. Quand l’agent leur répond seul, il le dit dès le premier message.</p></details>
+  <details><summary>Avec quels outils ça marche ?</summary><p>Gmail, Outlook, Google Sheets, Shopify, WooCommerce et beaucoup d’autres. J’utilise n8n, un outil qui relie vos logiciels entre eux. Donnez-moi les vôtres, je vous réponds avant toute commande.</p></details>
+  <details><summary>Où vont les données de mes clients ?</summary><p>Tout tourne sur vos comptes et vous pouvez retirer mon accès à tout moment. Si une IA lit vos messages, je vous dis laquelle, et ce qu’elle reçoit, avant de commencer.</p></details>
+  <details><summary>Combien de temps ça prend ?</summary><p>Ça dépend de la tâche. La date est écrite avec le prix, avant que vous ne commandiez.</p></details>
+ </div></div>
+</section>
+
+<section id="plan">
+ <div><h2>Racontez-moi la tâche de trop<i class="pt">.</i></h2>
+  <ol><li>Vous l’expliquez avec vos mots, en deux lignes.</li><li>Je vous envoie le plan : les étapes, ce qui reste à vous, et le prix.</li><li>Il est gratuit et il est à vous, même si vous en restez là.</li></ol></div>
+ <form novalidate>
+  <p id="choix" hidden><span></span><button type="button">Retirer</button></p>
+  <label>La tâche<textarea id="tache" placeholder="Le lundi matin, je recopie les commandes du week-end dans mon tableau."></textarea><span class="erreur" hidden>Écrivez au moins une phrase sur votre tâche.</span></label>
+  <label>Vos outils, si vous voulez<input id="outils" placeholder="Gmail, Shopify, un tableau Excel"></label>
+  <label>Votre e-mail<input id="mail" type="email" autocomplete="email"><span class="erreur" hidden>Vérifiez l’adresse, par exemple prenom@entreprise.fr.</span></label>
+  <label class="accord"><input id="accord" type="checkbox"><span>J’accepte que BLOO utilise ces informations pour me répondre. <a href="/politique-de-confidentialite">Confidentialité</a></span><span class="erreur" hidden>Cochez cette case pour envoyer.</span></label>
+  <label class="piege" aria-hidden="true">Ne pas remplir<input id="site" tabindex="-1" autocomplete="off"></label>
+  <button class="bouton bleu">Recevoir mon plan gratuit</button><p id="recu" role="status" tabindex="-1"></p>
+ </form>
+</section>
+</main>
+
+<footer>
+ <svg class="enseigne" viewBox="0 0 640 262" role="img" aria-label="BLOO"><g class="l"><path d="M22 22V178"/><circle cx="87" cy="178" r="65"/><path d="M197 22V243"/><circle cx="302" cy="178" r="65"/><circle cx="462" cy="178" r="65"/></g>
+  <g class="b"><circle cx="462" cy="178" r="49" fill="#F2C35B"/><path class="t" d="M448 154v48l40-24z" fill="#18235C" stroke="#18235C" stroke-width="7" stroke-linejoin="round"/></g></svg>
+ <div class="bas"><div>BLOO, Kylian Haidar, entrepreneur individuel (EI)<br>SIREN 980 292 510, <a href="mailto:contact@getbloo.fr">contact@getbloo.fr</a></div>
+ <nav aria-label="Pied de page"><a href="/pubs">Pubs vidéo avec l’IA</a><a href="/mentions-legales">Mentions légales</a><a href="/conditions-generales-de-vente">Conditions de vente</a><a href="/politique-de-confidentialite">Confidentialité</a></nav></div>
+</footer>
+<script src="/accueil/bundle.js"></script>
+</body>
+</html>

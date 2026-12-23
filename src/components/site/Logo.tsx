@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 /* Logo officiel (30/11/2026) : « bloo » arrondi, triangle « lecture »
    jaune dans le dernier o. Rendu en PNG transparent depuis le SVG
@@ -14,7 +13,7 @@ export function Logo({
   priority?: boolean;
 }) {
   return (
-    <Link href="/" aria-label="BLOO, accueil" className="inline-flex shrink-0 items-center">
+    <a href="/" aria-label="BLOO, accueil" className="inline-flex shrink-0 items-center">
       <Image
         src={tone === "white" ? "/brand-v2/logo-white.png" : "/brand-v2/logo-blue.png"}
         alt="bloo"
@@ -24,6 +23,6 @@ export function Logo({
         sizes="120px"
         className={className}
       />
-    </Link>
+    </a>
   );
 }

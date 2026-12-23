@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
 import { Ticker } from "@/components/site/Ticker";
@@ -14,6 +15,36 @@ import { Footer } from "@/components/site/Footer";
 import { MobileCta } from "@/components/site/MobileCta";
 import { FAQ, OFFERS } from "@/lib/offers";
 import { SITE_URL } from "@/lib/data";
+
+const TITLE = "Pubs vidéo et images faites avec l'IA · BLOO";
+const DESCRIPTION =
+  "Studio de pubs IA pour les marques e-commerce : vidéos 9:16 et 4:5, 3 accroches par vidéo, images publicitaires. Pub test à 290 €, puis de nouvelles créas chaque mois.";
+const PARTAGE = "Des pubs qui arrêtent le pouce · BLOO";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  keywords: [
+    "pub IA",
+    "publicité vidéo IA",
+    "créas Meta Ads",
+    "pub TikTok",
+    "UGC IA",
+    "agence créative e-commerce",
+    "marque blanche pubs",
+  ],
+  alternates: { canonical: "/pubs" },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: `${SITE_URL}/pubs`,
+    siteName: "BLOO",
+    title: PARTAGE,
+    description: DESCRIPTION,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "BLOO, des pubs qui arrêtent le pouce : exemples de pubs IA pour une basket, une boisson et un parfum." }],
+  },
+  twitter: { card: "summary_large_image", title: PARTAGE, description: DESCRIPTION, images: ["/og.png"] },
+};
 
 /* Données structurées de la page : offres (prix publics) et FAQ. */
 const jsonLd = [
@@ -43,11 +74,11 @@ const jsonLd = [
   },
 ];
 
-export default function Home() {
+export default function Pubs() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Navbar />
+      <Navbar pubs />
       <main id="contenu">
         <Hero />
         <Ticker />
@@ -61,7 +92,7 @@ export default function Home() {
         <Faq />
         <FinalCta />
       </main>
-      <Footer />
+      <Footer pubs />
       <MobileCta />
     </>
   );

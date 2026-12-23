@@ -1,22 +1,34 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ListIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { Logo } from "./Logo";
 
-/* Ancres préfixées par « / » : depuis une page légale, elles ramènent
-   à la bonne section de l'accueil au lieu de casser. */
+/* Menu de la page des pubs. */
 export const NAV = [
-  { href: "/#exemples", label: "Exemples" },
-  { href: "/#accroches", label: "Accroches" },
-  { href: "/#methode", label: "Méthode" },
-  { href: "/#offres", label: "Offres" },
-  { href: "/#agences", label: "Agences" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/pubs#exemples", label: "Exemples" },
+  { href: "/pubs#accroches", label: "Accroches" },
+  { href: "/pubs#methode", label: "Méthode" },
+  { href: "/pubs#offres", label: "Offres" },
+  { href: "/pubs#agences", label: "Agences" },
+  { href: "/pubs#faq", label: "FAQ" },
 ];
 
-export function Navbar() {
+/* Menu des pages communes (mentions légales, conditions, erreur 404).
+   L'accueil n'est pas une page Next : liens simples, sans le composant Link. */
+export const NAV_COMMUNE = [
+  { href: "/#bocal-s", label: "Vos tâches" },
+  { href: "/#demos", label: "Démos" },
+  { href: "/#prix", label: "Prix" },
+  { href: "/#questions", label: "Questions" },
+  { href: "/pubs", label: "Pubs avec l'IA" },
+];
+
+export function Navbar({ pubs = false }: { pubs?: boolean }) {
+  const nav = pubs ? NAV : NAV_COMMUNE;
+  const action = pubs
+    ? { href: "/demarrer?offre=pub-test", court: "Pub test · 290 €", long: "Commander ma Pub test · 290 €" }
+    : { href: "/#plan", court: "Mon plan gratuit", long: "Recevoir mon plan gratuit" };
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -58,25 +70,25 @@ export function Navbar() {
         <Logo priority />
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {NAV.map((l) => (
+          {nav.map((l) => (
             <li key={l.href}>
-              <Link
+              <a
                 href={l.href}
                 className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-dim transition-colors hover:bg-white/6 hover:text-ink"
               >
                 {l.label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/demarrer?offre=pub-test"
+          <a
+            href={action.href}
             className="hidden min-h-[44px] items-center rounded-full bg-sun px-5 text-sm font-bold text-marine shadow-[0_8px_30px_rgba(255,210,63,0.25)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
-            Pub test · 290 €
-          </Link>
+            {action.court}
+          </a>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -93,25 +105,25 @@ export function Navbar() {
       {open && (
         <div id="menu-mobile" className="h-[calc(100dvh-64px)] overflow-y-auto px-4 pb-10 pt-4 lg:hidden">
           <ul className="flex flex-col">
-            {NAV.map((l) => (
+            {nav.map((l) => (
               <li key={l.href} className="border-b border-white/8">
-                <Link
+                <a
                   href={l.href}
                   onClick={() => setOpen(false)}
                   className="font-display flex min-h-[60px] items-center text-2xl font-bold text-ink"
                 >
                   {l.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
-          <Link
-            href="/demarrer?offre=pub-test"
+          <a
+            href={action.href}
             onClick={() => setOpen(false)}
             className="mt-8 flex min-h-[56px] items-center justify-center rounded-full bg-sun text-base font-bold text-marine"
           >
-            Commander ma Pub test · 290 €
-          </Link>
+            {action.long}
+          </a>
         </div>
       )}
     </header>

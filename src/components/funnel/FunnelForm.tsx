@@ -322,7 +322,7 @@ export function FunnelForm({
 
         <div className="text-center">
           <Link
-            href="/"
+            href="/pubs"
             className="mt-10 inline-block text-sm text-ink-faint underline decoration-white/20 underline-offset-4 transition-colors hover:text-ink"
           >
             Revenir au site

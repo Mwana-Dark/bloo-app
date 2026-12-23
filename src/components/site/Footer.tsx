@@ -4,41 +4,43 @@ import Link from "next/link";
 import { CONTACT_EMAIL, LEGAL } from "@/lib/data";
 import { openCookieSettings } from "@/lib/consent";
 import { Logo } from "./Logo";
-import { NAV } from "./Navbar";
+import { NAV, NAV_COMMUNE } from "./Navbar";
 
 const LEGAL_LINKS = [
   { href: "/mentions-legales", label: "Mentions légales" },
   { href: "/conditions-generales-de-vente", label: "Conditions générales de vente" },
+  { href: "/conditions-pubs", label: "Conditions des pubs" },
   { href: "/conditions-generales-utilisation", label: "Conditions d'utilisation" },
   { href: "/politique-de-confidentialite", label: "Confidentialité (RGPD)" },
 ];
 
-export function Footer() {
+export function Footer({ pubs = false }: { pubs?: boolean }) {
   return (
     <footer className="relative border-t border-white/8 bg-night-950">
       <div className="mx-auto grid w-full max-w-[1320px] gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-10">
         <div>
           <Logo />
           <p className="mt-5 max-w-[30ch] text-sm leading-relaxed text-ink-dim">
-            Pubs vidéo et images faites avec l&apos;IA, pour les marques qui
-            vendent sur Meta, TikTok et Instagram.
+            {pubs
+              ? "Pubs vidéo et images faites avec l'IA, pour les marques qui vendent sur Meta, TikTok et Instagram."
+              : "Si c'est répétitif, je l'automatise. Pour les petites entreprises, avec vos outils."}
           </p>
-          <Link
-            href="/demarrer?offre=pub-test"
+          <a
+            href={pubs ? "/demarrer?offre=pub-test" : "/#plan"}
             className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-sun px-5 text-sm font-bold text-marine"
           >
-            Commander ma Pub test
-          </Link>
+            {pubs ? "Commander ma Pub test" : "Recevoir mon plan gratuit"}
+          </a>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Le studio</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">{pubs ? "Les pubs" : "Le site"}</p>
           <ul className="mt-4 flex flex-col gap-1">
-            {NAV.map((l) => (
+            {(pubs ? [{ href: "/", label: "Automatisation" }, ...NAV] : NAV_COMMUNE).map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="inline-flex min-h-[36px] items-center text-sm text-ink-dim hover:text-ink">
+                <a href={l.href} className="inline-flex min-h-[36px] items-center text-sm text-ink-dim hover:text-ink">
                   {l.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

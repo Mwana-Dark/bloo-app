@@ -113,7 +113,7 @@ export function Offers() {
                 <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-volt" />
                 <span>
                   Conditions complètes :{" "}
-                  <Link href="/conditions-generales-de-vente" className="font-semibold text-volt-deep underline underline-offset-4">
+                  <Link href="/conditions-pubs" className="font-semibold text-volt-deep underline underline-offset-4">
                     conditions générales de vente
                   </Link>
                   .

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function MentionsLegales() {
   return (
-    <LegalLayout title="Mentions légales" updated="6 décembre 2026">
+    <LegalLayout title="Mentions légales" updated="23 décembre 2026">
       <LegalSection title="Éditeur du site">
         <p>
           Le site {SITE_URL.replace("https://", "")} est édité par{" "}
@@ -66,7 +66,8 @@ export default function MentionsLegales() {
           L&apos;ensemble des éléments du site (textes, visuels, logo, charte
           graphique, exemples de pubs, code) est la propriété exclusive de{" "}
           {LEGAL.brand}, sauf mention contraire. Les exemples de pubs sont
-          réalisés avec l&apos;IA sur des produits et des marques inventés. Toute reproduction, représentation ou adaptation,
+          réalisés avec l&apos;IA sur des produits et des marques inventés. Les
+          entreprises des démonstrations sont inventées. Toute reproduction, représentation ou adaptation,
           totale ou partielle, sans autorisation écrite préalable est interdite.
         </p>
       </LegalSection>

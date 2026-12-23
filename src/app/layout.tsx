@@ -21,40 +21,27 @@ const bricolage = Bricolage_Grotesque({
   axes: ["wdth"],
 });
 
-const TITLE = "BLOO · Pubs vidéo et images faites avec l'IA";
+/* L'accueil est une page à part (public/accueil/index.html, servie à « / »
+   par next.config.ts) : ces métadonnées sont celles des autres pages. */
+const TITLE = "BLOO, automatisation pour les petites entreprises";
 const DESCRIPTION =
-  "Studio de pubs IA pour les marques e-commerce : vidéos 9:16 et 4:5, 3 accroches par vidéo, images publicitaires. Pub test à 290 €, puis de nouvelles créas chaque mois.";
+  "Réservations, factures, relances, réponses aux clients : si c'est répétitif, je l'automatise. Prix fixe, dès 190 €.";
+const PARTAGE = "/accueil/medias/partage.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: TITLE, template: "%s · BLOO" },
   description: DESCRIPTION,
   applicationName: "BLOO",
-  keywords: [
-    "pub IA",
-    "publicité vidéo IA",
-    "créas Meta Ads",
-    "pub TikTok",
-    "UGC IA",
-    "agence créative e-commerce",
-    "marque blanche pubs",
-  ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: SITE_URL,
     siteName: "BLOO",
-    title: "Des pubs qui arrêtent le pouce · BLOO",
+    title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "BLOO, des pubs qui arrêtent le pouce : exemples de pubs IA pour une basket, une boisson et un parfum." }],
+    images: [{ url: PARTAGE, width: 1200, height: 630, alt: "BLOO : si c'est répétitif, je l'automatise." }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Des pubs qui arrêtent le pouce · BLOO",
-    description: DESCRIPTION,
-    images: ["/og.png"],
-  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [PARTAGE] },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
 };
@@ -72,7 +59,7 @@ const orgJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/icon.png`,
   email: CONTACT_EMAIL,
-  description: "Studio de pubs vidéo et images faites avec l'IA pour les marques e-commerce.",
+  description: "Automatisation des tâches répétitives pour les petites entreprises, et pubs faites avec l'IA.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

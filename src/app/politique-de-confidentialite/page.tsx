@@ -13,7 +13,7 @@ const A = "text-ink underline underline-offset-4";
 
 export default function PolitiqueDeConfidentialite() {
   return (
-    <LegalLayout title="Politique de confidentialité" updated="6 décembre 2026">
+    <LegalLayout title="Politique de confidentialité" updated="23 décembre 2026">
       <LegalSection title="En résumé">
         <p>
           Pas de compte, pas de pistage publicitaire, pas de mesure
@@ -34,13 +34,21 @@ export default function PolitiqueDeConfidentialite() {
 
       <LegalSection title="Données collectées et finalités">
         <p>
-          <strong className="text-ink">Formulaire de demande</strong> (page
+          <strong className="text-ink">Demande de plan gratuit</strong> (page
+          d&apos;accueil) : adresse e-mail, description de la tâche, outils
+          utilisés (facultatif) et formule choisie. Finalité : vous envoyer le
+          plan et son prix. Base légale : mesures précontractuelles prises à
+          votre demande (article 6.1.b du RGPD). N&apos;y mettez pas de
+          données sur vos propres clients.
+        </p>
+        <p>
+          <strong className="text-ink">Demande de pub</strong> (page
           « Commander ou nous écrire ») : prénom, adresse e-mail, téléphone
           (facultatif), profil professionnel, besoin, budget indicatif et
           votre message. Finalité : répondre à votre demande et vous faire
           une proposition. Base légale : mesures précontractuelles prises à
-          votre demande (article 6.1.b du RGPD). Le formulaire n&apos;est
-          envoyé que si vous cochez la case d&apos;accord.
+          votre demande (article 6.1.b du RGPD). Aucun formulaire n&apos;est
+          envoyé sans que vous cochiez la case d&apos;accord.
         </p>
         <p>
           <strong className="text-ink">E-mails</strong> envoyés à {LEGAL.email} :
@@ -49,12 +57,12 @@ export default function PolitiqueDeConfidentialite() {
         </p>
         <p>
           <strong className="text-ink">Clients</strong> : coordonnées,
-          éléments fournis pour la production (logo, photos du produit),
+          éléments fournis pour la prestation (règles, accès, logo, photos),
           devis et factures, pour exécuter le contrat (6.1.b) et respecter
           nos obligations comptables (6.1.c).
         </p>
         <p>
-          <strong className="text-ink">Sécurité du formulaire</strong> : pour
+          <strong className="text-ink">Sécurité des formulaires</strong> : pour
           bloquer les robots, nous vérifions un champ invisible, le temps de
           remplissage et le nombre d&apos;envois par adresse IP sur une heure.
           L&apos;adresse IP n&apos;est conservée qu&apos;en mémoire, le temps
@@ -97,11 +105,11 @@ export default function PolitiqueDeConfidentialite() {
           redemander à chaque page.
         </p>
         <p>
-          Le calendrier de rendez-vous, proposé après l&apos;envoi du
-          formulaire, est fourni par Cal.com, qui dépose ses propres cookies.
+          Le calendrier de rendez-vous, proposé après l&apos;envoi d&apos;une
+          demande de pub, est fourni par Cal.com, qui dépose ses propres cookies.
           Il ne se charge que si vous l&apos;acceptez. Vous pouvez changer
           d&apos;avis à tout moment avec le lien « Gérer les cookies », en bas
-          de chaque page.
+          de cette page.
         </p>
       </LegalSection>
 

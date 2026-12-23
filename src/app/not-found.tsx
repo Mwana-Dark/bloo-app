@@ -24,11 +24,11 @@ export default function NotFound() {
             est sûrement sur l&apos;accueil.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/" className="inline-flex min-h-[54px] items-center rounded-full bg-sun px-7 font-bold text-marine">
+            <a href="/" className="inline-flex min-h-[54px] items-center rounded-full bg-sun px-7 font-bold text-marine">
               Revenir à l&apos;accueil
-            </Link>
-            <Link href="/#exemples" className="inline-flex min-h-[54px] items-center rounded-full border border-white/15 px-7 font-semibold text-ink hover:border-white/35">
-              Voir les exemples
+            </a>
+            <Link href="/pubs" className="inline-flex min-h-[54px] items-center rounded-full border border-white/15 px-7 font-semibold text-ink hover:border-white/35">
+              Voir les pubs
             </Link>
           </div>
         </div>
