@@ -26,7 +26,7 @@ const bricolage = Bricolage_Grotesque({
 const TITLE = "BLOO, automatisation pour les petites entreprises";
 const DESCRIPTION =
   "Réservations, factures, relances, réponses aux clients : si c'est répétitif, je l'automatise. Prix fixe, dès 190 €.";
-const PARTAGE = "/accueil/medias/partage.jpg";
+const PARTAGE = "/accueil/medias/partage-2.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
