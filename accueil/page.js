@@ -1,7 +1,6 @@
 // Page d'accueil de BLOO. L'ouverture est une scène 3D calculée en direct (scene.js) ; les démonstrations sont de vraies petites interfaces, sans vidéo.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { METIERS } from './metiers.js';
 gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -13,12 +12,11 @@ const icone = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const sonde = Object.assign(document.createElement('i'), { ariaHidden: 'true' }); sonde.style.cssText = 'position:absolute;top:0;width:0;height:100vh;height:100svh;visibility:hidden'; document.body.append(sonde);
 const ecran = () => sonde.offsetHeight || innerHeight;
 
-/* ---------- Défilement : fluide à la souris, natif au doigt ---------- */
-let lenis; if (!calme && matchMedia('(hover: hover) and (pointer: fine)').matches) { lenis = new Lenis({ lerp: .12 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
-const poserA = y => lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' });
+/* ---------- Défilement : celui du navigateur, qui reste fluide même quand la page travaille ---------- */
+const poserA = y => scrollTo({ top: y, behavior: 'instant' });
 // Place réelle dans la page : offsetTop ignore les blocs encore décalés par leur entrée en scène.
 const hautDe = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
-function allerA(e) { const y = Math.max(0, hautDe(e) - (e.dataset.marge | 0)), loin = Math.abs(y - scrollY) > ecran() * 4; if (loin || calme) poserA(y); else if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: 'smooth' }); }
+function allerA(e) { const y = Math.max(0, hautDe(e) - (e.dataset.marge | 0)), loin = Math.abs(y - scrollY) > ecran() * 4; if (loin || calme) poserA(y); else scrollTo({ top: y, behavior: 'smooth' }); }
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const c = $(a.getAttribute('href')); if (!c) return; e.preventDefault(); fermerMenu(); allerA(c.id === 'plan' && innerWidth < 900 ? $('form') : c); history.replaceState(null, '', c.id === 'haut' ? location.pathname : '#' + c.id); });
 
 /* ---------- Menu du téléphone : un rond qui s'ouvre ---------- */

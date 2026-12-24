@@ -56,10 +56,12 @@ header>.bouton{display:none}
 #melanger{position:absolute;z-index:1;padding:0;border:0;border-radius:50%;background:none;left:50%;top:70%;width:0;height:0}
 
 /* 2. Un seul fond, qui change de couleur pendant qu'on avance */
-.vivre{position:relative;z-index:2;overflow:clip;margin-top:calc(var(--r)*-1);border-radius:var(--r) var(--r) 0 0;--accent:var(--bleu);background:var(--jaune);color:var(--nuit);transition:background-color .7s var(--doux),color .45s}
+.vivre{position:relative;z-index:2;isolation:isolate;overflow:clip;margin-top:calc(var(--r)*-1);border-radius:var(--r) var(--r) 0 0;--accent:var(--bleu);color:var(--nuit)}
+/* Le fond est un calque à part, de la taille de l'écran : changer sa couleur ne redessine pas les 15 000 px de la section. */
+.vivre::before{content:"";position:sticky;top:0;z-index:-1;display:block;height:100vh;margin-bottom:-100vh;background:var(--jaune);transition:background-color .5s var(--doux);will-change:transform}
 .vivre>section{padding:72px var(--marge)}
 html:not(.js) .vivre>section{background:var(--f)}
-.vivre[data-ton=nuit]{background:#0B1145;color:#fff;--accent:var(--jaune)}.vivre[data-ton=corail]{background:#FF7A59}.vivre[data-ton=menthe]{background:#6FD9AE}.vivre[data-ton=ciel]{background:#9DB6FF}
+.vivre[data-ton=nuit]{color:#fff;--accent:var(--jaune)}.vivre[data-ton=nuit]::before{background:#0B1145}.vivre[data-ton=corail]::before{background:#FF7A59}.vivre[data-ton=menthe]::before{background:#6FD9AE}.vivre[data-ton=ciel]::before{background:#9DB6FF}
 .vivre h2{max-width:11em}
 .titre p{margin-top:16px;max-width:30em;font-size:1.125rem;line-height:1.45}
 .vivre>section{opacity:1}
@@ -68,7 +70,7 @@ html:not(.js) .vivre>section{background:var(--f)}
 .corvees{padding-bottom:88px!important}
 .corvees ul{margin-top:36px}
 .corvees li{--s:0;padding:9px 0 15px}
-.corvees b{position:relative;display:block;width:max-content;font:900 min(19.5vw,8.4rem)/.98 var(--titre);letter-spacing:-.05em;color:var(--accent);transition:color .45s}
+.corvees b{position:relative;display:block;width:max-content;font:900 min(19.5vw,8.4rem)/.98 var(--titre);letter-spacing:-.05em;color:var(--accent)}
 .corvees b::before{content:"";position:absolute;z-index:1;left:-.05em;width:calc((100% + .1em)*var(--s));top:calc(50% - .03em);height:.115em;border-radius:99px;background:var(--nuit)}
 .corvees b::after{content:"";position:absolute;z-index:2;left:calc((100% + .1em)*var(--s) - .05em);top:calc(50% + .03em);width:.42em;height:.42em;margin:-.21em 0 0 -.21em;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 13.5v17L31 22z' fill='%23FFC629' stroke='%23FFC629' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/100% var(--nuit);transform:scale(min(1,var(--s)*9))}
 .corvees li>span{display:block;margin-top:2px;font-size:1.125rem;font-weight:500}

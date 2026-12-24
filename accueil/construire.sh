@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Page d'accueil (automatisation), servie à « / » par next.config.ts. Sources (ce dossier) : page.html, style.css, couleurs.css, page.js, scene.js (3D de l'ouverture), metiers.js, symboles.html.
-# Refaire public/accueil : BUILD=<dossier avec node_modules (npm i gsap lenis esbuild three)> ./construire.sh
-B=${BUILD:?indiquer BUILD=dossier avec node_modules (npm i gsap lenis esbuild three)}
+# Refaire public/accueil : BUILD=<dossier avec node_modules (npm i gsap esbuild three)> ./construire.sh
+B=${BUILD:?indiquer BUILD=dossier avec node_modules (npm i gsap esbuild three)}
 cd "${0:h}" && NODE_PATH="$B/node_modules" "$B/node_modules/.bin/esbuild" bundle=page.js style=style.css --bundle --minify --target=es2020,safari15 '--external:/accueil/*' --charset=utf8 --outdir="$B/sortie" --log-level=warning || exit 1
 NODE_PATH="$B/node_modules" "$B/node_modules/.bin/esbuild" scene.js --bundle --minify --format=esm --target=es2020,safari15 --charset=utf8 --outfile="$B/sortie/scene.js" --log-level=warning || exit 1
 python3 -I - "$B/sortie" <<'P'

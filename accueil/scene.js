@@ -1,5 +1,5 @@
 // L'ouverture : les tâches en 3D, calculées en direct à la définition de l'écran. Elles tourbillonnent, se rangent autour du bouton du logo, et reviennent à leur place quand on les bouscule.
-import { WebGLRenderer, Scene, PerspectiveCamera, MeshStandardMaterial, MeshBasicMaterial, InstancedMesh, Mesh, Group, Object3D, Matrix4, Vector3, Quaternion, Euler, Color, DirectionalLight, HemisphereLight, PMREMGenerator, PlaneGeometry, TorusGeometry, SphereGeometry, BackSide, DoubleSide, NeutralToneMapping, PCFSoftShadowMap, DynamicDrawUsage, Raycaster, Vector2 } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, MeshStandardMaterial, MeshBasicMaterial, InstancedMesh, Mesh, Group, Object3D, Matrix4, Vector3, Quaternion, Euler, Color, DirectionalLight, HemisphereLight, PMREMGenerator, PlaneGeometry, TorusGeometry, SphereGeometry, BackSide, DoubleSide, NeutralToneMapping, PCFShadowMap, DynamicDrawUsage, Raycaster, Vector2 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
@@ -11,8 +11,8 @@ const ANNEAUX = {
 };
 
 export async function ouvrir({ toile, hero, texte, bouton, pret, fige }) {
-  const rendu = new WebGLRenderer({ canvas: toile, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  rendu.toneMapping = NeutralToneMapping; rendu.toneMappingExposure = 1.1; rendu.shadowMap.enabled = true; rendu.shadowMap.type = PCFSoftShadowMap;
+  const rendu = new WebGLRenderer({ canvas: toile, antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); // sans vraie carte graphique : l'image fixe reste
+  rendu.toneMapping = NeutralToneMapping; rendu.toneMappingExposure = 1.1; rendu.shadowMap.enabled = true; rendu.shadowMap.type = PCFShadowMap;
   const charge = new GLTFLoader(); charge.setMeshoptDecoder(MeshoptDecoder); const { scene: brut } = await charge.loadAsync('/accueil/medias/objets-v5.glb');
   const scene = new Scene(), cam = new PerspectiveCamera(40, 1, .1, 60), monde = new Group(); scene.add(monde);
 
@@ -22,7 +22,7 @@ export async function ouvrir({ toile, hero, texte, bouton, pret, fige }) {
     pano('#FFFFFF', 9, 9, 7, -9, 11, 7); pano('#DCE4FF', 5, 5, 9, 14, 5, 1); pano('#FFF1E2', 1.7, 14, 8, 3, -3, 15); pano('#FFFFFF', 2.6, 14, 1.4, 0, 14, -3); pano('#4D66FF', 1.4, 12, 8, 0, -13, 2);
     const g = new PMREMGenerator(rendu); scene.environment = g.fromScene(st, .035).texture; g.dispose(); }
   scene.environmentIntensity = 1; scene.add(new HemisphereLight('#FFFFFF', '#A9B7FF', .62));
-  const soleil = new DirectionalLight('#FFF8EC', 2.1); soleil.position.set(-5, 8, 9); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); soleil.shadow.radius = 6; soleil.shadow.normalBias = .03; soleil.shadow.intensity = .62; Object.assign(soleil.shadow.camera, { left: -6, right: 6, top: 6.5, bottom: -6.5, near: 1, far: 24 }); scene.add(soleil);
+  const soleil = new DirectionalLight('#FFF8EC', 2.1); soleil.position.set(-5, 8, 9); soleil.castShadow = true; soleil.shadow.mapSize.set(1024, 1024); soleil.shadow.radius = 6; soleil.shadow.normalBias = .03; soleil.shadow.intensity = .62; Object.assign(soleil.shadow.camera, { left: -6, right: 6, top: 6.5, bottom: -6.5, near: 1, far: 24 }); scene.add(soleil);
 
   // ---------- Matières : la couleur est dans les sommets, la rugosité dans un attribut ----------
   const uni = new MeshStandardMaterial({ vertexColors: true, roughness: 1 }); uni.onBeforeCompile = s => {
@@ -53,14 +53,19 @@ export async function ouvrir({ toile, hero, texte, bouton, pret, fige }) {
   }
 
   // ---------- Cadrage : le bouton occupe la place laissée libre par le titre ----------
-  let dpr = Math.min(devicePixelRatio || 1, 3);
+  // Définition : au plus 3 millions de pixels calculés par image, quel que soit l'écran. `cran` la baisse encore si l'appareil peine.
+  const PIXELS = 3e6, CRANS = [1, .8, .64]; let cran = 0, bord = -1e9, bas = 0, haut3 = 0;
+  const definir = () => { rendu.setPixelRatio(Math.min(devicePixelRatio || 1, 3, Math.max(1, Math.sqrt(PIXELS / (W * H)))) * CRANS[cran]); rendu.setSize(W, H, false); };
+  rendu.shadowMap.autoUpdate = false; rendu.shadowMap.needsUpdate = true;
   function cadrer() {
     const b = hero.getBoundingClientRect(), t = texte.getBoundingClientRect(); W = toile.clientWidth; H = toile.clientHeight; if (!W || !H) return; const f = W / H < .8 ? 'tel' : 'bureau', change = f !== F; F = f;
     const haut = t.bottom - b.top, droite = t.right - b.left, vue = Math.min(H, hero.clientHeight); let diam;
     if (f === 'tel') { const libre = vue - haut - 34; diam = Math.min(W * .45, libre * .47); cx = W * .5; cy = haut + 22 + libre * .5; D = 13; }
     else { const libre = W - droite; diam = Math.min(libre * .5, vue * .45); cx = droite + libre * .52; cy = vue * .53; D = 14; }
     px = diam / 2.47; cam.fov = 2 * Math.atan(H / px / 2 / D) * 180 / Math.PI; cam.aspect = W / H; cam.position.set(0, 0, D); cam.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H); cam.updateProjectionMatrix();
-    rendu.setPixelRatio(dpr); rendu.setSize(W, H, false); if (change) peupler();
+    definir(); if (change) peupler();
+    // Le titre, en unités de la scène : sur ordinateur, les objets s'en écartent.
+    bord = f === 'tel' ? -1e9 : (droite + 18 - cx) / px; haut3 = (cy - (t.top - b.top) + 18) / px; bas = (cy - haut - 18) / px;
     // Inclinaison des anneaux : couchés sur téléphone, dressés sur ordinateur. Ils ne passent jamais sous le titre.
     const R = ANNEAUX[f].at(-1)[0] + .35; if (f === 'tel') { const dispo = (vue - haut) / 2 / px, i = Math.asin(borne(dispo / R * .86, .2, .62)); base.setFromEuler(new Euler(i, 0, -.13, 'ZXY')); } else { const dispo = (cx - droite) / px, i = Math.acos(borne(dispo / R * .88, .25, .66)); base.setFromEuler(new Euler(0, i, -.24, 'ZXY')); }
     pistes.forEach(p => { p.quaternion.copy(base); if (f === 'tel') p.quaternion.multiply(q.setFromAxisAngle(X, Math.PI / 2)); });
@@ -85,11 +90,13 @@ export async function ouvrir({ toile, hero, texte, bouton, pret, fige }) {
       const place = range && temps > o.t0;
       if (!place) { const s = range ? 0 : borne(temps / 1.5) ** 2 * 1.5; v.copy(o.o); v.x += Math.sin(temps * .9 + o.ph) * .09; v.y += Math.cos(temps * .8 + o.ph * 2) * .11; v2.set(-o.o.y, o.o.x, 0).multiplyScalar(-s * .16); v2.clampLength(0, F === 'tel' ? .4 : .32); v.add(v2); o.v.addScaledVector(v.sub(o.p), 26 * dt).multiplyScalar(Math.exp(-5 * dt)); }
       else {
-        orbite(o, temps, v); const libre = temps < o.libre, k = libre ? 1.5 : 30, c = libre ? 1.7 : 7.4; v.sub(o.p); const loin = v.length(); o.v.addScaledVector(v, k * dt).multiplyScalar(Math.exp(-c * dt)); if (loin > 1.2) o.v.clampLength(0, 16);
+        orbite(o, temps, v); if (o.p.x < bord - .4) v.y = o.p.y > (haut3 + bas) / 2 ? Math.max(v.y, haut3 + o.ray) : Math.min(v.y, bas - o.ray); // à gauche du titre : on passe au-dessus ou en dessous
+        const libre = temps < o.libre, k = libre ? 1.5 : 30, c = libre ? 1.7 : 7.4; v.sub(o.p); const loin = v.length(); o.v.addScaledVector(v, k * dt).multiplyScalar(Math.exp(-c * dt)); if (loin > 1.2) o.v.clampLength(0, 16);
         o.range = !libre && loin < .16;
         // On contourne le bouton au lieu de le traverser
         const d = Math.hypot(o.p.x, o.p.y); if (d < 1.5 && Math.abs(o.p.z) < .8 && loin > .5) o.v.z += 26 * dt * (o.p.z >= 0 ? 1 : -1);
       }
+      if (o.p.x - o.ray < bord && o.p.y - o.ray < haut3 && o.p.y + o.ray > bas) o.v.x += Math.min(1.2, bord - o.p.x + o.ray) * 240 * dt;
       o.p.addScaledVector(o.v, dt);
       const tourne = o.w.length(); if (tourne > .01) { o.q.premultiply(q.setFromAxisAngle(v.copy(o.w).divideScalar(tourne), tourne * dt)); o.w.multiplyScalar(Math.exp(-(place ? 2.6 : .25) * dt)); }
       if (place) { const s = Math.sin(temps * .7 + o.ph); tmp.rotation.set(.10 + s * .05, borne(o.p.x * .07, -.4, .4) + s * .10, borne(-o.v.x * .05, -.5, .5) + Math.cos(temps * .6 + o.ph) * .05); o.q.slerp(tmp.quaternion, 1 - Math.exp(-(temps < o.libre ? .4 : 5.5) * dt)); }
@@ -113,19 +120,23 @@ export async function ouvrir({ toile, hero, texte, bouton, pret, fige }) {
   }
   hero.addEventListener('pointermove', e => bousculer(e, false), { passive: true }); hero.addEventListener('pointerdown', e => { if (!e.target.closest('a,button')) { av = null; bousculer(e, true); } }, { passive: true }); bouton.addEventListener('click', melanger);
 
-  // ---------- Boucle : seulement si l'ouverture est visible. La définition baisse d'un cran si l'appareil peine. ----------
-  let actif = false, id = 0, avant = 0, lent = 0, vues = 0;
+  // ---------- Boucle : seulement si l'ouverture est visible. Si l'appareil peine, la définition baisse ; si ça ne suffit pas, l'image fixe revient. ----------
+  let actif = false, fini = false, id = 0, avant = 0, vues = 0, somme = 0;
+  const renoncer = () => { fini = true; actif = false; toile.classList.remove('vu'); hero.classList.remove('pret3d'); };
   function image(t) {
-    id = actif ? requestAnimationFrame(image) : 0; const d = Math.min(.12, (t - avant) / 1000 || .016); avant = t; const n = Math.max(1, Math.round(d * 60)); for (let i = 0; i < n; i++) pas(d / n);
-    vise.lerp(but, 1 - Math.exp(-4 * d)); L.forEach(o => { o.taille += (1 - o.taille) * (1 - Math.exp(-9 * d)); }); placer(); rendu.render(scene, cam);
-    if (++vues > 30 && dpr > 2) { lent = lent * .95 + d * .05; if (lent > .0215 && vues > 90) { dpr = Math.max(2, dpr - .5); vues = 0; lent = 0; rendu.setPixelRatio(dpr); rendu.setSize(W, H, false); } }
+    id = actif ? requestAnimationFrame(image) : 0; const brute = (t - avant) / 1000, d = Math.min(.05, brute > 0 ? brute : .016); avant = t; const n = Math.max(1, Math.round(d * 60)); for (let i = 0; i < n; i++) pas(d / n);
+    vise.lerp(but, 1 - Math.exp(-4 * d)); L.forEach(o => { o.taille += (1 - o.taille) * (1 - Math.exp(-9 * d)); }); placer();
+    // Les ombres sont refaites une image sur deux : invisible à l'œil, et la moitié du travail en moins.
+    if (dessin & 1) rendu.shadowMap.needsUpdate = true; rendu.render(scene, cam);
+    // Moyenne par paquets de 30 images ; un blocage isolé (chargement, onglet) ne compte pas.
+    if (brute < .15 && ++vues > 20) { somme += brute; if (vues === 50) { const m = somme / 30; vues = 0; somme = 0; if (m > .0205 && cran < CRANS.length - 1) { cran++; definir(); } else if (m > .05) renoncer(); } }
     if (++dessin === 2) pret();
   }
   cadrer(); L.forEach(o => o.taille = 1); await rendu.compileAsync(scene, cam);
   if (fige !== undefined) { for (let t = 0; t < fige; t += 1 / 60) pas(1 / 60); placer(); rendu.render(scene, cam); pret(); return { defiler() {} }; }
-  const o = new IntersectionObserver(([e]) => { const a = e.isIntersecting && !document.hidden; if (a === actif) return; actif = a; if (a && !id) { avant = performance.now(); id = requestAnimationFrame(image); } }); o.observe(hero);
+  const o = new IntersectionObserver(([e]) => { const a = !fini && e.intersectionRatio > .1 && !document.hidden; if (a === actif) return; actif = a; if (a && !id) { avant = performance.now(); vues = somme = 0; id = requestAnimationFrame(image); } }, { threshold: [0, .1] }); o.observe(hero);
   document.addEventListener('visibilitychange', () => { if (document.hidden) actif = false; else { o.unobserve(hero); o.observe(hero); } });
   let l = innerWidth, h = innerHeight; addEventListener('resize', () => { if (innerWidth === l && Math.abs(innerHeight - h) < 140) return; l = innerWidth; h = innerHeight; cadrer(); L.forEach(o => o.taille ??= 1); });
-  toile.addEventListener('webglcontextlost', e => { e.preventDefault(); actif = false; toile.classList.remove('vu'); });
+  toile.addEventListener('webglcontextlost', e => { e.preventDefault(); renoncer(); });
   return { defiler: x => { defile = x; } };
 }
