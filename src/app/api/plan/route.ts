@@ -19,9 +19,9 @@ import { MIN_FILL_MS, isValidEmail } from "@/lib/funnel";
 /* ------------------------------------------------------------------ */
 
 const FORMULES: Record<string, string> = {
-  une: "Une tâche, 190 €",
-  trois: "Trois tâches reliées, 490 €",
-  systeme: "Un système complet, dès 990 €",
+  une: "1 tâche, 190 €",
+  trois: "3 tâches qui s'enchaînent, 490 €",
+  systeme: "Un assistant complet, dès 990 €",
 };
 
 function notificationHtml(rows: [string, string][], tache: string): string {

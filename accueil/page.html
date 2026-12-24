@@ -2,164 +2,263 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BLOO, automatisation pour les petites entreprises</title>
-<meta name="description" content="Réservations, factures, relances, réponses aux clients : si c'est répétitif, je l'automatise. Prix fixe, dès 190 €.">
+<meta name="description" content="Factures, relances, rendez-vous, réponses aux clients : si c'est répétitif, je l'automatise. Prix fixe, dès 190 €.">
 <link rel="canonical" href="https://getbloo.fr/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="BLOO"><meta property="og:url" content="https://getbloo.fr/">
-<meta property="og:title" content="Si c’est répétitif, je l’automatise."><meta property="og:description" content="Réservations, factures, relances, réponses aux clients. Prix fixe, dès 190 €.">
-<meta property="og:image" content="https://getbloo.fr/accueil/medias/partage-2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BLOO : si c’est répétitif, je l’automatise.">
+<meta property="og:title" content="Si c’est répétitif, je l’automatise."><meta property="og:description" content="Factures, relances, rendez-vous, réponses aux clients. Prix fixe, dès 190 €.">
+<meta property="og:image" content="https://getbloo.fr/accueil/medias/partage-4.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BLOO : si c’est répétitif, je l’automatise.">
 <meta name="twitter:card" content="summary_large_image"><meta name="format-detection" content="telephone=no">
 <!--LD-->
 <link rel="icon" href="/accueil/medias/icon.png"><link rel="apple-touch-icon" href="/apple-icon.png">
-<meta name="theme-color" content="#0B1340">
-<link rel="preload" href="/accueil/medias/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/accueil/medias/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' calme':'')</script>
+<meta name="theme-color" content="#0A22DC">
+<link rel="preload" href="/accueil/medias/gabarito-v4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/accueil/medias/onest-v4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/accueil/medias/ouverture-petit.webp" media="(max-aspect-ratio: 4/5) and (max-height: 740px)">
+<link rel="preload" as="image" href="/accueil/medias/ouverture-tel.webp" media="(max-aspect-ratio: 4/5) and (min-height: 740.02px)">
+<link rel="preload" as="image" href="/accueil/medias/ouverture-bureau.webp" media="not all and (max-aspect-ratio: 4/5)">
+<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData)?' calme':'')</script>
 <style>/*CSS*/</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-ok" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
-<symbol id="i-tel" viewBox="0 0 256 256"><path d="M231.88,175.08A56.26,56.26,0,0,1,176,224C96.6,224,32,159.4,32,80A56.26,56.26,0,0,1,80.92,24.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,117.39,96c-.18.27-.37.52-.57.77L96,121.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,231.88,175.08Z"/></symbol>
-<symbol id="i-lire" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
-<symbol id="i-go" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol>
+<!--SYMBOLES-->
 </defs></svg>
-<a class="saut" href="#metiers-s">Aller au contenu</a>
+<a class="saut" href="#taches">Aller au contenu</a>
+
 <header>
- <a href="#scene" aria-label="BLOO, haut de page"><img src="/brand-v2/logo-white.png" alt="BLOO" width="458" height="178"></a>
- <nav aria-label="Principal"><a href="#demos">Démos</a><a href="#liste">Vos tâches</a><a href="#prix">Prix</a><a href="#questions">Questions</a></nav>
- <a class="bouton petit" href="#plan">Mon plan gratuit</a>
+ <a class="marque" href="#haut" aria-label="BLOO, haut de page"><svg viewBox="0 0 570.6 222.1"><use href="#logo"/></svg></a>
+ <nav id="menu" aria-label="Principal"><a href="#taches">Ce que j’automatise</a><a href="#prix">Prix</a><a href="#demos">Démos</a><a href="#questions">Questions</a><a class="bouton jaune" href="#plan"><span>Recevoir mon plan gratuit</span><i><svg><use href="#i-play"/></svg></i></a></nav>
+ <a class="bouton jaune" href="#plan"><span>Mon plan gratuit</span><i><svg><use href="#i-play"/></svg></i></a>
+ <button type="button" id="ouvrir" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
 </header>
 
 <main>
-<div id="scene"><div class="table">
- <div class="cartes" aria-hidden="true"></div>
- <div class="rangs" aria-hidden="true"><span>Questions</span><span>Papiers</span><span>Agenda</span><span>21 réglées</span></div>
+<section id="haut" data-fond="#0A22DC">
+ <picture class="attente"><source media="(max-aspect-ratio: 4/5) and (max-height: 740px)" srcset="/accueil/medias/ouverture-petit.webp" width="1125" height="1995"><source media="(max-aspect-ratio: 4/5)" srcset="/accueil/medias/ouverture-tel.webp" width="1170" height="2532"><img src="/accueil/medias/ouverture-bureau.webp" alt="" width="2880" height="1800" fetchpriority="high"></picture>
+ <canvas id="toile" aria-hidden="true"></canvas>
  <div class="accroche">
-  <h1 aria-label="Si c’est répétitif, je l’automatise."><span aria-hidden="true">Si c’est <span class="roule"><span><b>répétitif,</b><b>répétitif,</b><b>répétitif,</b><b>répétitif,</b><b>répétitif,</b></span></span></span><span aria-hidden="true">je l’automatise.</span></h1>
-  <div class="pied-accroche"><p>Messages, factures, relances, réservations. Je construis le système qui s’en charge, avec les outils que vous avez déjà.</p>
-  <div class="gestes"><a class="bouton" href="#plan">Recevoir mon plan gratuit <svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a><a class="lien" href="#demos">Voir les démos</a></div></div>
+  <h1>Si c’est répétitif, je&nbsp;l’automatise.</h1>
+  <p>Factures, relances, rendez-vous, réponses aux clients : vos outils font le travail. Prix fixe, <a href="#prix">dès 190 €</a>.</p>
+  <a class="bouton blanc" href="#plan"><span>Recevoir mon plan gratuit</span><i><svg><use href="#i-play"/></svg></i></a>
  </div>
- <div class="recit"><p class="compte" aria-hidden="true"><span>22</span><small>choses à faire</small></p>
-  <div class="pas"><h2>Lundi, 8 h 10.</h2><p>Rien de difficile là-dedans. Juste vingt-deux petites choses qui vont vous manger la matinée.</p></div>
-  <div class="pas"><h2>On remet de l’ordre.</h2><p>Le système lit tout ce qui arrive et range chaque demande à sa place.</p></div>
-  <div class="pas"><h2>Puis il s’y met.</h2><p>Il répond, il relance, il classe, il note. Tout reste visible, rien ne se perd.</p></div>
-  <div class="pas"><h2>Il en reste une. La vôtre.</h2><p>Un remboursement, ça se décide. Le dossier est prêt, il manque juste votre oui ou votre non.</p></div>
- </div>
-</div></div>
+ <button type="button" id="melanger" aria-label="Mélanger les tâches : elles se rangent toutes seules"></button>
+</section>
 
-<div id="metiers-s">
- <article class="plan" data-jeu="resto"><img src="/accueil/medias/restaurant.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><div>
-  <h2>21 h 42. Salle pleine, mains prises.</h2><p>Un client veut une table pour six. Il a sa réponse avant que vous ayez posé les assiettes.</p>
-  <div class="jeu"><p class="bulle">Bonsoir, une table pour 6 samedi, vers 20 h ?</p>
-   <div class="salle" role="img" aria-label="Plan de salle : toutes les tables sont prises à 20 h, une table se libère à 20 h 15"><i>2</i><i>4</i><i class="longue">8</i><i>2</i><i>4</i><i>4</i><i class="longue libre">20 h 15</i><i>2</i><i>2</i><i>4</i></div>
-   <p class="bulle rep">Bonsoir, ici l’assistant IA du restaurant. J’ai une table pour 6 à 20 h 15, je vous la garde ?</p></div></div></article>
- <article class="plan" data-jeu="boutique"><img src="/accueil/medias/boutique.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><div>
-  <h2>23 h 10. Une commande tombe.</h2><p>La facture s’imprime, le stock se corrige, le client est prévenu. Il vous reste le colis, demain matin.</p>
-  <div class="jeu chaine"><div class="commande"><b>2 bougies figuier</b>58 €, livraison à Nantes</div><div class="stock">En stock<div><span>14</span><span>12</span></div></div>
-   <div class="fente"><div><b><span>Facture 0149</span><span>58,00 €</span></b><p><span>Bougie figuier, 2 × 29 €</span></p><p class="colle"><svg class="ico" aria-hidden="true"><use href="#i-ok"/></svg>Envoyée au client à 23 h 10</p></div></div></div></div></article>
- <article class="plan" data-jeu="artisan"><img src="/accueil/medias/artisan.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><div>
-  <h2>Un devis sans réponse ? Relancé.</h2><p>Un mot poli au troisième jour, un autre au huitième. Vous restez sur le chantier, le devis avance.</p>
-  <div class="jeu"><div class="jours" aria-hidden="true"><i>1</i><i>2</i><i class="ici">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i class="ici">8</i><i class="oui">9</i></div>
-   <div class="devis"><b><span>Devis, fenêtres bois</span><span>2 480 €</span></b><ul><li><span>Jour 3</span>Première relance envoyée</li><li><span>Jour 8</span>Deuxième relance envoyée</li><li><span>Jour 9</span>« C’est bon pour nous, on signe. »</li></ul><div class="paraphe">Bon pour accord<svg viewBox="0 0 190 62" aria-hidden="true"><path pathLength="1" d="M8 44C20 10 34 4 36 18S16 56 28 50s22-28 28-26-10 22 0 22 16-20 24-20-8 20 2 20 14-24 24-24-6 22 4 22 18-12 26-14 20 6 40-6"/></svg></div></div></div></div></article>
+<div class="vivre" data-ton="or">
+<section class="corvees" data-ton="or" data-fond="#FFC629">
+ <h2>Voici ce que vous ne&nbsp;ferez&nbsp;plus.</h2>
+ <ul>
+  <li><b>Recopier</b><span>les commandes dans un tableau</span></li>
+  <li><b>Relancer</b><span>les devis restés sans réponse</span></li>
+  <li><b>Rappeler</b><span>le rendez-vous de demain</span></li>
+  <li><b>Ressaisir</b><span>une adresse déjà donnée</span></li>
+  <li><b>Renvoyer</b><span>la même pièce jointe</span></li>
+  <li><b>Répéter</b><span>vos horaires, encore</span></li>
+ </ul>
+</section>
+
+<section class="messages" id="taches" data-ton="nuit" data-fond="#0B1145">
+ <div class="titre">
+  <h2>On vous écrit à 21&nbsp;h&nbsp;42. La réponse part à 21&nbsp;h&nbsp;42.</h2>
+  <p>Posez une question comme un client. L’assistant lit vos infos, répond, et vous passe la main quand il doute.</p>
+ </div>
+ <div class="echange">
+  <div class="demander" role="group" aria-label="Questions à poser">
+   <button type="button" data-q="0">Vous livrez à Lyon ?</button>
+   <button type="button" data-q="1">Vous êtes ouverts samedi ?</button>
+   <button type="button" data-q="2">Ma lampe est arrivée cassée</button>
+  </div>
+  <div class="mobile">
+   <div class="dalle">
+    <div class="etat" aria-hidden="true"><b>21:42</b><i></i><svg viewBox="0 0 62 14"><rect x="0" y="8" width="3.4" height="6" rx="1"/><rect x="5" y="5.4" width="3.4" height="8.6" rx="1"/><rect x="10" y="2.7" width="3.4" height="11.3" rx="1"/><rect x="15" y="0" width="3.4" height="14" rx="1"/><rect x="33.7" y=".7" width="24" height="12.6" rx="4" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/><rect x="36" y="3" width="16" height="8" rx="2.2"/><path d="M59.4 5v4c1-.3 1.6-1 1.6-2s-.6-1.7-1.6-2z" opacity=".5"/></svg></div>
+    <div class="qui"><span><svg><use href="#i-agent"/></svg></span><div><b>Atelier Colibri</b><small>Assistant de l’atelier, en ligne</small></div></div>
+    <div class="fil" role="log" aria-live="polite" aria-label="Conversation d’exemple"><div class="pile"></div></div>
+    <div class="saisie" aria-hidden="true"><span>Message</span><i><svg><use href="#i-play"/></svg></i></div>
+   </div>
+  </div>
+  <ul class="sources" aria-hidden="true">
+   <li data-s="0"><svg><use href="#m-shopify"/></svg><div><b>Livraison</b><p><i>France</i><i>48 h</i></p><p><i>Frais</i><i>6,90 €</i></p><p><i>Offerts dès</i><i>60 €</i></p></div></li>
+   <li data-s="1"><svg><use href="#m-googlecalendar"/></svg><div><b>Horaires</b><p><i>Mardi à vendredi</i><i>9 h, 19 h</i></p><p><i>Samedi</i><i>10 h, 18 h</i></p></div></li>
+   <li data-s="2"><svg><use href="#i-vous"/></svg><div><b>Vos règles</b><p><i>Casse</i><i>prévenir Claire</i></p><p><i>Remise</i><i>jamais seul</i></p></div></li>
+  </ul>
+ </div>
+</section>
+
+<section class="factures" data-ton="corail" data-fond="#FF7A59">
+ <div class="titre">
+  <h2>La facture part toute&nbsp;seule. La&nbsp;relance&nbsp;aussi.</h2>
+  <p>Un chantier fini, une commande payée : elle se crée, s’envoie et se range. Pas réglée ? Un rappel poli suit.</p>
+ </div>
+ <div class="bureau">
+  <div class="papier" aria-hidden="true">
+   <div class="ent"><svg viewBox="0 0 40 40"><path d="M20 3 5 14v21h11V24h8v11h11V14z"/></svg><div><b>Facture</b><small>N° 2027-018</small></div></div>
+   <dl><div><dt>Chauffe-eau 200 L</dt><dd>420 €</dd></div><div><dt>Pose et raccordement</dt><dd>180 €</dd></div><div><dt>Déplacement</dt><dd>40 €</dd></div></dl>
+   <p class="total"><span>Total</span><b>640 €</b></p>
+   <p class="tampon envoye">Envoyée</p><p class="tampon paye">Payée</p>
+  </div>
+  <div class="rappel" aria-hidden="true"><svg><use href="#m-gmail"/></svg><div><b>Petit rappel</b><p>Bonjour Paul, la facture de votre chauffe-eau arrive à échéance. Tout est en pièce jointe. Bonne journée !</p></div></div>
+  <div class="recu" aria-hidden="true"><svg><use href="#m-stripe"/></svg><div><b>640 € reçus</b><p>Facture rangée dans Drive</p></div></div>
+ </div>
+ <div class="frise">
+  <p class="moment" role="status"><b>Jour 0</b><span>La facture se crée.</span></p>
+  <div class="regle"><div class="jours" aria-hidden="true"></div><input type="range" id="jour" min="0" max="20" step="1" value="0" aria-label="Avancer dans les jours"></div>
+ </div>
+</section>
+
+<section class="agenda" data-ton="menthe" data-fond="#6FD9AE">
+ <div class="titre">
+  <h2>Votre agenda se remplit pendant que vous travaillez.</h2>
+  <p>Touchez une case libre : le client reçoit sa confirmation, puis un rappel la veille.</p>
+ </div>
+ <div class="semaine"><div class="cases"></div></div>
+ <div class="envois"><p class="nombre"><b>0</b> <span>rendez-vous pris sans décrocher</span></p><ul aria-live="polite"></ul></div>
+</section>
+
+<section class="commande" data-ton="ciel" data-fond="#9DB6FF">
+ <div class="titre">
+  <h2>Une commande arrive. Tout le reste suit.</h2>
+  <p>Payez à la place du client et regardez : quatre corvées partent en même temps.</p>
+ </div>
+ <div class="chaine">
+  <svg class="cables" aria-hidden="true"></svg>
+  <div class="produit"><img src="/accueil/medias/colis.webp" width="1200" height="1100" alt="" loading="lazy"><div><b>Lampe Colibri</b><span>64 €</span></div><button type="button" class="bouton" id="payer"><span>Payer 64 €</span><i><svg><use href="#i-play"/></svg></i></button></div>
+  <div class="sortie stock"><small>Stock</small><div class="volet" aria-hidden="true"><i>1</i><i>2</i></div><p>pièces</p></div>
+  <div class="sortie colis"><small>Étiquette</small><div class="fente"><div class="etiquette" aria-hidden="true"><b>Marie L.</b><span>69003 Lyon</span><svg viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 0h4v26H0zM7 0h2v26H7zM12 0h6v26h-6zM21 0h2v26h-2zM26 0h3v26h-3zM33 0h7v26h-7zM43 0h2v26h-2zM48 0h4v26h-4zM56 0h2v26h-2zM61 0h6v26h-6zM71 0h3v26h-3zM77 0h2v26h-2zM82 0h7v26h-7zM92 0h2v26h-2zM97 0h4v26h-4zM104 0h3v26h-3zM110 0h2v26h-2zM115 0h5v26h-5z"/></svg></div></div></div>
+  <div class="sortie courrier"><small>E-mail</small><div class="lettre" aria-hidden="true"><svg><use href="#m-gmail"/></svg><p><b>Merci Marie !</b>Votre lampe part demain.</p></div></div>
+  <div class="sortie tableau"><small>Tableau</small><div class="lignes" aria-hidden="true"></div></div>
+ </div>
+</section>
 </div>
 
-<div class="sec">
-<section id="outils">
- <h2 class="saut-lecteur" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Vos outils se parlent</h2>
- <div class="phrases">
-  <p class="la">Quand une commande arrive sur <img src="/accueil/medias/m-shopify.svg" alt="" width="48" height="48"> Shopify, <em>le stock se met à jour dans <img src="/accueil/medias/m-googlesheets.svg" alt="" width="48" height="48"> Google Sheets.</em></p>
-  <p>Quand un client écrit sur <img src="/accueil/medias/m-whatsapp.svg" alt="" width="48" height="48"> WhatsApp, <em>le rendez-vous se pose dans <img src="/accueil/medias/m-googlecalendar.svg" alt="" width="48" height="48"> Google Agenda.</em></p>
-  <p>Quand un paiement tombe sur <img src="/accueil/medias/m-stripe.svg" alt="" width="48" height="48"> Stripe, <em>la facture part avec <img src="/accueil/medias/m-gmail.svg" alt="" width="48" height="48"> Gmail.</em></p>
-  <p>Quand un formulaire arrive de <img src="/accueil/medias/m-wordpress.svg" alt="" width="48" height="48"> WordPress, <em>la fiche se crée dans <img src="/accueil/medias/m-notion.svg" alt="" width="48" height="48"> Notion.</em></p>
+<section class="feuille blanc" id="reste" data-fond="#F4F6FF">
+ <h2>Et tout ce qui traîne sur votre bureau.</h2>
+ <ul class="bento">
+  <li class="devis" data-boucle="devis"><div><h3>Les devis</h3><p>Préparés puis relancés.</p></div><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="640" height="640"></video></li>
+  <li class="appels" data-boucle="appels"><div><h3>Les appels</h3><p>Pris en note, rendez-vous compris.</p></div><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="720" height="720"></video></li>
+  <li class="avis" data-boucle="avis"><div><h3>Les avis</h3><p>Demandés au bon moment.</p></div><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="640" height="640"></video></li>
+  <li class="chiffres" data-boucle="chiffres"><div><h3>Les chiffres</h3><p>Votre semaine résumée le lundi matin.</p></div><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="832" height="640"></video></li>
+  <li class="papiers" data-boucle="papiers"><div><h3>Les papiers</h3><p>Lus, renommés, rangés.</p></div><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="832" height="640"></video></li>
+ </ul>
+ <p class="suite">Votre tâche n’est pas là ? Si elle revient chaque semaine, il y a de fortes chances qu’elle s’automatise. <a href="#plan">Racontez-la-moi</a></p>
+</section>
+
+<section class="feuille nuit" id="machine" data-fond="#0B1145">
+ <h2>Votre métier, en&nbsp;marche.</h2>
+ <p class="chapo">Choisissez le vôtre. L’exemple se lance, et s’arrête quand il a besoin de vous.</p>
+ <div class="metiers" role="group" aria-label="Choisir un métier">
+  <button type="button" data-metier="artisan" aria-pressed="true"><svg><use href="#i-artisan"/></svg>Artisan</button>
+  <button type="button" data-metier="boutique" aria-pressed="false"><svg><use href="#i-boutique"/></svg>Boutique en ligne</button>
+  <button type="button" data-metier="resto" aria-pressed="false"><svg><use href="#i-resto"/></svg>Restaurant</button>
+  <button type="button" data-metier="cabinet" aria-pressed="false"><svg><use href="#i-cabinet"/></svg>Cabinet</button>
+  <button type="button" data-metier="immo" aria-pressed="false"><svg><use href="#i-immo"/></svg>Immobilier</button>
  </div>
- <div class="marques"><img src="/accueil/medias/m-gmail.svg" alt="Gmail" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-googlesheets.svg" alt="Google Sheets" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-googlecalendar.svg" alt="Google Agenda" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-googledrive.svg" alt="Google Drive" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-shopify.svg" alt="Shopify" width="34" height="34" loading="lazy"><img class="large" src="/accueil/medias/m-woocommerce.svg" alt="WooCommerce" width="58" height="34" loading="lazy"><img src="/accueil/medias/m-wordpress.svg" alt="WordPress" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-whatsapp.svg" alt="WhatsApp" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-stripe.svg" alt="Stripe" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-notion.svg" alt="Notion" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-airtable.svg" alt="Airtable" width="34" height="34" loading="lazy"><img src="/accueil/medias/m-brevo.svg" alt="Brevo" width="34" height="34" loading="lazy"><img class="large" src="/accueil/medias/m-n8n.svg" alt="n8n" width="58" height="34" loading="lazy">
-  <p>Je relie vos logiciels entre eux avec n8n. Le vôtre n’est pas là ? Dites-moi lequel, je vérifie avant que vous ne commandiez.</p></div>
+ <ol class="flux" aria-label="Exemple d’automatisation"></ol>
+ <p class="bilan" role="status"></p>
+
 </section>
 
-<section id="demos">
- <h2 class="monte">Deux systèmes en marche. Regardez.</h2>
- <p class="sous">Je les ai construits, puis filmés pendant qu’ils travaillaient. Les entreprises sont inventées pour l’exemple. Le travail à l’écran, lui, est réel.</p>
- <div class="cinema"><div class="ecran"><video class="la" src="/accueil/medias/gig2.mp4" data-poster="/accueil/medias/gig2.webp" preload="none" playsinline></video><video src="/accueil/medias/gig1.mp4" data-poster="/accueil/medias/gig1.webp" preload="none" playsinline></video><button type="button" aria-label="Lire la démo"><i><svg class="ico" aria-hidden="true"><use href="#i-lire"/></svg></i></button></div>
-  <div class="films" role="group" aria-label="Choisir la démo"><button type="button" aria-pressed="true"><b>L’agent qui répond</b><span>Il lit le message, vérifie les tarifs et l’agenda, puis répond. En cas d’urgence, il prévient le patron.</span></button><button type="button" aria-pressed="false"><b>La boutique qui suit</b><span>Une commande déclenche la facture, l’e-mail, le tableau et le stock.</span></button></div></div>
-</section>
-
-<section class="liste" id="liste">
- <div><h2 class="monte">Rayez-les de votre semaine.</h2><p class="sous">Touchez ce que vous ne voulez plus faire. Votre estimation s’écrit à côté.</p>
-  <div id="metiers" role="group" aria-label="Votre métier"></div><div id="taches" role="group" aria-label="Tâches à automatiser"></div>
-  <div class="curseurs"><label>Tout ça me prend, chaque jour<output id="oMin">20 min</output><input id="cMin" type="range" min="5" max="120" step="5" value="20"></label>
-  <label>Une heure de mon temps vaut<output id="oTaux">25 €</output><input id="cTaux" type="range" min="15" max="80" step="5" value="25"></label></div></div>
- <div class="ticket"><div class="papier"><h3>Votre estimation</h3><ol id="lignes"></ol><div aria-live="polite"><p id="px"></p><p id="pq"></p><p class="gain"><b id="verdict"></b><span id="amorti"></span></p></div>
-  <button class="bouton bleu" type="button" id="versform">Recevoir mon plan gratuit</button><small>Calcul sur vos chiffres, 21 jours par mois, si les tâches sont entièrement prises en charge. C’est un repère, pas une promesse.</small></div></div>
-</section>
-
-<section id="prix">
- <h2 class="monte">Un prix écrit. Il ne bouge plus.</h2>
- <p class="sous">Vous recevez d’abord le plan, gratuit. Vous décidez ensuite. Rien à payer aujourd’hui.</p>
- <div class="offres">
-  <article class="offre phare" data-offre="trois"><h3>Trois tâches reliées</h3><p>La première déclenche la suivante, jusqu’au bout.</p>
-   <div class="suite" role="img" aria-label="La commande est reçue, la facture part, le stock est à jour"><span><svg class="ico"><use href="#i-ok"/></svg>Commande reçue</span><span><svg class="ico"><use href="#i-ok"/></svg>Facture envoyée</span><span><svg class="ico"><use href="#i-ok"/></svg>Stock à jour</span></div>
-   <p class="montant">490 € <small>payé une fois</small></p><p class="eco">80 € de moins qu’à l’unité</p><p class="plus99">puis 99 € par mois de suivi</p>
-   <ul><li><svg class="ico"><use href="#i-ok"/></svg>Un tableau pour tout suivre d’un coup d’œil</li><li><svg class="ico"><use href="#i-ok"/></svg>Plus rien à recopier d’un outil à l’autre</li><li><svg class="ico"><use href="#i-ok"/></svg>Chaque tâche testée sur vos vrais cas</li></ul>
-   <a class="bouton" href="#plan">Relier trois tâches</a></article>
-  <article class="offre une" data-offre="une"><h3>Une tâche</h3><p>La plus pénible en moins.</p>
-   <div class="relance"><p class="bulle">Devis Girard, 6 jours sans réponse</p><p class="bulle rep">Relance envoyée à 9 h</p></div>
-   <p class="montant">190 € <small>payé une fois</small></p><p class="plus99">puis 99 € par mois de suivi</p>
-   <ul><li><svg class="ico"><use href="#i-ok"/></svg>2 ou 3 de vos outils reliés</li><li><svg class="ico"><use href="#i-ok"/></svg>Testée sur vos vrais cas avant la mise en route</li><li><svg class="ico"><use href="#i-ok"/></svg>Une alerte si quelque chose bloque</li></ul>
-   <a class="bouton bleu" href="#plan">Commencer par une tâche</a></article>
-  <article class="offre systeme" data-offre="systeme"><img src="/accueil/medias/soir.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><h3>Un système complet</h3><p>Un agent IA répond à vos clients, le soir et le dimanche aussi, avec vos règles. Vous, vous êtes à table.</p>
-   <p class="montant"><small>dès </small>990 €</p><p class="plus99">puis 99 € par mois de suivi</p>
-   <ul><li><svg class="ico"><use href="#i-ok"/></svg>Il vous passe la main dès qu’il a un doute</li><li><svg class="ico"><use href="#i-ok"/></svg>Au début vous relisez tout, puis vous le laissez partir seul</li><li><svg class="ico"><use href="#i-ok"/></svg>Vos outils et vos tâches réunis au même endroit</li></ul>
-   <a class="bouton bleu" href="#plan">Parler de mon système</a></article>
+<section class="feuille ciel" id="prix" data-fond="#D5DFFF">
+ <div class="tete"><h2>Le prix est écrit avant de&nbsp;commencer.</h2><p class="chapo">Choisissez, le bon de commande se remplit tout de suite.</p></div>
+ <div class="caisse">
+  <fieldset class="offres"><legend class="masque">Choisir une formule</legend>
+   <label class="offre une" data-boucle="prix1"><input type="radio" name="offre" value="une" checked>
+    <span class="haut"><span class="nom">1 tâche</span><span class="rond"></span></span><span class="prix">190 €</span><span class="fois">payé une seule fois</span>
+    <span class="plus"><span>La plus pénible disparaît de votre semaine. Par exemple : les devis sans réponse sont relancés à votre place.</span></span>
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1350" height="1080"></video></label>
+   <label class="offre trois" data-boucle="prix3"><input type="radio" name="offre" value="trois">
+    <span class="haut"><span class="nom">3 tâches qui s’enchaînent</span><span class="rond"></span></span><span class="prix">490 €</span><span class="fois">payé une seule fois</span>
+    <span class="plus"><span>La première lance les deux autres. Par exemple : commande payée, facture envoyée, stock à jour.</span></span>
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1350" height="1080"></video></label>
+   <label class="offre tout"><input type="radio" name="offre" value="systeme">
+    <span class="haut"><span class="nom">Un assistant complet</span><span class="rond"></span></span><span class="prix"><small>dès</small> 990 €</span><span class="fois">prix exact dans votre plan gratuit</span>
+    <span class="plus"><span>Il répond à vos clients, prend les rendez-vous et vous prévient quand il a un doute. Le soir et le dimanche aussi.</span></span>
+    <img src="/accueil/medias/assistant.webp" width="1350" height="1080" alt="" loading="lazy"></label>
+  </fieldset>
+  <div class="ticket" id="bon">
+   <h3>Votre commande</h3>
+   <p class="ligne"><span id="b-nom">1 tâche automatisée</span><b id="b-prix">190 €</b></p>
+   <button type="button" id="suivi" role="switch" aria-checked="false"><span><b>Suivi, 99 € par mois</b>Je surveille, je répare, j’améliore. Vous arrêtez quand vous voulez.</span><i aria-hidden="true"></i></button>
+   <div class="payer" aria-live="polite"><p><span>À la commande</span><b id="b-un">76 €</b></p><p><span>À la livraison</span><b id="b-deux">114 €</b></p></div>
+   <p class="somme"><span>Total</span><span><b id="b-total">190 €</b><small id="b-mois" hidden>puis 99 € par mois</small></span></p>
+   <button type="button" class="bouton" id="commander"><span>Choisir cette formule</span><i><svg><use href="#i-play"/></svg></i></button>
+   <p class="rien">Rien à payer aujourd’hui. Vous recevez d’abord votre plan gratuit, avec ce prix écrit dessus.</p>
+  </div>
  </div>
- <div class="suivi"><div><h3>Le suivi, seulement si vous le voulez</h3><p>Je surveille, je répare et j’améliore un détail chaque mois. Sans lui, votre système continue de tourner et reste à vous.</p></div>
-  <div class="prix99"><p>99 € <small>par mois, vous arrêtez quand vous voulez</small></p><button class="inter" type="button" role="switch" aria-checked="false" id="avec"><i></i><span>Ajouter le suivi</span></button></div></div>
- <div class="compris"><div><h3>Toujours compris</h3><p>L’installation sur vos propres comptes, une vidéo de prise en main et 14 jours de corrections.</p></div>
-  <div><h3>À prévoir en plus</h3><p>Les abonnements de vos outils, chiffrés avant la commande. Acompte de 40 %, le solde à la livraison. TVA non applicable, article 293 B du CGI.</p></div></div>
+ <ul class="compris" aria-label="Toujours compris"><li><svg><use href="#i-cle"/></svg>Installé sur vos comptes, il est à vous</li><li><svg><use href="#i-video"/></svg>Une vidéo pour tout prendre en main</li><li><svg><use href="#i-corriger"/></svg>14 jours de corrections</li></ul>
+ <p class="note">Sans suivi, votre système continue de tourner. Les abonnements de vos outils sont en plus, et chiffrés avant la commande. TVA non applicable, article 293 B du CGI.</p>
 </section>
 
-<section id="vous"><img src="/accueil/medias/matin.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><div class="garde">
- <h2 class="monte">Vous gardez le dernier mot.</h2><p class="sous">Le matin, il reste une petite pile. Uniquement ce qui demande votre jugement. Essayez, tranchez.</p>
- <div class="pile" id="pile"></div><p class="verdict" id="tranche" role="status"></p>
- <button class="stop" type="button" role="switch" aria-checked="true" aria-label="Le système est en marche" id="arret"><i></i><span><b>En marche</b><small>Un doute ? Appuyez, tout s’arrête.</small></span></button>
-</div></section>
-
-<section class="moi" id="moi"><div class="texte"><h2 class="monte">Vous parlez à celui qui construit.</h2><p>Je m’appelle Kylian Haidar. Depuis trois ans, j’automatise des e-mails, des factures, des prises de commande et des appels, pour moi et pour des clients.</p><p>Du premier message à la mise en route, vous n’avez qu’un interlocuteur, moi. Et si votre tâche ne vaut pas la peine d’être automatisée, je vous le dis avant que vous ne payiez quoi que ce soit.</p></div>
- <div class="contrat"><h3>Ce que je vous mets par écrit</h3><ul><li>Un <mark>prix fixe</mark>, donné avant de commencer.</li><li>Des <mark>essais sur vos vrais cas</mark> avant la mise en route.</li><li><mark>14 jours de corrections</mark> après la livraison.</li><li>Un système installé sur vos comptes. <mark>Il est à vous.</mark></li><li>Un accès que <mark>vous me retirez</mark> quand vous voulez.</li></ul>
-  <footer><b>Kylian Haidar, BLOO</b>Entrepreneur individuel, SIREN 980 292 510<br><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/980292510" target="_blank" rel="noopener">Vérifier sur l’annuaire officiel des entreprises</a></footer></div>
+<section class="feuille or" id="temps" data-fond="#FFC629">
+ <h2>Faites le&nbsp;compte.</h2>
+ <div class="compte">
+  <div class="calcul">
+   <label for="minutes">Une tâche qui me prend <output id="m-dit" for="minutes">20 minutes</output> par jour,</label>
+   <input id="minutes" type="range" min="5" max="120" step="5" value="20">
+   <p class="resultat">c’est <strong><span id="jours">12</span> <span id="mot">journées</span></strong> de travail par an.</p>
+   <p class="date">Comme si je ne faisais que ça jusqu’au <b id="jusque">19 janvier</b>.</p>
+   <a class="bouton" href="#plan" id="recuperer"><span>Récupérer mes journées</span><i><svg><use href="#i-play"/></svg></i></a>
+  </div>
+  <div class="annee" aria-hidden="true"></div>
+ </div>
+ <p class="note">Calcul sur 21 jours par mois et des journées de 7 heures, si la tâche est entièrement prise en charge. C’est un repère, pas une promesse.</p>
 </section>
 
-<section id="questions"><h2 class="monte">Ce qu’on me demande avant de signer.</h2><div class="fil">
-  <details open><summary>Et si l’IA répond une bêtise ?</summary><p>Elle peut se tromper. C’est pour ça qu’elle ne répond qu’à partir de vos tarifs, de vos règles et de votre agenda, et qu’elle vous passe le message quand elle doute. Au début, rien ne part sans votre relecture.</p></details>
-  <details><summary>Je n’y connais rien, c’est un problème ?</summary><p>Non. Vous continuez avec votre boîte mail et vos outils habituels. Une courte vidéo vous montre où regarder et comment tout mettre en pause.</p></details>
-  <details><summary>Mes clients sauront-ils que c’est une IA ?</summary><p>Oui. Quand l’agent leur répond seul, il le dit dès le premier message.</p></details>
-  <details><summary>Avec quels outils ça marche ?</summary><p>Gmail, Outlook, Google Sheets, Shopify, WooCommerce et beaucoup d’autres. J’utilise n8n, un outil qui relie vos logiciels entre eux. Donnez-moi les vôtres, je vous réponds avant toute commande.</p></details>
-  <details><summary>Où vont les données de mes clients ?</summary><p>Tout tourne sur vos comptes et vous pouvez retirer mon accès à tout moment. Si une IA lit vos messages, je vous dis laquelle, et ce qu’elle reçoit, avant de commencer.</p></details>
-  <details><summary>Combien de temps ça prend ?</summary><p>Ça dépend de la tâche. La date est écrite avec le prix, avant que vous ne commandiez.</p></details>
-</div></section>
-</div>
+<section class="feuille nuit cinema" id="demos" data-fond="#0B1145">
+ <h2>Et en vrai, ça&nbsp;donne&nbsp;ça.</h2>
+ <p class="chapo">Deux systèmes filmés pendant qu’ils travaillent. Les entreprises sont inventées pour l’exemple. Le travail à l’écran, lui, est réel.</p>
+ <div class="ecrans">
+  <figure data-boucle="demo1"><div class="ecran"><video class="extrait" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1920" height="1080"></video><video id="d-boutique" preload="none" playsinline width="1920" height="1080"><source src="/accueil/medias/gig1.mp4" type="video/mp4"></video></div><figcaption><b>La boutique en ligne</b> Une commande tombe : facture, e-mail, tableau et stock suivent.</figcaption><button type="button" class="bouton blanc lire" aria-label="Voir la démo, 51 s : la boutique en ligne"><span>Voir la démo, 51 s</span><i><svg><use href="#i-play"/></svg></i></button></figure>
+  <figure data-boucle="demo2"><div class="ecran"><video class="extrait" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1920" height="1080"></video><video id="d-agent" preload="none" playsinline width="1920" height="1080"><source src="/accueil/medias/gig2.mp4" type="video/mp4"></video></div><figcaption><b>L’agent qui répond</b> Il lit le message, vérifie les tarifs et l’agenda, puis répond. En cas d’urgence, il prévient le patron.</figcaption><button type="button" class="bouton blanc lire" aria-label="Voir la démo, 42 s : l’agent qui répond"><span>Voir la démo, 42 s</span><i><svg><use href="#i-play"/></svg></i></button></figure>
+ </div>
+</section>
 
-<div class="fin"><section id="plan">
- <div><h2>Racontez-moi la tâche de trop.</h2>
-  <ol><li><b>Vous l’expliquez</b>Deux lignes, avec vos mots.</li><li><b>Je vous envoie le plan</b>Les étapes, ce qui reste à vous, le prix.</li><li><b>Vous décidez</b>Le plan est gratuit et vous le gardez, même si on en reste là.</li></ol></div>
- <form novalidate>
-  <p id="choix" hidden><span></span><button type="button">Retirer</button></p>
-  <label>La tâche<textarea id="tache" placeholder="Le lundi matin, je recopie les commandes du week-end dans mon tableau."></textarea><span class="erreur" hidden>Écrivez au moins une phrase sur votre tâche.</span></label>
-  <label>Vos outils, si vous voulez<input id="outils-c" placeholder="Gmail, Shopify, un tableau Excel"></label>
-  <label>Votre e-mail<input id="mail" type="email" autocomplete="email"><span class="erreur" hidden>Vérifiez l’adresse, par exemple prenom@entreprise.fr.</span></label>
-  <label class="accord"><input id="accord" type="checkbox"><span>J’accepte que BLOO utilise ces informations pour me répondre. <a href="/politique-de-confidentialite">Confidentialité</a></span><span class="erreur" hidden>Cochez cette case pour envoyer.</span></label>
-  <label class="piege" aria-hidden="true">Ne pas remplir<input id="site" tabindex="-1" autocomplete="off"></label>
-  <button class="bouton">Recevoir mon plan gratuit</button><p id="recu" role="status" tabindex="-1"></p>
- </form>
-</section></div>
+<section class="feuille lilas" id="kylian" data-fond="#B4A3FF">
+ <h2 class="masque">Qui s’en occupe ?</h2>
+ <p class="manifeste">Je m’appelle Kylian Haidar. Depuis trois ans, j’automatise des e-mails, des factures, des commandes et des appels. Du premier message à la mise en route, vous n’avez qu’un interlocuteur : moi. Et si votre tâche ne vaut pas la peine d’être automatisée, je vous le dis avant que vous ne payiez.</p>
+ <ul class="promesses">
+  <li>Des essais sur vos vrais cas</li><li>Accès retirable à tout moment</li><li>Facture française en règle</li>
+ </ul>
+ <p class="note">Kylian Haidar, entrepreneur individuel, SIREN 980 292 510. <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/980292510" rel="noopener" target="_blank">Vérifier sur l’annuaire officiel</a></p>
+</section>
+
+<section class="feuille blanc" id="questions" data-fond="#F4F6FF">
+ <h2>Avant de vous&nbsp;lancer.</h2>
+ <div class="faq">
+<details name="faq" open><summary>Et si l’IA répond une bêtise ?</summary><p>Elle peut se tromper. C’est pour ça qu’elle ne répond qu’à partir de vos tarifs, de vos règles et de votre agenda, et qu’elle vous passe le message quand elle doute. Au début, rien ne part sans votre relecture.</p></details>
+<details name="faq"><summary>Je n’y connais rien, c’est un problème ?</summary><p>Non. Vous continuez avec votre boîte mail et vos outils habituels. Une courte vidéo vous montre où regarder et comment tout mettre en pause.</p></details>
+<details name="faq"><summary>Mes clients sauront-ils que c’est une IA ?</summary><p>Oui. Quand l’agent leur répond seul, il le dit dès le premier message.</p></details>
+<details name="faq"><summary>Avec quels outils ça marche ?</summary><p>Gmail, Outlook, WhatsApp, Google Sheets, Shopify, WooCommerce et beaucoup d’autres. J’utilise n8n, un outil qui relie vos logiciels entre eux. Donnez-moi les vôtres, je vous réponds avant toute commande.</p></details>
+<details name="faq"><summary>Où vont les données de mes clients ?</summary><p>Tout tourne sur vos comptes et vous pouvez retirer mon accès à tout moment. Si une IA lit vos messages, je vous dis laquelle, et ce qu’elle reçoit, avant de commencer.</p></details>
+<details name="faq"><summary>Combien de temps ça prend ?</summary><p>Ça dépend de la tâche. La date est écrite avec le prix, avant que vous ne commandiez.</p></details>
+ </div>
+</section>
+
+<section class="feuille bleu" id="plan" data-fond="#0A22DC">
+ <div class="demande">
+  <div>
+   <h2>Racontez-moi la tâche de&nbsp;trop.</h2>
+   <p class="chapo">Deux lignes suffisent. Je vous envoie le plan : les étapes, ce qui reste à vous, le prix. Il est gratuit et vous le gardez.</p>
+  </div>
+  <form novalidate>
+   <p id="choix" data-marge="84" hidden><span></span><button type="button">Retirer</button></p>
+   <label>La tâche<textarea id="tache" rows="4" placeholder="Le lundi matin, je recopie les commandes du week-end dans mon tableau."></textarea><span class="erreur" hidden>Écrivez au moins une phrase sur votre tâche.</span></label>
+   <label>Vos outils, si vous voulez<input id="outils-c" autocomplete="off" placeholder="Gmail, Shopify, Excel"></label>
+   <label>Votre e-mail<input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"><span class="erreur" hidden>Vérifiez l’adresse, par exemple prenom@entreprise.fr.</span></label>
+   <label class="accord"><input id="accord" type="checkbox"><span>J’accepte que BLOO utilise ces informations pour me répondre. <a href="/politique-de-confidentialite">Confidentialité</a></span><span class="erreur" hidden>Cochez cette case pour envoyer.</span></label>
+   <label class="piege" aria-hidden="true">Ne pas remplir<input id="site" tabindex="-1" autocomplete="off"></label>
+   <button class="bouton" id="envoyer"><span>Recevoir mon plan gratuit</span><i><svg><use href="#i-play"/></svg></i></button><p id="recu" role="status" tabindex="-1"></p>
+  </form>
+ </div>
+ <footer>
+  <div class="enseigne"><svg class="signature" viewBox="0 0 570.6 222.1" role="img" aria-label="bloo"><use href="#logo"/></svg></div>
+  <p>BLOO, Kylian Haidar, entrepreneur individuel (EI)<br>SIREN 980 292 510, <a href="mailto:contact@getbloo.fr">contact@getbloo.fr</a></p>
+  <nav aria-label="Informations légales"><a href="/pubs">Pubs vidéo avec l’IA</a><a href="/mentions-legales">Mentions légales</a><a href="/conditions-generales-de-vente">Conditions de vente</a><a href="/politique-de-confidentialite">Confidentialité</a></nav>
+ </footer>
+</section>
 </main>
-
-<footer>
- <svg class="enseigne" viewBox="0 0 549 262" role="img" aria-label="BLOO"><g fill="none" stroke="#0B1340" stroke-width="34" stroke-linecap="round"><path d="M22 22V178"/><circle cx="87" cy="178" r="65"/><path d="M197 22V243"/><circle cx="302" cy="178" r="65"/><circle cx="462" cy="178" r="65"/></g><path d="M448 154v48l40-24z" fill="#0B1340" stroke="#0B1340" stroke-width="7" stroke-linejoin="round"/></svg>
- <div class="bas"><div>BLOO, Kylian Haidar, entrepreneur individuel (EI)<br>SIREN 980 292 510, <a href="mailto:contact@getbloo.fr">contact@getbloo.fr</a><br>Photos d’illustration créées avec l’IA.</div>
- <nav aria-label="Pied de page"><a href="/pubs">Pubs vidéo avec l’IA</a><a href="/mentions-legales">Mentions légales</a><a href="/conditions-generales-de-vente">Conditions de vente</a><a href="/politique-de-confidentialite">Confidentialité</a></nav></div>
-</footer>
-<script src="/accueil/bundle.js" onerror="document.documentElement.className='calme'"></script>
+<a class="bouton" id="bas" href="#plan"><span>Mon plan gratuit</span><i><svg><use href="#i-play"/></svg></i></a>
+<script src="/accueil/bundle.js" defer></script>
 </body>
 </html>

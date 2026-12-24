@@ -17,7 +17,7 @@ export const NAV = [
 /* Menu des pages communes (mentions légales, conditions, erreur 404).
    L'accueil n'est pas une page Next : liens simples, sans le composant Link. */
 export const NAV_COMMUNE = [
-  { href: "/#bocal-s", label: "Vos tâches" },
+  { href: "/#taches", label: "Ce que j'automatise" },
   { href: "/#demos", label: "Démos" },
   { href: "/#prix", label: "Prix" },
   { href: "/#questions", label: "Questions" },

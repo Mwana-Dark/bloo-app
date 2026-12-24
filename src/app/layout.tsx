@@ -25,8 +25,8 @@ const bricolage = Bricolage_Grotesque({
    par next.config.ts) : ces métadonnées sont celles des autres pages. */
 const TITLE = "BLOO, automatisation pour les petites entreprises";
 const DESCRIPTION =
-  "Réservations, factures, relances, réponses aux clients : si c'est répétitif, je l'automatise. Prix fixe, dès 190 €.";
-const PARTAGE = "/accueil/medias/partage-2.jpg";
+  "Factures, relances, rendez-vous, réponses aux clients : si c'est répétitif, je l'automatise. Prix fixe, dès 190 €.";
+const PARTAGE = "/accueil/medias/partage-4.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

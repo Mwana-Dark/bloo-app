@@ -36,9 +36,9 @@ export default function CGV() {
 
       <LegalSection title="2. Les formules">
         <ul className={UL}>
-          <li><strong className={B}>Une tâche, 190 €</strong> : une tâche automatisée, avec 2 ou 3 outils du client reliés.</li>
-          <li><strong className={B}>Trois tâches reliées, 490 €</strong> : trois tâches qui se déclenchent l&apos;une l&apos;autre, et un tableau de suivi.</li>
-          <li><strong className={B}>Un système complet, dès 990 €</strong> : un agent IA qui répond aux clients, ou un ensemble de tâches plus large. Le prix exact est écrit dans le devis et ne change plus.</li>
+          <li><strong className={B}>1 tâche, 190 €</strong> : une tâche automatisée, avec 2 ou 3 outils du client reliés.</li>
+          <li><strong className={B}>3 tâches qui s&apos;enchaînent, 490 €</strong> : trois tâches qui se déclenchent l&apos;une l&apos;autre, et un tableau de suivi.</li>
+          <li><strong className={B}>Un assistant complet, dès 990 €</strong> : un agent IA qui répond aux clients, ou un ensemble de tâches plus large. Le prix exact est écrit dans le devis et ne change plus.</li>
           <li><strong className={B}>Le suivi, 99 € par mois</strong>, facultatif : surveillance, réparation et une petite amélioration par mois.</li>
         </ul>
         <p>
